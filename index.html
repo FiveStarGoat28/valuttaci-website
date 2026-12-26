@@ -1,323 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Valuttaci — Digital Products & Forensic Software</title>
-  <meta name="description" content="Valuttaci develops digital solutions, blockchain forensic tools, and smart software applications. Home of Interax Manta." />
-  <style>
-    :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --border: #1f2937;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --green: #10b981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 20px 0;
-      position: sticky;
-      top: 0;
-      background: rgba(9, 13, 22, 0.85);
-      backdrop-filter: blur(12px);
-      z-index: 10;
-    }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    .nav-right { display: flex; align-items: center; gap: 16px; }
-    .lang-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    .lang-btn:hover { border-color: var(--accent); }
-    .hero { padding: 80px 0 60px; text-align: center; }
-    .badge {
-      display: inline-block;
-      background: var(--accent-glow);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      max-width: 640px;
-      margin: 0 auto 32px;
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
-      margin-bottom: 72px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover { transform: translateY(-3px); border-color: #334155; }
-    .card-featured { border-color: rgba(56, 189, 248, 0.4); }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 14px;
-    }
-    .status-live { color: var(--green); }
-    .status-soon { color: var(--muted); }
-    .card h2 { font-size: 1.45rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 24px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #05101c; }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-secondary {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
-    .btn-disabled {
-      background: rgba(255,255,255,0.02);
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      cursor: default;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .footer-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .footer-col h4 { color: var(--text); margin-bottom: 8px; font-size: 0.95rem; }
-    .footer-links { display: flex; flex-direction: column; gap: 6px; }
-    .footer-links a:hover { color: var(--accent); }
-    .copyright {
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valuttaci — Digital Products & Forensic Software</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--card:#0f1624;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--green:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--border);padding:18px 0;background:rgba(7,11,20,.9);position:sticky;top:0}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:.1em}
+.btn-lang{font-family:'JetBrains Mono',monospace;background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.8rem}
+.hero{padding:84px 0 64px;text-align:center}
+.badge{font-family:'JetBrains Mono',monospace;display:inline-block;background:rgba(56,189,248,.12);color:var(--accent);border:1px solid rgba(56,189,248,.3);padding:5px 14px;border-radius:99px;font-size:.78rem;margin-bottom:20px}
+h1{font-size:clamp(2.1rem,4.5vw,3.3rem);font-weight:800;line-height:1.15;margin-bottom:18px}
+.hero p{max-width:620px;margin:0 auto 30px;color:var(--muted);font-size:1.08rem}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:68px}
+.pillar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);display:block;margin-bottom:6px}
+.pillar h3{font-size:1.05rem;margin-bottom:6px}
+.pillar p{color:var(--muted);font-size:.9rem}
+h2.sec{font-size:1.55rem;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-bottom:76px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.card.feat{border-color:rgba(56,189,248,.45)}
+.st{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;margin-bottom:12px}
+.st.live{color:var(--green)}.st.soon{color:var(--muted)}
+.card h3{font-size:1.45rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{padding:10px 16px;border-radius:10px;font-size:.9rem;font-weight:600;display:inline-block}
+.btn-p{background:var(--accent);color:#04101c}
+.btn-s{background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.btn-d{border:1px dashed var(--border);color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font-size:.88rem;background:#05080f}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.fcol h4{color:var(--text);margin-bottom:8px}
+.flinks{display:flex;flex-direction:column;gap:6px}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        VALUTTACI
-      </a>
-      <div class="nav-right">
-        <a href="mailto:info@valuttaci.com" class="btn btn-secondary" data-i18n="contactBtn">Contact</a>
-        <button class="lang-btn" id="langToggle" onclick="toggleLang()">NL</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="badge" data-i18n="badge">Software &amp; Digital Solutions</div>
-      <h1 data-i18n="heroTitle">Building trusted digital tools for a transparent world.</h1>
-      <p data-i18n="heroSub">
-        Valuttaci is an independent software studio focused on blockchain forensics, verification tools, and high-utility mobile and web applications.
-      </p>
-    </section>
-
-    <section>
-      <h3 class="section-title" data-i18n="productsTitle">Our Products</h3>
-      <div class="grid">
-        <article class="card card-featured">
-          <div>
-            <div class="status status-live">● <span data-i18n="liveStatus">Live Product</span></div>
-            <h2>Interax Manta</h2>
-            <p data-i18n="mantaDesc">
-              Multi-Chain Forensic Scanner &amp; Crypto Tracker across 29+ networks. Trace transactions, assess wallet risk, and generate SHA-256 verified forensic PDF dossiers in seconds.
-            </p>
-          </div>
-          <div class="actions">
-            <a href="https://interaxmanta.com" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="launchWeb">Launch Web App</a>
-            <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-secondary">Google Play</a>
-
-            <span class="btn btn-disabled" data-i18n="iosSoon">App Store (Soon)</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="status status-soon">○ <span data-i18n="devStatus">In Development</span></div>
-            <h2 data-i18n="nextTitle">Upcoming Solutions</h2>
-            <p data-i18n="nextDesc">
-              Valuttaci is continuously expanding its ecosystem with new digital services and verification utilities. More announcements coming in 2027.
-            </p>
-          </div>
-          <div class="actions">
-            <a href="mailto:info@valuttaci.com" class="btn btn-secondary" data-i18n="inquireBtn">Business Inquiries</a>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>Valuttaci</h4>
-          <p data-i18n="tradeNames">Trade names: Valuttaci · Interax Manta · Manta</p>
-          <p>Apeldoorn, The Netherlands</p>
-          <p>KvK: <span id="kvk">Available Dec 29, 2026</span></p>
-        </div>
-        <div class="footer-col">
-          <h4 data-i18n="legalTitle">Products &amp; Legal</h4>
-          <div class="footer-links">
-            <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Web App</a>
-            <a href="https://interaxmanta.com" target="_blank" rel="noopener" data-i18n="privacyLink">Privacy Policy</a>
-            <a href="mailto:info@valuttaci.com">info@valuttaci.com</a>
-          </div>
-        </div>
-      </div>
-      <div class="copyright">
-        <span>© 2026–2027 Valuttaci. All rights reserved.</span>
-        <span data-i18n="footerNote">Independent Software &amp; Digital Services</span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const translations = {
-      en: {
-        contactBtn: "Contact",
-        badge: "Software & Digital Solutions",
-        heroTitle: "Building trusted digital tools for a transparent world.",
-        heroSub: "Valuttaci is an independent software studio focused on blockchain forensics, verification tools, and high-utility mobile and web applications.",
-        productsTitle: "Our Products",
-        liveStatus: "Live Product",
-        mantaDesc: "Multi-Chain Forensic Scanner & Crypto Tracker across 29+ networks. Trace transactions, assess wallet risk, and generate SHA-256 verified forensic PDF dossiers in seconds.",
-        launchWeb: "Launch Web App",
-        iosSoon: "App Store (Soon)",
-        devStatus: "In Development",
-        nextTitle: "Upcoming Solutions",
-        nextDesc: "Valuttaci is continuously expanding its ecosystem with new digital services and verification utilities. More announcements coming in 2027.",
-inquireBtn: "Business Inquiries",
-tradeNames: "Trade names: Valuttaci · Interax Manta · Manta",
-legalTitle: "Products & Legal",
-privacyLink: "Privacy Policy",
-footerNote: "Independent Software & Digital Services"
-},
-nl: {
-contactBtn: "Contact",
-badge: "Software & Digitale Oplossingen",
-heroTitle: "Betrouwbare digitale tools voor een transparante wereld.",
-heroSub: "Valuttaci is een onafhankelijke softwarestudio gericht op blockchain-forensics, verificatietools en slimme web- en mobiele applicaties.",
-productsTitle: "Onze Producten",
-liveStatus: "Live Product",
-mantaDesc: "Multi-Chain Forensic Scanner & Crypto Tracker voor 29+ netwerken. Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.",
-launchWeb: "Open Web App",
-iosSoon: "App Store (Binnenkort)",
-devStatus: "In Ontwikkeling",
-nextTitle: "Toekomstige Diensten",
-nextDesc: "Valuttaci breidt haar ecosysteem continu uit met nieuwe digitale diensten en verificatiesoftware. Meer aankondigingen volgen in 2027.",
-inquireBtn: "Zakelijk Contact",
-tradeNames: "Handelsnamen: Valuttaci · Interax Manta · Manta",
-legalTitle: "Producten & Juridisch",
-privacyLink: "Privacybeleid",
-footerNote: "Onafhankelijke Software & Digitale Diensten"
-}
-};
-let currentLang = "en";
-function toggleLang() {
-currentLang = currentLang === "en" ? "nl" : "en";
-document.documentElement.lang = currentLang;
-document.getElementById("langToggle").textContent = currentLang === "en" ? "NL" : "EN";
-document.querySelectorAll("[data-i18n]").forEach(el => {
-const key = el.getAttribute("data-i18n");
-if (translations[currentLang][key]) {
-el.textContent = translations[currentLang][key];
-}
-});
-}
-  </script>
+<header>
+<div class="wrap nav">
+<a href="#" class="brand" translate="no">
+<svg width="26" height="26" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#111827" stroke="#1e293b"/><path d="M8 9.5L16 24L24 9.5H19.8L16 16.8L12.2 9.5H8Z" fill="#38bdf8"/></svg>
+VALUTTACI
+</a>
+<button class="btn-lang" onclick="toggleLang()" translate="no">NL / EN</button>
+</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<div class="badge" data-i="badge">NEDERLANDSE SOFTWARESTUDIO · EST. 2026</div>
+<h1 data-i="h1">Betrouwbare digitale tools voor een transparante wereld.</h1>
+<p data-i="sub">Valuttaci ontwikkelt hoogwaardige softwareproducten, blockchain-forensische tools en applicaties gericht op snelheid, helderheid en verifieerbare integriteit.</p>
+</section>
+<section class="pillars">
+<div class="pillar"><span class="tag" translate="no">01 // ZERO-TRUST</span><h3 data-i="p1t">Privacy &amp; Veiligheid</h3><p data-i="p1d">Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.</p></div>
+<div class="pillar"><span class="tag" translate="no">02 // VERIFIABLE</span><h3 data-i="p2t">SHA-256 Integriteit</h3><p data-i="p2d">Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.</p></div>
+<div class="pillar"><span class="tag" translate="no">03 // MULTI-PLATFORM</span><h3 data-i="p3t">Web, Android &amp; iOS</h3><p data-i="p3d">Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.</p></div>
+</section>
+<section>
+<h2 class="sec" data-i="prod">Product Ecosysteem</h2>
+<div class="grid">
+<article class="card feat">
+<div>
+<div class="st live" data-i="st1">● LIVE · HOOFDPRODUCT</div>
+<h3 translate="no">Interax Manta</h3>
+<p data-i="manta">Multi-Chain Forensic Scanner &amp; Crypto Tracker voor 29+ netwerken. Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.</p>
+</div>
+<div class="btns">
+<a href="https://interaxmanta.com" target="_blank" class="btn btn-p" data-i="web">Open Web App</a>
+<a href="https://google.com" target="_blank" class="btn btn-s" translate="no">Google Play</a>
+<span class="btn btn-d" translate="no">App Store (Jan 2027)</span>
+</div>
+</article>
+<article class="card">
+<div>
+<div class="st soon" data-i="st2">○ ROADMAP · 2027</div>
+<h3 data-i="nextT">Nieuwe Digitale Diensten</h3>
+<p data-i="nextD">Valuttaci breidt haar portfolio actief uit met nieuwe verificatietools en gespecialiseerde software. Nieuwe lanceringen volgen in 2027.</p>
+</div>
+<div class="btns">
+<a href="mailto:info@valuttaci.com" class="btn btn-s" data-i="inq">Zakelijk Contact</a>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="fgrid">
+<div class="fcol">
+<h4 translate="no">Valuttaci</h4>
+<p data-i="tn">Handelsnamen: Valuttaci · Interax Manta · Manta</p>
+<p>Apeldoorn, The Netherlands</p>
+<p>KvK: [Invullen op 29 dec 2026]</p>
+</div>
+<div class="fcol">
+<h4 data-i="leg">Juridisch &amp; Contact</h4>
+<div class="flinks">
+<a href="https://interaxmanta.com" target="_blank" translate="no">Interax Manta Web App</a>
+<a href="https://interaxmanta.com" target="_blank" data-i="priv">Privacyverklaring</a>
+<a href="mailto:info@valuttaci.com" translate="no">info@valuttaci.com</a>
+</div>
+</div>
+</div>
+<div class="copy">
+<span>© 2026–2027 Valuttaci. All rights reserved.</span>
+<span data-i="fn">Onafhankelijke Software &amp; Digitale Diensten</span>
+</div>
+</div>
+</footer>
+<script>
+const t={nl:{badge:"NEDERLANDSE SOFTWARESTUDIO · EST. 2026",h1:"Betrouwbare digitale tools voor een transparante wereld.",sub:"Valuttaci ontwikkelt hoogwaardige softwareproducten, blockchain-forensische tools en applicaties gericht op snelheid, helderheid en verifieerbare integriteit.",p1t:"Privacy & Veiligheid",p1d:"Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.",p2t:"SHA-256 Integriteit",p2d:"Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.",p3t:"Web, Android & iOS",p3d:"Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.",prod:"Product Ecosysteem",st1:"● LIVE · HOOFDPRODUCT",manta:"Multi-Chain Forensic Scanner & Crypto Tracker voor 29+ netwerken. Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.",web:"Open Web App",st2:"○ ROADMAP · 2027",nextT:"Nieuwe Digitale Diensten",nextD:"Valuttaci breidt haar portfolio actief uit met nieuwe verificatietools en gespecialiseerde software. Nieuwe lanceringen volgen in 2027.",inq:"Zakelijk Contact",tn:"Handelsnamen: Valuttaci · Interax Manta · Manta",leg:"Juridisch & Contact",priv:"Privacyverklaring",fn:"Onafhankelijke Software & Digitale Diensten"},en:{badge:"DUTCH SOFTWARE STUDIO · EST. 2026",h1:"Building trusted digital tools for a transparent world.",sub:"Valuttaci develops high-utility software products, blockchain forensic utilities, and applications built for clarity, speed, and verifiable integrity.",p1t:"Privacy & Security",p1d:"Built on public data. Users never share private keys or sensitive credentials.",p2t:"SHA-256 Integrity",p2d:"Automated cryptographic sealing and UTC timestamps ready for compliance and reporting.",p3t:"Web, Android & iOS",p3d:"Unified cloud architecture delivering fast applications in 25+ languages across all devices.",prod:"Product Ecosystem",st1:"● LIVE · FLAGSHIP PRODUCT",manta:"Multi-Chain Forensic Scanner & Crypto Tracker across 29+ networks. Trace transactions, assess wallet risk, and generate SHA-256 verified forensic PDF dossiers.",web:"Open Web App",st2:"○ ROADMAP · 2027",nextT:"Next-Gen Digital Services",nextD:"Valuttaci is actively expanding its portfolio with new verification utilities and specialized software. New releases coming in 2027.",inq:"Business Inquiries",tn:"Trade names: Valuttaci · Interax Manta · Manta",leg:"Legal & Contact",priv:"Privacy Policy",fn:"Independent Software & Digital Services"}};
+let l="nl";
+function toggleLang(){l=l==="nl"?"en":"nl";document.documentElement.lang=l;document.querySelectorAll("[data-i]").forEach(e=>{const k=e.getAttribute("data-i");if(t[l][k])e.textContent=t[l][k]})}
+</script>
 </body>
 </html>
