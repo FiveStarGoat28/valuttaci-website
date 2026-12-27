@@ -59,7 +59,11 @@ h1{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;line-height:1.15;margin-bo
 .pillar p{color:var(--muted);font-size:.9rem}
 h2.sec{font-size:1.55rem;margin-bottom:22px}
 .sec-sub{color:var(--muted);margin:-12px 0 24px;font-size:.96rem}
+.sec-accent{color:var(--cyan)}
+.dna-section{margin-bottom:68px}
 .dna-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.dna-letter{font-size:1.05rem;font-weight:800}
+.pillar.dna-highlight{border-color:rgba(34,211,238,.45)}
 
 /* Roadmap */
 .roadmap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:68px}
@@ -96,6 +100,7 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
 .flinks a:hover{color:var(--cyan)}
 .fallback-note{margin-top:18px;font-size:.8rem;color:var(--muted)}
 .copy{margin-top:22px;padding-top:18px;border-top:1px solid var(--border);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
 
 /* Google Translate: volledige lijst zichtbaar, storende balk verborgen */
 .goog-te-banner-frame,iframe.skiptranslate,.goog-te-gadget-icon{display:none!important}
@@ -121,7 +126,7 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
 </style>
 </head>
 <body>
-<canvas id="bg-net" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.55"></canvas>
+<canvas id="bg-net" class="bg-canvas"></canvas>
 
 <header>
   <div class="wrap nav">
@@ -152,7 +157,7 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
 
 <main class="wrap">
   <!-- Netwerkdekking in dezelfde kaartstijl als pillars & roadmap -->
-  <section style="margin-bottom:68px">
+  <section class="dna-section">
     <h2 class="sec" data-t="netTitle">Netwerkdekking</h2>
     <p class="sec-sub" data-t="netSummary">
       Ondersteunt <strong>16 EVM-netwerken</strong>: 6 met volledige analyse en 10 met basisscan, plus <strong>Sui</strong>, <strong>Solana</strong> en <strong>Tron</strong>. Bitcoin volgt op <strong>1 januari 2027</strong>.
@@ -185,21 +190,21 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
     <div class="pillar"><span class="tag" translate="no">03 // MULTI-PLATFORM</span><h3 data-t="p3t">Web, Android &amp; iOS</h3><p data-t="p3d">Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.</p></div>
   </section>
 
-  <section style="margin-bottom:68px">
-    <h2 class="sec" data-t="dnaTitle">Het VALUTTACI DNA</h2>
+  <section class="dna-section">
+    <h2 class="sec" data-t="dnaTitle">Het Valuttacu Dna</h2>
     <p class="sec-sub" data-t="dnaSub">
-      Geïnspireerd op <strong style="color:var(--cyan)">Valuta</strong> (waarde) en gebouwd op transparantie — elke letter van onze naam staat voor een kernprincipe:
+      Geïnspireerd op <strong class="sec-accent">Valuta</strong> (waarde) en gebouwd op transparantie — elke letter staat voor een kernprincipe:
     </p>
     <div class="dna-grid">
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">V — Value</span><p data-t="dnaV">Waarde creëren en beschermen voor gebruikers en bedrijven.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">A — Architecture</span><p data-t="dnaA">Sterke, veilige en toekomstbestendige software bouwen.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">L — Logic</span><p data-t="dnaL">Slimme, geautomatiseerde en heldere systemen.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">U — Utility</span><p data-t="dnaU">Praktische tools waar mensen direct iets aan hebben.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">T — Trust</span><p data-t="dnaT1">Vertrouwen als onmisbaar fundament onder elk product.</p></div>
-      <div class="pillar" style="border-color:rgba(34,211,238,.45)"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">T — Transparency</span><p data-t="dnaT2">Volledige openheid en eerlijkheid in data en werkwijze.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">A — Accuracy</span><p data-t="dnaA2">Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">C — Compliance</span><p data-t="dnaC">Altijd gebouwd volgens Europese regels en wetgeving.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800" translate="no">I — Innovation</span><p data-t="dnaI">Continue vernieuwing en vooruitgang in digitale oplossingen.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">V — Value</span><p data-t="dnaV">Waarde creëren en beschermen voor gebruikers en bedrijven.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">A — Architecture</span><p data-t="dnaA">Sterke, veilige en toekomstbestendige software bouwen.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">L — Logic</span><p data-t="dnaL">Slimme, geautomatiseerde en heldere systemen.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">U — Utility</span><p data-t="dnaU">Praktische tools waar mensen direct iets aan hebben.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">T — Trust</span><p data-t="dnaT1">Vertrouwen als onmisbaar fundament onder elk product.</p></div>
+      <div class="pillar dna-highlight"><span class="tag dna-letter" translate="no">T — Transparency</span><p data-t="dnaT2">Volledige openheid en eerlijkheid in data en werkwijze.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">A — Accuracy</span><p data-t="dnaA2">Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">C — Compliance</span><p data-t="dnaC">Altijd gebouwd volgens Europese regels en wetgeving.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">I — Innovation</span><p data-t="dnaI">Continue vernieuwing en vooruitgang in digitale oplossingen.</p></div>
     </div>
   </section>
 
@@ -234,7 +239,7 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
   </section>
 
   <!-- Forensische visuals & voorbeelddossier -->
-  <section style="margin-bottom:68px">
+  <section class="dna-section">
     <h2 class="sec" data-t="prevTitle">Dossiers &amp; Forensische Weergaven</h2>
     <p class="sec-sub" data-t="prevSub">
       Voorbeelden van dossier-exports, meldwijzer-flows en geldstroomvisualisaties binnen Interax Manta (indicatieve data-analyse, geen juridisch document).
@@ -358,8 +363,8 @@ const SRN = {
   p2d: "Srefi-srefi srigi nanga UTC-ten fu raporti èn wet-rei.",
   p3t: "Web, Android & iOS",
   p3d: "Wan cloud-bouwsel gi esi app na ini moro leki 25 tongo tapu ibri sortu masini.",
-  dnaTitle: "A VALUTTACI DNA",
-  dnaSub: 'Komo fu <strong style="color:var(--cyan)">Valuta</strong> (waarde) èn bow tapu opregtidesi — ibri letter fu wi nen abi wan prenspari gronprakiki:',
+  dnaTitle: "A Valuttacu Dna",
+  dnaSub: 'Komo fu <strong class="sec-accent">Valuta</strong> (waarde) èn bow tapu opregtidesi — ibri letter abi wan prenspari gronprakiki:',
   dnaV: "Meki èn kibri waarde gi sma nanga bedrif.",
   dnaA: "Bow tranga, seki èn langa-ten software.",
   dnaL: "Koniman, srefi-wroko èn krin sistemi.",
