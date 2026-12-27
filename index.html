@@ -5,22 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Valuttaci — Web3 Compliance & Forensic Software</title>
 <link rel="icon" type="image/jpeg" href="logo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060a12;--card:#0c1322;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--purple:#a855f7;--green:#10b981}
+:root{--bg:#060a12;--card:#0c1322;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--purple:#a855f7;--green:#10b981;--amber:#f59e0b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;top:0!important;position:static!important}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;top:0!important;position:static!important;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 header{border-bottom:1px solid var(--border);padding:14px 0;background:rgba(6,10,18,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:.12em}
 .brand img{width:36px;height:36px;border-radius:8px;object-fit:cover;border:1px solid rgba(34,211,238,.35)}
-.hero{padding:40px 0 60px;text-align:center}
-.hero-banner{width:100%;max-height:420px;object-fit:cover;border-radius:18px;border:1px solid rgba(34,211,238,.3);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 30px rgba(168,85,247,.15);margin-bottom:36px}
+.hero{padding:40px 0 36px;text-align:center}
+.hero-banner{width:100%;max-height:420px;object-fit:cover;border-radius:18px;border:1px solid rgba(34,211,238,.3);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 30px rgba(168,85,247,.15);margin-bottom:32px}
 .badge{font-family:'JetBrains Mono',monospace;display:inline-block;background:linear-gradient(90deg,rgba(34,211,238,.12),rgba(168,85,247,.12));color:var(--cyan);border:1px solid rgba(34,211,238,.3);padding:5px 14px;border-radius:99px;font-size:.78rem;margin-bottom:18px}
 h1{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;line-height:1.15;margin-bottom:16px}
-.hero p{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:1.06rem}
+.hero p{max-width:640px;margin:0 auto 24px;color:var(--muted);font-size:1.06rem}
+
+/* Doorlopende Chain-banner (stijl Chainalysis) */
+.marquee-wrap{width:100%;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(12,19,34,.85);padding:14px 0;margin:28px 0 44px;position:relative}
+.marquee-wrap::before,.marquee-wrap::after{content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:scrollChains 38s linear infinite}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollChains{
+  0%{transform:translateX(-50%)}
+  100%{transform:translateX(0%)}
+}
+.chain-pill{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--border);color:var(--text);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chain-pill .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.chain-pill.full .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.chain-pill.basic .dot{background:var(--cyan)}
+.chain-pill.btc{border-color:rgba(245,158,11,.5);color:var(--amber)}
+.chain-pill.btc .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+
+/* Netwerk-overzicht + BTC Aftelklok */
+.networks-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:56px}
+.net-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.net-head p{color:var(--muted);font-size:.94rem;max-width:600px}
+.btc-countdown{background:linear-gradient(90deg,rgba(245,158,11,.12),rgba(245,158,11,.04));border:1px solid rgba(245,158,11,.45);border-radius:12px;padding:10px 16px;font-family:'JetBrains Mono',monospace;text-align:right}
+.btc-countdown .lbl{font-size:.7rem;color:var(--amber);letter-spacing:.08em;font-weight:700;display:block}
+.btc-countdown .time{font-size:.95rem;color:var(--text);font-weight:700}
+.net-group{margin-top:16px}
+.net-group h4{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);letter-spacing:.08em;margin-bottom:10px;text-transform:uppercase}
+.net-chips{display:flex;flex-wrap:wrap;gap:8px}
+
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:68px}
 .pillar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
 .tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan);display:block;margin-bottom:6px}
@@ -91,6 +121,55 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
     <h1>Betrouwbare digitale tools voor een transparante wereld.</h1>
     <p>Valuttaci ontwikkelt hoogwaardige softwareproducten, blockchain-forensische tools en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
   </section>
+</main>
+
+<!-- Doorlopende ticker-banner met alle netwerken (van links naar rechts) -->
+<section class="marquee-wrap" aria-label="Ondersteunde netwerken" translate="no">
+  <div class="marquee-track" id="chain-track"></div>
+</section>
+
+<main class="wrap">
+  <!-- Netwerkoverzicht & Live Bitcoin Aftelklok -->
+  <section class="networks-box">
+    <div class="net-head">
+      <p>Ondersteunt <strong>16 EVM-netwerken</strong>: 6 met volledige analyse en 10 met basisscan, plus <strong>Sui</strong>, <strong>Solana</strong> en <strong>Tron</strong>. Bitcoin volgt op <strong>1 januari 2027</strong>.</p>
+      <div class="btc-countdown" id="btc-box">
+        <span class="lbl">₿ BITCOIN · 1 JANUARI 2027</span>
+        <span class="time" id="btc-timer">Laden...</span>
+      </div>
+    </div>
+
+    <div class="net-group">
+      <h4>Volledige analyse · 6 EVM-netwerken + Sui, Solana &amp; Tron</h4>
+      <div class="net-chips" translate="no">
+        <span class="chain-pill full"><span class="dot"></span>Ethereum</span>
+        <span class="chain-pill full"><span class="dot"></span>Base</span>
+        <span class="chain-pill full"><span class="dot"></span>Arbitrum</span>
+        <span class="chain-pill full"><span class="dot"></span>BNB Chain</span>
+        <span class="chain-pill full"><span class="dot"></span>Polygon</span>
+        <span class="chain-pill full"><span class="dot"></span>Avalanche</span>
+        <span class="chain-pill full"><span class="dot"></span>Sui</span>
+        <span class="chain-pill full"><span class="dot"></span>Solana</span>
+        <span class="chain-pill full"><span class="dot"></span>Tron</span>
+      </div>
+    </div>
+
+    <div class="net-group">
+      <h4>Basisscan · 10 EVM-netwerken</h4>
+      <div class="net-chips" translate="no">
+        <span class="chain-pill basic"><span class="dot"></span>Optimism</span>
+        <span class="chain-pill basic"><span class="dot"></span>Linea</span>
+        <span class="chain-pill basic"><span class="dot"></span>Scroll</span>
+        <span class="chain-pill basic"><span class="dot"></span>Gnosis</span>
+        <span class="chain-pill basic"><span class="dot"></span>Fantom</span>
+        <span class="chain-pill basic"><span class="dot"></span>Flare</span>
+        <span class="chain-pill basic"><span class="dot"></span>Taiko</span>
+        <span class="chain-pill basic"><span class="dot"></span>Telos</span>
+        <span class="chain-pill basic"><span class="dot"></span>X Layer</span>
+        <span class="chain-pill basic"><span class="dot"></span>Somnia</span>
+      </div>
+    </div>
+  </section>
 
   <section class="pillars">
     <div class="pillar"><span class="tag" translate="no">01 // ZERO-TRUST</span><h3>Privacy &amp; Veiligheid</h3><p>Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.</p></div>
@@ -123,7 +202,7 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
         <div>
           <div class="st live">● LIVE · HOOFDPRODUCT</div>
           <h3 translate="no">Interax Manta</h3>
-          <p>Multi-Chain Forensic Scanner &amp; Crypto Tracker voor 29+ netwerken. Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.</p>
+          <p>Multi-Chain Forensic Scanner &amp; Crypto Tracker voor 19+ live netwerken (BTC vanaf 1 jan 2027). Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.</p>
         </div>
         <div class="btns">
           <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p">Open Web App</a>
@@ -175,6 +254,52 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
 </footer>
 
 <script>
+// 1. Doorlopende ticker-banner vullen (2x voor naadloze loop)
+const chains = [
+  { name: "Ethereum", type: "full" },
+  { name: "Base", type: "full" },
+  { name: "Arbitrum", type: "full" },
+  { name: "BNB Chain", type: "full" },
+  { name: "Polygon", type: "full" },
+  { name: "Avalanche", type: "full" },
+  { name: "Sui", type: "full" },
+  { name: "Solana", type: "full" },
+  { name: "Tron", type: "full" },
+  { name: "Optimism", type: "basic" },
+  { name: "Linea", type: "basic" },
+  { name: "Scroll", type: "basic" },
+  { name: "Gnosis", type: "basic" },
+  { name: "Fantom", type: "basic" },
+  { name: "Flare", type: "basic" },
+  { name: "Taiko", type: "basic" },
+  { name: "Telos", type: "basic" },
+  { name: "X Layer", type: "basic" },
+  { name: "Somnia", type: "basic" },
+  { name: "Bitcoin · 1 Jan 2027", type: "btc" }
+];
+const track = document.getElementById("chain-track");
+const pillsHtml = chains.map(ch => `<span class="chain-pill ${ch.type}"><span class="dot"></span>${ch.name}</span>`).join("");
+track.innerHTML = pillsHtml + pillsHtml;
+
+// 2. Live aftelklok naar Bitcoin-lancering (1 januari 2027, 00:00 CET)
+const btcTarget = new Date("2027-01-01T00:00:00+01:00").getTime();
+const btcTimer = document.getElementById("btc-timer");
+function updateBtcCountdown() {
+  const diff = btcTarget - Date.now();
+  if (diff <= 0) {
+    btcTimer.textContent = "LIVE!";
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  btcTimer.textContent = `Nog ${d}d ${h}u ${m}m ${s}s`;
+}
+updateBtcCountdown();
+setInterval(updateBtcCountdown, 1000);
+
+// 3. Achtergrond-canvas animatie
 const c = document.getElementById("bg-net"), x = c.getContext("2d");
 let w, h, pts = [];
 function rs() { w = c.width = innerWidth; h = c.height = innerHeight; }
@@ -209,6 +334,7 @@ for (let i = 0; i < 55; i++) {
   requestAnimationFrame(loop);
 })();
 
+// 4. Google Translate (volledige wereldwijde taallijst)
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({
     pageLanguage: "nl",
