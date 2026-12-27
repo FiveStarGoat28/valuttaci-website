@@ -255,26 +255,26 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
     </div>
   </section>
 
-  <!-- 2. Oplossingen per Doelgroep -->
+  <!-- 2. Oplossingen per Doelgroep (Slachtoffers eerst, daarna Retail — beide direct naar Web App) -->
   <section id="doelgroepen" class="sec-block">
     <h2 class="sec" data-t="audTitle">Oplossingen per Doelgroep</h2>
-    <p class="sec-sub" data-t="audSub">Gerichte workflows voor particulieren, gedupeerden, compliance-teams en partners.</p>
+    <p class="sec-sub" data-t="audSub">Directe toegang tot de Interax Manta Web App voor gedupeerden en particulieren, plus zakelijke routes.</p>
     <div class="audience-grid">
       <article class="aud-card">
         <div>
-          <span class="tag" translate="no">01 // RETAIL</span>
-          <h3>Retail &amp; Particulieren</h3>
-          <p>Zelfstandig wallets checken, transacties volgen en risico's herkennen.</p>
-        </div>
-        <button type="button" class="btn btn-p btn-full contact-trigger" data-subject="Retail & Particulieren — Open Web App">Open Web App</button>
-      </article>
-      <article class="aud-card">
-        <div>
-          <span class="tag" translate="no">02 // INCIDENT RESPONSE</span>
+          <span class="tag" translate="no">01 // INCIDENT RESPONSE</span>
           <h3>Slachtoffers van Fraude</h3>
           <p>Snel cryptografisch bewijs (SHA-256) vastleggen en de meldingenwijzer gebruiken voor aangifte.</p>
         </div>
-        <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Slachtoffers van Fraude — Incident Dossier">Start Incident Dossier</button>
+        <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-full">Start Incident Dossier</a>
+      </article>
+      <article class="aud-card">
+        <div>
+          <span class="tag" translate="no">02 // RETAIL</span>
+          <h3>Retail &amp; Particulieren</h3>
+          <p>Zelfstandig wallets checken, transacties volgen en risico's herkennen.</p>
+        </div>
+        <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-s btn-full">Open Web App</a>
       </article>
       <article class="aud-card">
         <div>
@@ -511,7 +511,7 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
   <!-- 4. Slim Zakelijk Contactblok -->
   <section id="contact" class="contact-box" aria-label="Zakelijk Contact">
     <h2 class="sec" style="margin-bottom:6px" data-t="cntTitle">Zakelijk Contact &amp; Aanvraag</h2>
-    <p class="sec-sub" data-t="cntSub">Kies linksboven een doelgroep of pakket om het onderwerp automatisch in te vullen, of verstuur direct je aanvraag naar info@valuttaci.com.</p>
+    <p class="sec-sub" data-t="cntSub">Kies linksboven een zakelijke route of Studio-pakket om het onderwerp automatisch in te vullen, of verstuur direct je aanvraag naar info@valuttaci.com.</p>
     <form class="contact-grid" id="contact-form">
       <div class="field">
         <label for="c-name">Naam / Organisatie</label>
@@ -641,7 +641,7 @@ const SRN = {
   fullTag: "01 // FURU ONDROSOEKI", fullTitle: "6 EVM-netwroki + Sui, Solana & Tron", fullDesc: "Dipi ondrosoeki fu transaksi, risko-score nanga dosye-export.",
   basicTag: "02 // BASI-SCAN", basicTitle: "10 EVM-netwroki", basicDesc: "Esi kontrole fu netwroki nanga transaksi tapu tra keti.",
   btcLbl: "₿ BITCOIN · 1 JANUARI 2027", btcTitle: "UTXO-klusteri live na ini 2027", btcDesc: "Bitcoin o opo tapu 1 januari 2027 na ini Interax Manta.",
-  audTitle: "Lusu gi Ibri Grupu", audSub: "Wroko di fiti gi sma, gedupeerde, bedrif nanga partner.",
+  audTitle: "Lusu gi Ibri Grupu", audSub: "Opo a Web App wantron gi slachtoffer nanga sma, plus zakelik kontakt.",
   p1t: "Pravasi & Seki", p1d: "Bow tapu openbari data. Gebruikers no e gi den private key noso sribi-wroko dati.",
   p2t: "SHA-256 Krakti", p2d: "Srefi-srefi srigi nanga UTC-ten fu raporti èn wet-rei.",
   p3t: "Web, Android & iOS", p3d: "Wan cloud-bouwsel gi esi app na ini moro leki 25 tongo tapu ibri sortu masini.",
