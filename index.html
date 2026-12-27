@@ -55,7 +55,18 @@ h1{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;line-height:1.15;margin-bo
 .pillar h3{font-size:1.05rem;margin-bottom:6px}
 .pillar p{color:var(--muted);font-size:.9rem}
 h2.sec{font-size:1.55rem;margin-bottom:22px}
+.sec-sub{color:var(--muted);margin:-12px 0 24px;font-size:.96rem}
 .dna-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+
+/* Dossiers & Visuele voorbeelden */
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-bottom:32px}
+.preview-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.preview-card img{width:100%;height:200px;object-fit:cover;border-bottom:1px solid var(--border);background:#04070d}
+.preview-body{padding:20px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:12px}
+.preview-body h3{font-size:1.1rem}
+.preview-body p{color:var(--muted);font-size:.88rem}
+.preview-note{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--amber)}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-bottom:76px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
 .card.feat{border-color:rgba(34,211,238,.45);background:linear-gradient(180deg,rgba(34,211,238,.04),var(--card))}
@@ -156,7 +167,7 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
 
   <section style="margin-bottom:68px">
     <h2 class="sec">Het VALUTTACI DNA</h2>
-    <p style="color:var(--muted);margin:-12px 0 24px;font-size:.98rem">
+    <p class="sec-sub">
       Geïnspireerd op <strong style="color:var(--cyan)">Valuta</strong> (waarde) en gebouwd op transparantie — elke letter van onze naam staat voor een kernprincipe:
     </p>
     <div class="dna-grid">
@@ -169,6 +180,49 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
       <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">A — Accuracy</span><p>Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.</p></div>
       <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">C — Compliance</span><p>Altijd gebouwd volgens Europese regels en wetgeving.</p></div>
       <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">I — Innovation</span><p>Continue vernieuwing en vooruitgang in digitale oplossingen.</p></div>
+    </div>
+  </section>
+
+  <!-- Forensische visuals & voorbeelddossier -->
+  <section style="margin-bottom:68px">
+    <h2 class="sec">Dossiers &amp; Forensische Weergaven</h2>
+    <p class="sec-sub">
+      Voorbeelden van dossier-exports, meldwijzer-flows en geldstroomvisualisaties binnen Interax Manta (indicatieve data-analyse, geen juridisch document).
+    </p>
+    <div class="preview-grid">
+      <article class="preview-card">
+        <img src="dossier-preview.jpg" alt="Forensisch Incident Dossier voorbeeld">
+        <div class="preview-body">
+          <div>
+            <span class="preview-note">DOSSIER · SHA-256</span>
+            <h3>Forensisch Incident Dossier</h3>
+            <p>Gestructureerde samenvatting van risicoscore, hops, chain-of-custody en verificatie-QR.</p>
+          </div>
+          <div class="btns">
+            <a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener" class="btn btn-p">Open voorbeeld-PDF</a>
+          </div>
+        </div>
+      </article>
+      <article class="preview-card">
+        <img src="preview-money-flow.jpg" alt="Geldstroomvisualisatie concept">
+        <div class="preview-body">
+          <div>
+            <span class="preview-note">AI-CONCEPT / MOCK-UP</span>
+            <h3>Geldstroomvisualisatie</h3>
+            <p>Visuele ketenweergave van inkomende en uitgaande transfers met zijtakken.</p>
+          </div>
+        </div>
+      </article>
+      <article class="preview-card">
+        <img src="preview-reporting-guide.jpg" alt="Meldingenwijzer concept">
+        <div class="preview-body">
+          <div>
+            <span class="preview-note">AI-CONCEPT / MOCK-UP</span>
+            <h3>Meldingenwijzer (Reporting Guide)</h3>
+            <p>Stappenplan voor directe beveiliging, bewijsbehoud en melding bij instanties.</p>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -215,13 +269,14 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
         <div class="flinks">
           <a href="https://www.youtube.com/@Valuttaci" target="_blank" rel="noopener" translate="no">YouTube (@Valuttaci)</a>
           <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" translate="no">Interax Manta Web App</a>
+          <a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener">Voorbeelddossier (PDF)</a>
           <a href="https://interaxmanta.com" target="_blank" rel="noopener">Privacyverklaring</a>
           <a href="mailto:info@valuttaci.com" translate="no">info@valuttaci.com</a>
         </div>
       </div>
     </div>
     <p class="fallback-note" translate="no">
-      Wereldwijde vertaling via Google Translate of de ingebouwde vertaalfunctie van je browser. Automatische vertaling is geen juridisch advies.
+      Wereldwijde vertaling via Google Translate of de ingebouwde vertaalfunctie van je browser. Automatische vertaling en dossier-exports zijn geen juridisch advies of officieel proces-verbaal.
     </p>
     <div class="copy">
       <span>© 2026–2027 Valuttaci. All rights reserved.</span>
@@ -264,11 +319,9 @@ const basicChains = ["Optimism","Linea","Scroll","Gnosis","Fantom","Flare","Taik
 const renderPill = (name, label, extraClass = "") =>
   `<span class="chain-pill ${extraClass}"><span class="ico">${ICONS[name] || ""}</span>${label || name}</span>`;
 
-// 1. Overzichtschips vullen
 document.getElementById("full-chips").innerHTML = fullChains.map(n => renderPill(n, n, "full")).join("");
 document.getElementById("basic-chips").innerHTML = basicChains.map(n => renderPill(n, n, "basic")).join("");
 
-// 2. Doorlopende ticker-banner vullen (2x voor naadloze loop)
 const marqueeItems = [
   ...fullChains.map(n => renderPill(n, n, "full")),
   ...basicChains.map(n => renderPill(n, n, "basic")),
@@ -276,7 +329,7 @@ const marqueeItems = [
 ].join("");
 document.getElementById("chain-track").innerHTML = marqueeItems + marqueeItems;
 
-// 3. Live aftelklok naar Bitcoin-lancering (1 januari 2027, 00:00 CET)
+// Live aftelklok naar Bitcoin-lancering (1 januari 2027, 00:00 CET)
 const btcTarget = new Date("2027-01-01T00:00:00+01:00").getTime();
 const btcTimer = document.getElementById("btc-timer");
 function updateBtcCountdown() {
@@ -294,7 +347,7 @@ function updateBtcCountdown() {
 updateBtcCountdown();
 setInterval(updateBtcCountdown, 1000);
 
-// 4. Achtergrond-canvas animatie
+// Achtergrond-canvas animatie
 const c = document.getElementById("bg-net"), x = c.getContext("2d");
 let w, h, pts = [];
 function rs() { w = c.width = innerWidth; h = c.height = innerHeight; }
@@ -329,7 +382,7 @@ for (let i = 0; i < 55; i++) {
   requestAnimationFrame(loop);
 })();
 
-// 5. Google Translate (volledige wereldwijde taallijst)
+// Google Translate (volledige wereldwijde taallijst)
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({
     pageLanguage: "nl",
