@@ -41,16 +41,16 @@ h1{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;line-height:1.15;margin-bo
 .chain-pill .ico svg{width:18px;height:18px;display:block}
 .chain-pill.btc{border-color:rgba(245,158,11,.5);color:var(--amber)}
 
-/* Netwerk-overzicht + BTC Aftelklok */
-.networks-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:56px}
-.net-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
-.net-head p{color:var(--muted);font-size:.94rem;max-width:600px}
-.btc-countdown{background:linear-gradient(90deg,rgba(245,158,11,.12),rgba(245,158,11,.04));border:1px solid rgba(245,158,11,.45);border-radius:12px;padding:10px 16px;font-family:'JetBrains Mono',monospace;text-align:right}
-.btc-countdown .lbl{font-size:.7rem;color:var(--amber);letter-spacing:.08em;font-weight:700;display:block}
-.btc-countdown .time{font-size:.95rem;color:var(--text);font-weight:700}
-.net-group{margin-top:16px}
-.net-group h4{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);letter-spacing:.08em;margin-bottom:10px;text-transform:uppercase}
-.net-chips{display:flex;flex-wrap:wrap;gap:8px}
+/* Netwerk-blokken in dezelfde stijl als pillars & roadmap */
+.net-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:20px}
+.net-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.net-card.btc-card{border-color:rgba(245,158,11,.45)}
+.net-tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan);display:block;font-weight:700}
+.net-card.btc-card .net-tag{color:var(--amber)}
+.net-card h3{font-size:1.08rem}
+.net-card p{color:var(--muted);font-size:.9rem}
+.net-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btc-time{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;color:var(--text);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:10px 14px;display:inline-block;width:fit-content}
 
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:68px}
 .pillar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
@@ -151,24 +151,31 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
 </section>
 
 <main class="wrap">
-  <!-- Netwerkoverzicht & Live Bitcoin Aftelklok -->
-  <section class="networks-box">
-    <div class="net-head">
-      <p data-t="netSummary">Ondersteunt <strong>16 EVM-netwerken</strong>: 6 met volledige analyse en 10 met basisscan, plus <strong>Sui</strong>, <strong>Solana</strong> en <strong>Tron</strong>. Bitcoin volgt op <strong>1 januari 2027</strong>.</p>
-      <div class="btc-countdown" id="btc-box">
-        <span class="lbl" data-t="btcLbl">₿ BITCOIN · 1 JANUARI 2027</span>
-        <span class="time" id="btc-timer">Laden...</span>
-      </div>
-    </div>
-
-    <div class="net-group">
-      <h4 data-t="fullLbl">Volledige analyse · 6 EVM-netwerken + Sui, Solana &amp; Tron</h4>
-      <div class="net-chips" id="full-chips" translate="no"></div>
-    </div>
-
-    <div class="net-group">
-      <h4 data-t="basicLbl">Basisscan · 10 EVM-netwerken</h4>
-      <div class="net-chips" id="basic-chips" translate="no"></div>
+  <!-- Netwerkdekking in dezelfde kaartstijl als pillars & roadmap -->
+  <section style="margin-bottom:68px">
+    <h2 class="sec" data-t="netTitle">Netwerkdekking</h2>
+    <p class="sec-sub" data-t="netSummary">
+      Ondersteunt <strong>16 EVM-netwerken</strong>: 6 met volledige analyse en 10 met basisscan, plus <strong>Sui</strong>, <strong>Solana</strong> en <strong>Tron</strong>. Bitcoin volgt op <strong>1 januari 2027</strong>.
+    </p>
+    <div class="net-grid">
+      <article class="net-card">
+        <span class="net-tag" data-t="fullTag">01 // VOLLEDIGE ANALYSE</span>
+        <h3 data-t="fullTitle">6 EVM-netwerken + Sui, Solana &amp; Tron</h3>
+        <p data-t="fullDesc">Diepgaande ketentransfer-analyse, risicoscores en dossier-exports.</p>
+        <div class="net-chips" id="full-chips" translate="no"></div>
+      </article>
+      <article class="net-card">
+        <span class="net-tag" data-t="basicTag">02 // BASISSCAN</span>
+        <h3 data-t="basicTitle">10 EVM-netwerken</h3>
+        <p data-t="basicDesc">Snelle netwerkdetectie en basis-transactiecontrole op aanvullende chains.</p>
+        <div class="net-chips" id="basic-chips" translate="no"></div>
+      </article>
+      <article class="net-card btc-card">
+        <span class="net-tag" data-t="btcLbl">₿ BITCOIN · 1 JANUARI 2027</span>
+        <h3 data-t="btcTitle">UTXO-clustering live in 2027</h3>
+        <p data-t="btcDesc">Bitcoin-ondersteuning opent op 1 januari 2027 binnen Interax Manta.</p>
+        <div class="btc-time" id="btc-timer">Laden...</div>
+      </article>
     </div>
   </section>
 
@@ -334,10 +341,17 @@ const SRN = {
   badge: "WEB3 COMPLIANCE & FORENSIC SOFTWARE",
   h1: "Betrowu dijitali wrokosani gi wan opregti grontapu.",
   sub: "Valuttaci e meki bun software, blockchain-onderzoek-tools nanga fintech-bouwsel di e wroko esi, krin èn kan konfirmeeri.",
+  netTitle: "Netwroki-dekking",
   netSummary: "E hori <strong>16 EVM-netwroki</strong>: 6 nanga furu ondrosoeki èn 10 nanga basi-scan, makandra nanga <strong>Sui</strong>, <strong>Solana</strong> nanga <strong>Tron</strong>. Bitcoin o kon tapu <strong>1 januari 2027</strong>.",
+  fullTag: "01 // FURU ONDROSOEKI",
+  fullTitle: "6 EVM-netwroki + Sui, Solana & Tron",
+  fullDesc: "Dipi ondrosoeki fu transaksi, risko-score nanga dosye-export.",
+  basicTag: "02 // BASI-SCAN",
+  basicTitle: "10 EVM-netwroki",
+  basicDesc: "Esi kontrole fu netwroki nanga transaksi tapu tra keti.",
   btcLbl: "₿ BITCOIN · 1 JANUARI 2027",
-  fullLbl: "Furu ondrosoeki · 6 EVM-netwroki + Sui, Solana & Tron",
-  basicLbl: "Basi-scan · 10 EVM-netwroki",
+  btcTitle: "UTXO-klusteri live na ini 2027",
+  btcDesc: "Bitcoin o opo tapu 1 januari 2027 na ini Interax Manta.",
   p1t: "Pravasi & Seki",
   p1d: "Bow tapu openbari data. Gebruikers no e gi den private key noso sribi-wroko dati.",
   p2t: "SHA-256 Krakti",
@@ -410,6 +424,7 @@ srnBtn.addEventListener("click", () => {
     const key = el.getAttribute("data-t");
     el.innerHTML = srnActive && SRN[key] ? SRN[key] : html;
   });
+  updateBtcCountdown();
 });
 
 // Helper voor strakke SVG-badge-icoontjes (zonder externe afbeeldingen)
