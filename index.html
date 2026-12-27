@@ -16,8 +16,6 @@ header{border-bottom:1px solid var(--border);padding:14px 0;background:rgba(6,10
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:.12em}
 .brand img{width:36px;height:36px;border-radius:8px;object-fit:cover;border:1px solid rgba(34,211,238,.35)}
-.lang-select{font-family:'JetBrains Mono',monospace;background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.8rem}
-.lang-select:hover,.lang-select:focus{border-color:var(--cyan);outline:none}
 .hero{padding:40px 0 60px;text-align:center}
 .hero-banner{width:100%;max-height:420px;object-fit:cover;border-radius:18px;border:1px solid rgba(34,211,238,.3);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 30px rgba(168,85,247,.15);margin-bottom:36px}
 .badge{font-family:'JetBrains Mono',monospace;display:inline-block;background:linear-gradient(90deg,rgba(34,211,238,.12),rgba(168,85,247,.12));color:var(--cyan);border:1px solid rgba(34,211,238,.3);padding:5px 14px;border-radius:99px;font-size:.78rem;margin-bottom:18px}
@@ -47,6 +45,29 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
 .flinks{display:flex;flex-direction:column;gap:6px}
 .flinks a:hover{color:var(--cyan)}
 .copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* Google Translate netjes in de donkere header */
+.goog-te-banner-frame,iframe.skiptranslate{display:none!important}
+body{top:0!important;position:static!important}
+.goog-te-gadget{color:transparent!important;font-size:0!important;line-height:0!important}
+.goog-te-gadget span,.goog-te-gadget img{display:none!important}
+.goog-te-gadget .goog-te-combo{
+  display:inline-block!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+  font-family:'JetBrains Mono',monospace!important;
+  background:var(--card)!important;
+  color:var(--text)!important;
+  border:1px solid var(--border)!important;
+  border-radius:8px!important;
+  padding:6px 10px!important;
+  cursor:pointer!important;
+  max-width:210px!important;
+}
+.goog-te-gadget .goog-te-combo:hover,.goog-te-gadget .goog-te-combo:focus{
+  border-color:var(--cyan)!important;
+  outline:none!important;
+}
 </style>
 </head>
 <body>
@@ -57,69 +78,65 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
       <img src="logo.jpg" alt="Valuttaci Logo">
       VALUTTACI
     </a>
-    <select id="lang-switch" class="lang-select" aria-label="Taalkeuze">
-      <option value="nl" selected>NL</option>
-      <option value="en">EN</option>
-      <option value="de">DE</option>
-    </select>
+    <div id="google_translate_element" translate="no"></div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
     <img src="hero.jpg" alt="Valuttaci Web3 Compliance & Forensic Software" class="hero-banner">
-    <div class="badge" data-i="badge">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
-    <h1 data-i="h1">Betrouwbare digitale tools voor een transparante wereld.</h1>
-    <p data-i="sub">Valuttaci ontwikkelt hoogwaardige softwareproducten, blockchain-forensische tools en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
+    <div class="badge">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
+    <h1>Betrouwbare digitale tools voor een transparante wereld.</h1>
+    <p>Valuttaci ontwikkelt hoogwaardige softwareproducten, blockchain-forensische tools en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
   </section>
 
   <section class="pillars">
-    <div class="pillar"><span class="tag" translate="no">01 // ZERO-TRUST</span><h3 data-i="p1t">Privacy &amp; Veiligheid</h3><p data-i="p1d">Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.</p></div>
-    <div class="pillar"><span class="tag" translate="no">02 // VERIFIABLE</span><h3 data-i="p2t">SHA-256 Integriteit</h3><p data-i="p2d">Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.</p></div>
-    <div class="pillar"><span class="tag" translate="no">03 // MULTI-PLATFORM</span><h3 data-i="p3t">Web, Android &amp; iOS</h3><p data-i="p3d">Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.</p></div>
+    <div class="pillar"><span class="tag" translate="no">01 // ZERO-TRUST</span><h3>Privacy &amp; Veiligheid</h3><p>Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.</p></div>
+    <div class="pillar"><span class="tag" translate="no">02 // VERIFIABLE</span><h3>SHA-256 Integriteit</h3><p>Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.</p></div>
+    <div class="pillar"><span class="tag" translate="no">03 // MULTI-PLATFORM</span><h3>Web, Android &amp; iOS</h3><p>Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.</p></div>
   </section>
 
   <section style="margin-bottom:68px">
-    <h2 class="sec" data-i="dnaTitle">Het VALUTTACI DNA</h2>
-    <p style="color:var(--muted);margin:-12px 0 24px;font-size:.98rem" data-i="dnaSub">
+    <h2 class="sec">Het VALUTTACI DNA</h2>
+    <p style="color:var(--muted);margin:-12px 0 24px;font-size:.98rem">
       Geïnspireerd op <strong style="color:var(--cyan)">Valuta</strong> (waarde) en gebouwd op transparantie — elke letter van onze naam staat voor een kernprincipe:
     </p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px">
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">V — Value</span><p data-i="dnaV">Waarde creëren en beschermen voor gebruikers en bedrijven.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">A — Architecture</span><p data-i="dnaA">Sterke, veilige en toekomstbestendige software bouwen.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">L — Logic</span><p data-i="dnaL">Slimme, geautomatiseerde en heldere systemen.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">U — Utility</span><p data-i="dnaU">Praktische tools waar mensen direct iets aan hebben.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">T — Trust</span><p data-i="dnaT1">Vertrouwen als onmisbaar fundament onder elk product.</p></div>
-      <div class="pillar" style="border-color:rgba(34,211,238,.45)"><span class="tag" style="font-size:1.05rem;font-weight:800">T — Transparency</span><p data-i="dnaT2">Volledige openheid en eerlijkheid in data en werkwijze.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">A — Accuracy</span><p data-i="dnaA2">Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">C — Compliance</span><p data-i="dnaC">Altijd gebouwd volgens Europese regels en wetgeving.</p></div>
-      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">I — Innovation</span><p data-i="dnaI">Continue vernieuwing en vooruitgang in digitale oplossingen.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">V — Value</span><p>Waarde creëren en beschermen voor gebruikers en bedrijven.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">A — Architecture</span><p>Sterke, veilige en toekomstbestendige software bouwen.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">L — Logic</span><p>Slimme, geautomatiseerde en heldere systemen.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">U — Utility</span><p>Praktische tools waar mensen direct iets aan hebben.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">T — Trust</span><p>Vertrouwen als onmisbaar fundament onder elk product.</p></div>
+      <div class="pillar" style="border-color:rgba(34,211,238,.45)"><span class="tag" style="font-size:1.05rem;font-weight:800">T — Transparency</span><p>Volledige openheid en eerlijkheid in data en werkwijze.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">A — Accuracy</span><p>Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">C — Compliance</span><p>Altijd gebouwd volgens Europese regels en wetgeving.</p></div>
+      <div class="pillar"><span class="tag" style="font-size:1.05rem;font-weight:800">I — Innovation</span><p>Continue vernieuwing en vooruitgang in digitale oplossingen.</p></div>
     </div>
   </section>
 
   <section>
-    <h2 class="sec" data-i="prod">Product Ecosysteem</h2>
+    <h2 class="sec">Product Ecosysteem</h2>
     <div class="grid">
       <article class="card feat">
         <div>
-          <div class="st live" data-i="st1">● LIVE · HOOFDPRODUCT</div>
+          <div class="st live">● LIVE · HOOFDPRODUCT</div>
           <h3 translate="no">Interax Manta</h3>
-          <p data-i="manta">Multi-Chain Forensic Scanner &amp; Crypto Tracker voor 29+ netwerken. Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.</p>
+          <p>Multi-Chain Forensic Scanner &amp; Crypto Tracker voor 29+ netwerken. Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.</p>
         </div>
         <div class="btns">
-          <a id="btn-web" href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p" data-i="web">Open Web App</a>
-          <a id="btn-play" href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s" translate="no">Google Play</a>
+          <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p">Open Web App</a>
+          <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s" translate="no">Google Play</a>
           <a href="https://youtube.com/@Valuttaci" target="_blank" rel="noopener" class="btn btn-s" translate="no">▶ YouTube</a>
         </div>
       </article>
       <article class="card">
         <div>
-          <div class="st soon" data-i="st2">○ ROADMAP · 2027</div>
-          <h3 data-i="nextT">Nieuwe Digitale Diensten</h3>
-          <p data-i="nextD">Valuttaci breidt haar portfolio actief uit met nieuwe verificatietools en fintech-oplossingen. Nieuwe lanceringen volgen in 2027.</p>
+          <div class="st soon">○ ROADMAP · 2027</div>
+          <h3>Nieuwe Digitale Diensten</h3>
+          <p>Valuttaci breidt haar portfolio actief uit met nieuwe verificatietools en fintech-oplossingen. Nieuwe lanceringen volgen in 2027.</p>
         </div>
         <div class="btns">
-          <a href="mailto:info@valuttaci.com" class="btn btn-s" data-i="inq">Zakelijk Contact</a>
+          <a href="mailto:info@valuttaci.com" class="btn btn-s">Zakelijk Contact</a>
         </div>
       </article>
     </div>
@@ -131,125 +148,28 @@ footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font
     <div class="fgrid">
       <div class="fcol">
         <h4 translate="no">Valuttaci</h4>
-        <p data-i="tn">Handelsnamen: Valuttaci · Interax Manta · Manta</p>
+        <p>Handelsnamen: Valuttaci · Interax Manta · Manta</p>
         <p>Apeldoorn, The Netherlands</p>
-        <p data-i="kvk">KvK: [Invullen op 29 dec 2026]</p>
+        <p>KvK: [Invullen op 29 dec 2026]</p>
       </div>
       <div class="fcol">
-        <h4 data-i="leg">Juridisch &amp; Contact</h4>
+        <h4>Juridisch &amp; Contact</h4>
         <div class="flinks">
           <a href="https://www.youtube.com/@Valuttaci" target="_blank" rel="noopener" translate="no">YouTube (@Valuttaci)</a>
           <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" translate="no">Interax Manta Web App</a>
-          <a href="https://interaxmanta.com" target="_blank" rel="noopener" data-i="priv">Privacyverklaring</a>
+          <a href="https://interaxmanta.com" target="_blank" rel="noopener">Privacyverklaring</a>
           <a href="mailto:info@valuttaci.com" translate="no">info@valuttaci.com</a>
         </div>
       </div>
     </div>
     <div class="copy">
       <span>© 2026–2027 Valuttaci. All rights reserved.</span>
-      <span data-i="fn">Web3 Compliance &amp; Forensic Software</span>
+      <span>Web3 Compliance &amp; Forensic Software</span>
     </div>
   </div>
 </footer>
 
 <script>
-const i18n = {
-  nl: {
-    badge: "WEB3 COMPLIANCE & FORENSIC SOFTWARE",
-    h1: "Betrouwbare digitale tools voor een transparante wereld.",
-    sub: "Valuttaci ontwikkelt hoogwaardige softwareproducten, blockchain-forensische tools en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.",
-    p1t: "Privacy & Veiligheid", p1d: "Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.",
-    p2t: "SHA-256 Integriteit", p2d: "Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.",
-    p3t: "Web, Android & iOS", p3d: "Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.",
-    dnaTitle: "Het VALUTTACI DNA",
-    dnaSub: 'Geïnspireerd op <strong style="color:var(--cyan)">Valuta</strong> (waarde) en gebouwd op transparantie — elke letter van onze naam staat voor een kernprincipe:',
-    dnaV: "Waarde creëren en beschermen voor gebruikers en bedrijven.",
-    dnaA: "Sterke, veilige en toekomstbestendige software bouwen.",
-    dnaL: "Slimme, geautomatiseerde en heldere systemen.",
-    dnaU: "Praktische tools waar mensen direct iets aan hebben.",
-    dnaT1: "Vertrouwen als onmisbaar fundament onder elk product.",
-    dnaT2: "Volledige openheid en eerlijkheid in data en werkwijze.",
-    dnaA2: "Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.",
-    dnaC: "Altijd gebouwd volgens Europese regels en wetgeving.",
-    dnaI: "Continue vernieuwing en vooruitgang in digitale oplossingen.",
-    prod: "Product Ecosysteem", st1: "● LIVE · HOOFDPRODUCT",
-    manta: "Multi-Chain Forensic Scanner & Crypto Tracker voor 29+ netwerken. Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.",
-    web: "Open Web App", st2: "○ ROADMAP · 2027", nextT: "Nieuwe Digitale Diensten",
-    nextD: "Valuttaci breidt haar portfolio actief uit met nieuwe verificatietools en fintech-oplossingen. Nieuwe lanceringen volgen in 2027.",
-    inq: "Zakelijk Contact", tn: "Handelsnamen: Valuttaci · Interax Manta · Manta",
-    kvk: "KvK: [Invullen op 29 dec 2026]", leg: "Juridisch & Contact", priv: "Privacyverklaring",
-    fn: "Web3 Compliance & Forensic Software"
-  },
-  en: {
-    badge: "WEB3 COMPLIANCE & FORENSIC SOFTWARE",
-    h1: "Reliable digital tools for a transparent world.",
-    sub: "Valuttaci builds software products, blockchain forensic tools, and fintech architecture focused on speed, clarity, and verifiable integrity.",
-    p1t: "Privacy & Security", p1d: "Built on public data. Users never share private keys or sensitive credentials.",
-    p2t: "SHA-256 Integrity", p2d: "Automated cryptographic sealing and UTC timestamps ready for reporting and compliance.",
-    p3t: "Web, Android & iOS", p3d: "One unified cloud architecture for fast apps across devices.",
-    dnaTitle: "The VALUTTACI DNA",
-    dnaSub: 'Inspired by <strong style="color:var(--cyan)">Value</strong> and built on transparency — every letter of our name stands for a core principle:',
-    dnaV: "Creating and protecting value for users and businesses.",
-    dnaA: "Building strong, secure, and future-proof software.",
-    dnaL: "Smart, automated, and clear systems.",
-    dnaU: "Practical tools people can use right away.",
-    dnaT1: "Trust as the indispensable foundation of every product.",
-    dnaT2: "Full openness and honesty in data and methodology.",
-    dnaA2: "Accuracy and factual, verifiable evidence.",
-    dnaC: "Built in alignment with European rules and legislation.",
-    dnaI: "Continuous renewal and progress in digital solutions.",
-    prod: "Product Ecosystem", st1: "● LIVE · FLAGSHIP",
-    manta: "Multi-Chain Forensic Scanner & Crypto Tracker for 29+ networks. Trace transactions, analyze wallet risks, and export SHA-256-sealed PDF dossiers.",
-    web: "Open Web App", st2: "○ ROADMAP · 2027", nextT: "Upcoming Digital Services",
-    nextD: "Valuttaci is expanding its portfolio with verification tools and fintech solutions. New launches follow in 2027.",
-    inq: "Business Inquiry", tn: "Trade names: Valuttaci · Interax Manta · Manta",
-    kvk: "Chamber of Commerce: [Pending]", leg: "Legal & Contact", priv: "Privacy Policy",
-    fn: "Web3 Compliance & Forensic Software"
-  },
-  de: {
-    badge: "WEB3 COMPLIANCE & FORENSIC SOFTWARE",
-    h1: "Zuverlässige digitale Tools für eine transparente Welt.",
-    sub: "Valuttaci entwickelt Softwareprodukte, Blockchain-Forensik-Tools und Fintech-Architektur mit Fokus auf Tempo, Klarheit und Integrität.",
-    p1t: "Datenschutz & Sicherheit", p1d: "Basiert auf öffentlichen Daten. Nutzer teilen niemals Private Keys oder Zugangsdaten.",
-    p2t: "SHA-256-Integrität", p2d: "Kryptografische Versiegelung und UTC-Zeitstempel für Berichte und Compliance.",
-    p3t: "Web, Android & iOS", p3d: "Eine einheitliche Cloud-Architektur für schnelle Apps auf allen Geräten.",
-    dnaTitle: "Die VALUTTACI-DNA",
-    dnaSub: 'Inspiriert von <strong style="color:var(--cyan)">Wert</strong> und aufgebaut auf Transparenz — jeder Buchstabe unseres Namens steht für ein Grundprinzip:',
-    dnaV: "Wert schaffen und schützen für Nutzer und Unternehmen.",
-    dnaA: "Starke, sichere und zukunftssichere Software entwickeln.",
-    dnaL: "Smarte, automatisierte und klare Systeme.",
-    dnaU: "Praktische Tools mit direktem Nutzen.",
-    dnaT1: "Vertrauen als unverzichtbares Fundament jedes Produkts.",
-    dnaT2: "Volle Offenheit und Ehrlichkeit bei Daten und Methodik.",
-    dnaA2: "Genauigkeit und sachliche, überprüfbare Nachweise.",
-    dnaC: "Entwickelt im Einklang mit europäischen Regeln und Gesetzen.",
-    dnaI: "Kontinuierliche Erneuerung und Fortschritt bei digitalen Lösungen.",
-    prod: "Produkt-Ökosystem", st1: "● LIVE · HAUPTPRODUKT",
-    manta: "Multi-Chain Forensic Scanner & Crypto Tracker für 29+ Netzwerke. Transaktionen verfolgen, Risiken prüfen und SHA-256-PDF-Dossiers erstellen.",
-    web: "Web-App öffnen", st2: "○ ROADMAP · 2027", nextT: "Neue Digitale Dienste",
-    nextD: "Valuttaci erweitert das Portfolio um Verifikationstools und Fintech-Lösungen. Weitere Starts folgen 2027.",
-    inq: "Geschäftskontakt", tn: "Handelsnamen: Valuttaci · Interax Manta · Manta",
-    kvk: "Handelsregister: [Ausstehend]", leg: "Rechtliches & Kontakt", priv: "Datenschutzerklärung",
-    fn: "Web3 Compliance & Forensic Software"
-  }
-};
-
-const langSwitch = document.getElementById("lang-switch");
-function applyLang(lang) {
-  const dict = i18n[lang] || i18n.nl;
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i]").forEach(el => {
-    const key = el.getAttribute("data-i");
-    if (!dict[key]) return;
-    if (key === "dnaSub") {
-      el.innerHTML = dict[key];
-    } else {
-      el.textContent = dict[key];
-    }
-  });
-}
-langSwitch.addEventListener("change", e => applyLang(e.target.value));
-
 const c = document.getElementById("bg-net"), x = c.getContext("2d");
 let w, h, pts = [];
 function rs() { w = c.width = innerWidth; h = c.height = innerHeight; }
@@ -283,6 +203,14 @@ for (let i = 0; i < 55; i++) {
   }
   requestAnimationFrame(loop);
 })();
+
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: "nl",
+    autoDisplay: false
+  }, "google_translate_element");
+}
 </script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
