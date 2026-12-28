@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roadmap 2027+ — Valuttaci</title>
-  <meta name="description" content="Bekijk de ontwikkeling en geplande mijlpalen van Interax Manta en Valuttaci vanaf 2027.">
+  <title>Roadmap &amp; Bitcoin — Valuttaci</title>
+  <meta name="description" content="Ontwikkelplanning van Valuttaci en Interax Manta: multi-chain basis, Bitcoin-lancering op 1 jan 2027 en compliance-uitbreidingen.">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --bg:#060a12; --card:#0c1322; --border:#1e293b; --text:#f8fafc; --muted:#b8c4d4; --cyan:#22d3ee; --purple:#a855f7; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     html { scroll-behavior:smooth; overflow-x:clip; }
-    body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:clip; width:100%; min-height:100vh; display:flex; flex-direction:column; top:0 !important; position:static !important; }
+    body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; overflow-x:clip; width:100%; min-height:100vh; display:flex; flex-direction:column; top:0 !important; position:static !important; }
     main { flex:1; } a { color:inherit; text-decoration:none; } img, svg, canvas { max-width:100%; height:auto; }
     .wrap { max-width:1080px; width:100%; margin:0 auto; padding:0 20px; }
     @media (min-width:640px) { .wrap { padding:0 24px; } }
     :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
     .skip-link { position:absolute; left:-9999px; top:0; background:var(--cyan); color:#040914; font-weight:800; padding:12px 18px; z-index:1000; }
     .skip-link:focus { left:12px; top:12px; }
-    .bg-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; opacity:.5; }
+    .bg-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; opacity:.45; }
+
     header { border-bottom:1px solid var(--border); padding:12px 0; background:rgba(6,10,18,.96); backdrop-filter:blur(12px); position:sticky; top:0; z-index:50; }
     .nav { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; position:relative; }
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.08rem; letter-spacing:.12em; flex-shrink:0; }
     .brand img { width:32px; height:32px; border-radius:8px; object-fit:cover; border:1px solid rgba(34,211,238,.4); }
-    .nav-right { display:flex; align-items:center; gap:8px; }
+    .nav-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .menu-toggle { display:inline-flex; align-items:center; justify-content:center; width:40px; height:36px; border-radius:9px; background:var(--card); border:1px solid var(--border); color:var(--text); font-size:1.15rem; cursor:pointer; }
     .nav-links { display:none; flex-direction:column; gap:6px; position:absolute; top:calc(100% + 10px); left:0; right:0; background:#070d18; border:1px solid var(--border); border-radius:14px; padding:14px; z-index:60; }
     .nav-links.open { display:flex; }
@@ -35,6 +36,11 @@
       .nav-links { display:flex; flex-direction:row; align-items:center; gap:4px; position:static; background:transparent; border:none; padding:0; }
       .nav-links a { padding:7px 12px; font-size:.86rem; white-space:nowrap; }
     }
+    .nav-cta { display:inline-flex; align-items:center; gap:6px; }
+    .btn-mini { padding:7px 12px; border-radius:8px; font-size:.8rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+    .btn-mini-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
+    .btn-mini-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+
     .lang-controls { display:flex; align-items:center; gap:6px; flex-shrink:0; }
     .lang-switcher { display:inline-flex; align-items:center; gap:2px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); padding:2px; border-radius:999px; }
     .lang-btn { display:inline-flex; align-items:center; gap:4px; background:transparent; border:none; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; padding:4px 8px; border-radius:999px; cursor:pointer; }
@@ -51,33 +57,42 @@
     .gt-option:hover, .gt-option.active { background:rgba(34,211,238,.14); color:var(--cyan); }
     .gt-option-left { display:flex; align-items:center; gap:9px; min-width:0; flex:1; }
     .gt-code { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; flex-shrink:0; }
-    @media (max-width:768px) {
-      .gt-menu { position:fixed; left:16px; right:16px; inset-inline-start:16px; inset-inline-end:16px; width:auto; max-width:calc(100vw - 32px); max-height:calc(100dvh - 140px); }
-      .gt-list { max-height:calc(100dvh - 210px); }
-    }
     .goog-te-banner-frame, iframe.skiptranslate, .goog-te-gadget-icon, .goog-te-gadget, .goog-te-gadget select, .goog-te-combo { display:none !important; }
     .gt-native-host { position:fixed; left:-9999px; top:0; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none; }
-    .page-head { padding:44px 0 12px; }
+
+    .sr-banner { display:none; margin:0 0 18px; max-width:660px; padding:8px 16px; border-radius:999px; background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.35); color:#bae6fd; font-size:.86rem; font-weight:600; }
+    .sr-banner.show { display:inline-block; }
+
+    .page-head { padding:44px 0 18px; }
     .badge { font-family:'JetBrains Mono',monospace; display:inline-block; background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(168,85,247,.14)); color:var(--cyan); border:1px solid rgba(34,211,238,.35); padding:5px 14px; border-radius:99px; font-size:.75rem; margin-bottom:14px; }
-    h1 { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:800; line-height:1.15; margin-bottom:12px; }
-    .sec-sub { color:var(--muted); margin:0 0 24px; font-size:.96rem; max-width:720px; }
-    .sec-block { margin:48px 0; }
-    .grid-4 { display:grid; grid-template-columns:1fr; gap:18px; }
-    @media (min-width:640px) { .grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (min-width:1024px) { .grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-    .road-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px; min-width:0; }
-    .road-tag { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:#fcd34d; font-weight:700; display:block; }
-    .road-card h3 { font-size:1.08rem; }
-    .road-card p { color:var(--muted); font-size:.92rem; }
-    .btc-time { font-family:'JetBrains Mono',monospace; font-size:1rem; font-weight:700; background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.4); border-radius:10px; padding:10px 14px; width:fit-content; margin-top:auto; }
-    footer { border-top:1px solid var(--border); padding:40px 0 28px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:40px; }
-    .fgrid { display:grid; grid-template-columns:1fr; gap:28px; }
+    h1 { font-size:clamp(1.85rem,4.8vw,2.75rem); font-weight:800; line-height:1.15; margin-bottom:12px; }
+    .sec-sub { color:var(--muted); font-size:.98rem; max-width:740px; margin-bottom:28px; }
+
+    .timeline { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:32px; }
+    @media (min-width:820px) { .timeline { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .phase { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+    .phase.live { border-color:rgba(16,185,129,.45); }
+    .phase.btc { border-color:rgba(245,158,11,.5); }
+    .phase-tag { font-family:'JetBrains Mono',monospace; font-size:.74rem; font-weight:700; color:var(--cyan); }
+    .phase.live .phase-tag { color:#6ee7b7; }
+    .phase.btc .phase-tag { color:#fcd34d; }
+    .phase h2 { font-size:1.18rem; }
+    .phase ul { padding-left:18px; color:var(--muted); font-size:.9rem; display:flex; flex-direction:column; gap:6px; }
+
+    .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:28px 0 44px; }
+    @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
+    .btn { padding:11px 18px; min-height:44px; border-radius:10px; font-size:.9rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; }
+    .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
+    .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+
+    footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; }
+    .fgrid { display:grid; grid-template-columns:1fr; gap:24px; }
     @media (min-width:720px) { .fgrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .fcol h3 { color:var(--text); font-size:.96rem; margin-bottom:10px; }
+    .fcol h3 { color:var(--text); font-size:.94rem; margin-bottom:10px; }
     .flinks { display:flex; flex-direction:column; gap:6px; }
     .flinks a:hover { color:var(--cyan); text-decoration:underline; }
-    .risk-banner { margin-top:26px; padding:14px 16px; border-radius:12px; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#e2e8f0; font-size:.82rem; }
-    .copy { margin-top:20px; padding-top:16px; border-top:1px solid var(--border); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .risk-banner { margin-top:22px; padding:12px 16px; border-radius:12px; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#e2e8f0; font-size:.82rem; }
+    .copy { margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   </style>
 </head>
 <body>
@@ -88,13 +103,17 @@
     <div class="wrap nav">
       <a href="index.html" class="brand" translate="no"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
       <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html" aria-current="page">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="features.html" data-i18n="nav_features">Features</a>
+        <a href="roadmap.html" aria-current="page" data-i18n="nav_roadmap">Roadmap</a>
+        <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
+        <div class="nav-cta">
+          <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn-mini btn-mini-p" data-i18n="cta_open_app">Open App</a>
+          <a href="prijzen.html" class="btn-mini btn-mini-s" data-i18n="cta_packages">Pakketten</a>
+        </div>
         <div class="lang-controls">
           <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
             <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')"><svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg><span>NL</span></button>
@@ -113,34 +132,50 @@
 
   <main id="main-content" class="wrap">
     <section class="page-head">
-      <div class="badge" translate="no">PLANNING &amp; DOORONTWIKKELING</div>
-      <h1>Roadmap 2027+</h1>
-      <p class="sec-sub">De geplande volgende stappen voor Interax Manta en het Valuttaci-ecosysteem.</p>
+      <div class="sr-banner" id="sr-reader-banner" role="status">Yu e leisi a website disi na ini Sranantongo.</div>
+      <div class="badge" translate="no">ROADMAP · 2026–2027+</div>
+      <h1>Ontwikkelplanning &amp; Bitcoin</h1>
+      <p class="sec-sub">Duidelijke mijlpalen zonder loze beloftes: van live multi-chain forensiek tot UTXO-ondersteuning en bredere rapportage.</p>
     </section>
 
-    <section class="sec-block">
-      <div class="grid-4">
-        <article class="road-card">
-          <span class="road-tag">1 JAN 2027</span>
-          <h3>Bitcoin-lancering</h3>
-          <p>UTXO-clustering en multi-chain dossiers voor Bitcoin naast EVM, Sui, Solana en Tron.</p>
-          <div class="btc-time" id="btc-timer">Laden...</div>
-        </article>
-        <article class="road-card">
-          <span class="road-tag">INTEGRITEIT</span>
-          <h3>SHA-256 &amp; QR-verificatie</h3>
-          <p>Verzegelde dossier-exports met openbare verificatie op dossiernummer en hash.</p>
-        </article>
-        <article class="road-card">
-          <span class="road-tag">FORENSICS</span>
-          <h3>Geldstroom &amp; vergelijking</h3>
-          <p>Diepere hop-visualisatie, zijtakken en adresoverlap tussen gerelateerde zaken.</p>
-        </article>
-        <article class="road-card">
-          <span class="road-tag">COMPLIANCE</span>
-          <h3>Meldingenwijzer</h3>
-          <p>Gerichte vervolgstappen voor bewijsbehoud, exchange-contact en MiCA/Wwft-kaders.</p>
-        </article>
+    <section class="timeline" aria-label="Fasen">
+      <article class="phase live">
+        <span class="phase-tag">FASE 1 · LIVE</span>
+        <h2>Multi-Chain Basis</h2>
+        <ul>
+          <li>EVM (16 netwerken), Sui, Solana en Tron</li>
+          <li>SHA-256 verzegelde PDF-dossiers &amp; QR-check</li>
+          <li>Historische EUR/USD-indicaties &amp; tokenpacks</li>
+        </ul>
+      </article>
+      <article class="phase btc">
+        <span class="phase-tag">FASE 2 · 1 JAN 2027</span>
+        <h2>Bitcoin (BTC) Launch</h2>
+        <ul>
+          <li>UTXO-adres- en transactieherkenning</li>
+          <li>Dossierkoppeling met bestaande ketens</li>
+          <li>Aangepaste meldingenwijzer voor BTC-incidenten</li>
+        </ul>
+      </article>
+      <article class="phase">
+        <span class="phase-tag">FASE 3 · 2027+</span>
+        <h2>Web, Desktop &amp; Teams</h2>
+        <ul>
+          <li>Uitgebreide exportformaten voor compliance</li>
+          <li>Verdere optimalisatie van meertalige glossaria</li>
+          <li>Koppelingen voor zakelijke Valuttaci Studio-trajecten</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h2 style="margin:0 0 4px" data-i18n="cta_title">Klaar om te starten met Valuttaci?</h2>
+        <p style="color:var(--muted)" data-i18n="cta_desc">Bekijk de vaste-prijs pakketten van Valuttaci Studio of neem direct contact op.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="prijzen.html" class="btn btn-s" data-i18n="cta_prices">Prijzen (€550–€9.500+)</a>
+        <a href="contact.html" class="btn btn-p" data-i18n="cta_contact">Neem contact op</a>
       </div>
     </section>
   </main>
@@ -148,43 +183,41 @@
   <footer>
     <div class="wrap">
       <div class="fgrid">
-        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Disclaimer</a></div></div>
+        <div class="fcol"><h3>Valuttaci</h3><p>Ontwikkelen van mobiele softwareapplicaties</p><p>KvK: [KvK-nummer] · Btw: [Btw-identificatienummer]</p></div>
+        <div class="fcol"><h3 data-i18n="nav_pages">Pagina's</h3><div class="flinks"><a href="index.html" data-i18n="nav_home">Home</a><a href="features.html" data-i18n="nav_features">Features</a><a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a><a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a><a href="contact.html" data-i18n="nav_contact">Contact</a></div></div>
+        <div class="fcol"><h3 data-i18n="nav_legal">Juridisch</h3><div class="flinks"><a href="juridisch.html#privacy">Privacyverklaring</a><a href="juridisch.html#voorwaarden">Algemene Voorwaarden</a><a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a></div></div>
       </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
-      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
+      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing:</strong> Valuttaci en Interax Manta bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata — geen financieel advies, beleggingsadvies of vergunningplichtige cryptodienst.</div>
+      <div class="copy"><span>© 2026–2027 Valuttaci. Alle rechten voorbehouden.</span><span>Interax Manta · Multi-Chain Forensics</span></div>
     </div>
   </footer>
 
   <script>
-    const LANG_TO_CC = { nl:"nl", en:"gb", es:"es", de:"de", fr:"fr", pt:"pt", it:"it", ar:"sa", tr:"tr", ru:"ru", ja:"jp", ko:"kr", "zh-CN":"cn", hi:"in", sr:"rs", pl:"pl" };
-    let gtLanguages = [{code:"nl",label:"Nederlands"},{code:"en",label:"English"},{code:"es",label:"Español"},{code:"de",label:"Deutsch"},{code:"fr",label:"Français"},{code:"ar",label:"العربية"}];
-    let activeGtCode = localStorage.getItem("valuttaci_gt_lang") || "";
-    const gtTrigger = document.getElementById("gt-trigger"), gtTriggerFlag = document.getElementById("gt-trigger-flag"), gtTriggerLabel = document.getElementById("gt-trigger-label"), gtMenu = document.getElementById("gt-menu"), gtSearch = document.getElementById("gt-search"), gtList = document.getElementById("gt-list");
-    function setLanguage(lang){ activeGtCode=""; localStorage.removeItem("valuttaci_gt_lang"); localStorage.setItem("valuttaci_lang",lang); document.documentElement.lang=lang; document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang)); gtTriggerFlag.src=lang==="sr"?"https://flagcdn.com/w40/sr.png":"https://flagcdn.com/w40/nl.png"; gtTriggerLabel.textContent="Talen"; }
-    function renderGtOptions(f=""){ const q=f.trim().toLowerCase(); gtList.innerHTML=gtLanguages.filter(i=>i.label.toLowerCase().includes(q)||i.code.toLowerCase().includes(q)).map(i=>`<button type="button" class="gt-option" data-code="${i.code}"><span class="gt-option-left"><img class="gt-flag" src="https://flagcdn.com/w40/${LANG_TO_CC[i.code]||i.code}.png" alt=""><span>${i.label}</span></span><span class="gt-code">${i.code}</span></button>`).join(""); gtList.querySelectorAll(".gt-option").forEach(b=>b.addEventListener("click",()=>{ const c=b.dataset.code; if(c==="nl") return setLanguage("nl"); activeGtCode=c; localStorage.setItem("valuttaci_gt_lang",c); const combo=document.querySelector(".goog-te-combo"); if(combo){combo.value=c; combo.dispatchEvent(new Event("change",{bubbles:true}));} gtTriggerLabel.textContent=c.toUpperCase(); gtMenu.classList.remove("open"); })); }
-    gtTrigger.addEventListener("click",(e)=>{e.stopPropagation(); gtMenu.classList.toggle("open"); renderGtOptions(gtSearch.value);});
-    gtSearch.addEventListener("input",()=>renderGtOptions(gtSearch.value));
-    document.addEventListener("click",()=>gtMenu.classList.remove("open"));
-    function googleTranslateElementInit(){ new google.translate.TranslateElement({pageLanguage:"nl",autoDisplay:false},"google_translate_element"); }
-    document.addEventListener("DOMContentLoaded",()=>{
-      setLanguage(localStorage.getItem("valuttaci_lang")||"nl"); renderGtOptions();
-      const t=document.getElementById("menu-toggle"), n=document.getElementById("nav-links");
-      if(t&&n) t.addEventListener("click",()=>{const o=n.classList.toggle("open"); t.setAttribute("aria-expanded",String(o)); t.textContent=o?"✕":"☰";});
-      const btcTimer = document.getElementById("btc-timer");
-      if (btcTimer) {
-        const target = new Date("2027-01-01T00:00:00+01:00").getTime();
-        const tick = () => {
-          const diff = target - Date.now();
-          if (diff <= 0) { btcTimer.textContent = "LIVE!"; return; }
-          const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-          btcTimer.textContent = `Nog ${d}d ${h}u ${m}m ${s}s`;
-        };
-        tick(); setInterval(tick, 1000);
+    document.addEventListener("DOMContentLoaded", () => {
+      const t = document.getElementById("menu-toggle"), n = document.getElementById("nav-links");
+      if (t && n) t.addEventListener("click", () => { const o = n.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); t.textContent = o ? "✕" : "☰"; });
+
+      const canvas = document.getElementById("bg-net");
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext("2d");
+        let w, h, pts = [];
+        const rs = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; };
+        addEventListener("resize", rs); rs();
+        for (let i = 0; i < 30; i++) pts.push({ x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, c:i%2?"#22d3ee":"#a855f7" });
+        (function loop() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i]; p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+            ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2); ctx.fill();
+            for (let j = i + 1; j < pts.length; j++) { const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 120) { ctx.strokeStyle = `rgba(34,211,238,${(1 - d / 120) * .12})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } }
+          }
+          requestAnimationFrame(loop);
+        })();
       }
     });
   </script>
+  <script src="i18n.js"></script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
