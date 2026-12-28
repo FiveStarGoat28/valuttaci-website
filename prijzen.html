@@ -58,4 +58,176 @@
     .goog-te-banner-frame, iframe.skiptranslate, .goog-te-gadget-icon, .goog-te-gadget, .goog-te-gadget select, .goog-te-combo { display:none !important; }
     .gt-native-host { position:fixed; left:-9999px; top:0; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none; }
     .page-head { padding:44px 0 12px; }
-    .badge { font-family:'JetBrains Mono',monospace; display:inline-block; background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(168,85,247,.14)); color:var(--cyan); border:1px solid rgba(34,211,238,.35); padding:5px 14px; border-radius:99px; font-size:.75rem; margin-bottom
+    .badge { font-family:'JetBrains Mono',monospace; display:inline-block; background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(168,85,247,.14)); color:var(--cyan); border:1px solid rgba(34,211,238,.35); padding:5px 14px; border-radius:99px; font-size:.75rem; margin-bottom:14px; }
+    h1 { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:800; line-height:1.15; margin-bottom:12px; }
+    h2.sec { font-size:clamp(1.35rem,3.5vw,1.7rem); margin-bottom:16px; }
+    .sec-sub { color:var(--muted); margin:0 0 24px; font-size:.96rem; max-width:720px; }
+    .sec-block { margin:48px 0; }
+    .card { background:var(--card); border:1px solid rgba(34,211,238,.45); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; }
+    .tag { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--cyan); font-weight:700; display:block; }
+    .pricing-grid { display:grid; grid-template-columns:1fr; gap:14px; }
+    @media (min-width:600px) { .pricing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (min-width:900px) { .pricing-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; } }
+    .price-card { background:#090f1c; border:1px solid var(--border); border-radius:16px; padding:18px 14px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; position:relative; min-width:0; }
+    .price-card.popular { border:2px solid var(--purple); padding-top:28px; box-shadow:0 0 28px rgba(168,85,247,.2); background:linear-gradient(180deg,rgba(168,85,247,.14),#090f1c); }
+    .pop-tag { position:absolute; top:-12px; left:50%; transform:translateX(-50%); font-family:'JetBrains Mono',monospace; font-size:.66rem; font-weight:700; background:linear-gradient(90deg,var(--cyan),var(--purple)); color:#040914; padding:3px 10px; border-radius:99px; white-space:nowrap; }
+    .tier-badge { font-family:'JetBrains Mono',monospace; font-size:.72rem; font-weight:700; padding:4px 10px; border-radius:8px; background:rgba(255,255,255,.07); color:var(--cyan); display:table; margin:0 auto 10px; }
+    .price-amount { font-size:1.45rem; font-weight:800; text-align:center; }
+    .price-vat { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted); text-align:center; margin-bottom:6px; }
+    .tier-name { font-size:.88rem; font-weight:700; text-align:center; margin-bottom:12px; }
+    .feat-list { list-style:none; display:flex; flex-direction:column; gap:7px; font-size:.8rem; color:var(--muted); }
+    .feat-list li::before { content:"✓ "; color:#6ee7b7; font-weight:700; }
+    .btn { padding:10px 14px; min-height:42px; border-radius:10px; font-size:.86rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; border:none; }
+    .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
+    .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+    .btn-full { width:100%; }
+    footer { border-top:1px solid var(--border); padding:40px 0 28px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:40px; }
+    .fgrid { display:grid; grid-template-columns:1fr; gap:28px; }
+    @media (min-width:720px) { .fgrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .fcol h3 { color:var(--text); font-size:.96rem; margin-bottom:10px; }
+    .flinks { display:flex; flex-direction:column; gap:6px; }
+    .flinks a:hover { color:var(--cyan); text-decoration:underline; }
+    .risk-banner { margin-top:26px; padding:14px 16px; border-radius:12px; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#e2e8f0; font-size:.82rem; }
+    .copy { margin-top:20px; padding-top:16px; border-top:1px solid var(--border); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
+  <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand" translate="no"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
+      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="prijzen.html" aria-current="page">Prijzen</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-controls">
+          <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
+            <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')"><svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg><span>NL</span></button>
+            <button type="button" class="lang-btn" data-lang="sr" onclick="setLanguage('sr')"><svg class="flag-icon" viewBox="0 0 900 600" aria-hidden="true"><rect width="900" height="600" fill="#377E3F"/><rect y="120" width="900" height="360" fill="#FFFFFF"/><rect y="180" width="900" height="240" fill="#B40A2D"/><polygon points="450,192 478,278 568,278 495,331 523,417 450,364 377,417 405,331 332,278 422,278" fill="#ECC81D"/></svg><span>SR</span></button>
+          </div>
+          <div class="gt-custom" translate="no">
+            <button type="button" class="gt-trigger" id="gt-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="gt-menu"><img class="gt-flag" id="gt-trigger-flag" src="https://flagcdn.com/w40/nl.png" alt="" referrerpolicy="no-referrer"><span id="gt-trigger-label">Talen</span><span aria-hidden="true">▾</span></button>
+            <div class="gt-menu" id="gt-menu" role="listbox"><input type="search" class="gt-search" id="gt-search" placeholder="Zoek taal..." autocomplete="off"><div class="gt-list" id="gt-list"></div></div>
+          </div>
+          <div id="google_translate_element" class="gt-native-host" aria-hidden="true" translate="no"></div>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <section class="page-head">
+      <div class="badge" translate="no">FIXED-PRICE PACKAGES</div>
+      <h1>Prijzen &amp; Pakketten</h1>
+      <p class="sec-sub">Geen uurtje-factuurtje, maar één heldere vaste prijs voor softwareontwikkeling. Alle genoemde bedragen zijn <strong>exclusief btw</strong>. Wij bieden geen financiële producten of gegarandeerde rendementen.</p>
+    </section>
+
+    <section class="sec-block">
+      <article class="card">
+        <span class="tag">LIVE PRODUCT // VERGELIJKING</span>
+        <h2>Interax Manta — Multi-Chain Forensic Scanner</h2>
+        <p style="color:var(--muted)">Gebruik onze live scanner voor publieke blockchain-analyse, risicoscores en PDF-dossiers met SHA-256 verzegeling.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p">Open Web App</a>
+          <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s">Google Play</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="sec-block">
+      <h2 class="sec">Valuttaci Studio · 5 Pakketten</h2>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div>
+            <div class="tier-badge">BRONS</div>
+            <div class="price-amount">€ 550</div>
+            <div class="price-vat">exclusief btw</div>
+            <div class="tier-name">Snelle MVP / Validatie</div>
+            <ul class="feat-list"><li>Tot 3 schermen</li><li>Basis database &amp; login</li><li>Inclusief bouwcredits</li><li>Oplevering in overleg</li></ul>
+          </div>
+          <a href="contact.html?onderwerp=Pakket%20Brons%20(%E2%82%AC550%20excl.%20btw)" class="btn btn-s btn-full">Kies Brons</a>
+        </article>
+        <article class="price-card">
+          <div>
+            <div class="tier-badge">ZILVER</div>
+            <div class="price-amount">€ 1.950</div>
+            <div class="price-vat">exclusief btw</div>
+            <div class="tier-name">Complete Web-App</div>
+            <ul class="feat-list"><li>Tot 8 schermen</li><li>Klantenportaal &amp; rollen</li><li>1 API / AI-koppeling</li><li>Inclusief bouwcredits</li></ul>
+          </div>
+          <a href="contact.html?onderwerp=Pakket%20Zilver%20(%E2%82%AC1.950%20excl.%20btw)" class="btn btn-s btn-full">Kies Zilver</a>
+        </article>
+        <article class="price-card popular">
+          <div class="pop-tag">MEEST GEKOZEN</div>
+          <div>
+            <div class="tier-badge">GOUD</div>
+            <div class="price-amount">€ 3.450</div>
+            <div class="price-vat">exclusief btw</div>
+            <div class="tier-name">App + Play Store</div>
+            <ul class="feat-list"><li>Tot 15 schermen</li><li>Betalingen &amp; workflows</li><li>Incl. Play Store testtraject</li><li>Inclusief bouwcredits</li></ul>
+          </div>
+          <a href="contact.html?onderwerp=Pakket%20Goud%20(%E2%82%AC3.450%20excl.%20btw)" class="btn btn-p btn-full">Kies Goud</a>
+        </article>
+        <article class="price-card">
+          <div>
+            <div class="tier-badge">PLATINA</div>
+            <div class="price-amount">€ 5.950</div>
+            <div class="price-vat">exclusief btw</div>
+            <div class="tier-name">Volledig SaaS Platform</div>
+            <ul class="feat-list"><li>Multi-user SaaS &amp; export</li><li>Custom AI-assistenten</li><li>Incl. store-begeleiding</li><li>30 dagen support</li></ul>
+          </div>
+          <a href="contact.html?onderwerp=Pakket%20Platina%20(%E2%82%AC5.950%20excl.%20btw)" class="btn btn-s btn-full">Kies Platina</a>
+        </article>
+        <article class="price-card">
+          <div>
+            <div class="tier-badge">DIAMANT</div>
+            <div class="price-amount">€ 9.500+</div>
+            <div class="price-vat">exclusief btw</div>
+            <div class="tier-name">Enterprise &amp; Maatwerk</div>
+            <ul class="feat-list"><li>Web + Android / iOS App</li><li>Maatwerk &amp; eigen server</li><li>Volledige store-begeleiding</li><li>90 dagen begeleiding</li></ul>
+          </div>
+          <a href="contact.html?onderwerp=Pakket%20Diamant%20(%E2%82%AC9.500%2B%20excl.%20btw)" class="btn btn-s btn-full">Kies Diamant</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
+        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
+        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Disclaimer</a></div></div>
+      </div>
+      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
+      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_TO_CC = { nl:"nl", en:"gb", es:"es", de:"de", fr:"fr", pt:"pt", it:"it", ar:"sa", tr:"tr", ru:"ru", ja:"jp", ko:"kr", "zh-CN":"cn", hi:"in", sr:"rs", pl:"pl" };
+    let gtLanguages = [{code:"nl",label:"Nederlands"},{code:"en",label:"English"},{code:"es",label:"Español"},{code:"de",label:"Deutsch"},{code:"fr",label:"Français"},{code:"ar",label:"العربية"}];
+    let activeGtCode = localStorage.getItem("valuttaci_gt_lang") || "";
+    const gtTrigger = document.getElementById("gt-trigger"), gtTriggerFlag = document.getElementById("gt-trigger-flag"), gtTriggerLabel = document.getElementById("gt-trigger-label"), gtMenu = document.getElementById("gt-menu"), gtSearch = document.getElementById("gt-search"), gtList = document.getElementById("gt-list");
+    function setLanguage(lang){ activeGtCode=""; localStorage.removeItem("valuttaci_gt_lang"); localStorage.setItem("valuttaci_lang",lang); document.documentElement.lang=lang; document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang)); gtTriggerFlag.src=lang==="sr"?"https://flagcdn.com/w40/sr.png":"https://flagcdn.com/w40/nl.png"; gtTriggerLabel.textContent="Talen"; }
+    function renderGtOptions(f=""){ const q=f.trim().toLowerCase(); gtList.innerHTML=gtLanguages.filter(i=>i.label.toLowerCase().includes(q)||i.code.toLowerCase().includes(q)).map(i=>`<button type="button" class="gt-option" data-code="${i.code}"><span class="gt-option-left"><img class="gt-flag" src="https://flagcdn.com/w40/${LANG_TO_CC[i.code]||i.code}.png" alt=""><span>${i.label}</span></span><span class="gt-code">${i.code}</span></button>`).join(""); gtList.querySelectorAll(".gt-option").forEach(b=>b.addEventListener("click",()=>{ const c=b.dataset.code; if(c==="nl") return setLanguage("nl"); activeGtCode=c; localStorage.setItem("valuttaci_gt_lang",c); const combo=document.querySelector(".goog-te-combo"); if(combo){combo.value=c; combo.dispatchEvent(new Event("change",{bubbles:true}));} gtTriggerLabel.textContent=c.toUpperCase(); gtMenu.classList.remove("open"); })); }
+    gtTrigger.addEventListener("click",(e)=>{e.stopPropagation(); gtMenu.classList.toggle("open"); renderGtOptions(gtSearch.value);});
+    gtSearch.addEventListener("input",()=>renderGtOptions(gtSearch.value));
+    document.addEventListener("click",()=>gtMenu.classList.remove("open"));
+    function googleTranslateElementInit(){ new google.translate.TranslateElement({pageLanguage:"nl",autoDisplay:false},"google_translate_element"); }
+    document.addEventListener("DOMContentLoaded",()=>{
+      setLanguage(localStorage.getItem("valuttaci_lang")||"nl"); renderGtOptions();
+      const t=document.getElementById("menu-toggle"), n=document.getElementById("nav-links");
+      if(t&&n) t.addEventListener("click",()=>{const o=n.classList.toggle("open"); t.setAttribute("aria-expanded",String(o)); t.textContent=o?"✕":"☰";});
+    });
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
