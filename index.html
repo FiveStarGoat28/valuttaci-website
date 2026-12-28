@@ -63,12 +63,12 @@
     .sr-banner { display:none; margin:0 0 18px; max-width:660px; padding:8px 16px; border-radius:999px; background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.35); color:#bae6fd; font-size:.86rem; font-weight:600; }
     .sr-banner.show { display:inline-block; }
 
-    .hero { position:relative; padding:38px 0 20px; text-align:center; }
-    .hero h1 { font-size:clamp(2rem,5.4vw,3.3rem); font-weight:800; line-height:1.12; margin:0 auto 14px; max-width:860px; }
-    .hero-sub { color:var(--muted); font-size:1.02rem; max-width:680px; margin:0 auto 24px; }
-    .hero-media { width:100%; max-width:860px; margin:22px auto 0; display:block; border-radius:16px; border:1px solid var(--border); box-shadow:0 18px 42px rgba(0,0,0,.45); }
+    .hero { position:relative; padding:26px 0 20px; text-align:center; }
+    .hero-media { width:100%; max-width:960px; margin:0 auto 22px; display:block; border-radius:16px; border:1px solid var(--border); box-shadow:0 18px 42px rgba(0,0,0,.45); }
+    .hero h1 { font-size:clamp(2rem,5.4vw,3.3rem); font-weight:800; line-height:1.12; margin:24px auto 14px; max-width:860px; }
+    .hero-sub { color:var(--muted); font-size:1.02rem; max-width:680px; margin:0 auto 10px; }
 
-    .checker { background:rgba(12,19,34,.92); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:18px 20px; max-width:820px; margin:0 auto 8px; text-align:left; }
+    .checker { background:rgba(12,19,34,.92); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:18px 20px; max-width:860px; margin:0 auto; text-align:left; }
     .checker-label { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--cyan); font-weight:700; letter-spacing:.08em; margin-bottom:10px; display:block; }
     .checker-row { display:flex; flex-direction:column; gap:10px; }
     @media (min-width:720px) { .checker-row { flex-direction:row; } }
@@ -151,8 +151,8 @@
   <main id="main-content">
     <section class="hero wrap">
       <div class="sr-banner" id="sr-reader-banner" role="status">Yu e leisi a website disi na ini Sranantongo.</div>
-      <h1 data-i18n="hero_title">Betere digitale tools voor een transparante wereld.</h1>
-      <p class="hero-sub" data-i18n="hero_sub">Valuttaci ontwikkelt privacy-first software, multi-chain blockchain forensics en vaste-prijs apps zonder accountplicht.</p>
+
+      <img src="hero.jpg" alt="Valuttaci — Interax Manta overzicht" class="hero-media">
 
       <div class="checker">
         <span class="checker-label" data-i18n="check_label">INTERAX MANTA · SNELLE WALLET- &amp; NETWERKCHECK</span>
@@ -174,7 +174,8 @@
         </div>
       </div>
 
-      <img src="hero.jpg" alt="Valuttaci — Interax Manta overzicht" class="hero-media">
+      <h1 data-i18n="hero_title">Betere digitale tools voor een transparante wereld.</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Valuttaci ontwikkelt privacy-first software, multi-chain blockchain forensics en vaste-prijs apps zonder accountplicht.</p>
     </section>
 
     <div class="ticker-wrap" aria-label="Ondersteunde netwerken">
