@@ -24,8 +24,8 @@
 
   // Lokale RAG-glossariumlaag voor Sranantongo (1986-spelling)
   const SR_RAG_DICT = {
-    nav_home: "Omo",
-    nav_features: "Funksje",
+    nav_home: "Home",
+    nav_features: "Features",
     nav_roadmap: "Pasi-plan",
     nav_pricing: "Prijs",
     nav_contact: "Kontakti",
@@ -33,7 +33,7 @@
     nav_legal: "Wet-tor",
     cta_open_app: "Opo App",
     cta_packages: "Pakket",
-    hero_title: "Beter digitale wroko gi wan krin grontapu.",
+    hero_title: "Moro bun diyitali wrokosani gi wan krin grontapu.",
     hero_sub: "Valuttaci e meki software, blockchain-ondrosuku èn app di abi wan fasti prijs.",
     check_label: "INTERAX MANTA · ESI WALLET- ÈN NETWERK-LUKU",
     check_btn: "Bigin luku",
@@ -101,6 +101,12 @@
     if (banner) {
       banner.textContent = SR_RAG_DICT.sr_banner;
       banner.classList.toggle("show", active);
+    }
+
+    const badge = document.getElementById("wallet-badge");
+    const input = document.getElementById("wallet-input");
+    if (badge && (!input || !input.value.trim())) {
+      badge.textContent = active ? "E WAKTI ADRES" : "WACHT OP ADRES";
     }
   }
 
