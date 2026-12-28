@@ -1,443 +1,3 @@
-=== FILE: css/style.css ===
-:root {
-  --bg: #060a12;
-  --card: #0c1322;
-  --border: #1e293b;
-  --text: #f8fafc;
-  --muted: #b8c4d4;
-  --cyan: #22d3ee;
-  --purple: #a855f7;
-  --green: #10b981;
-  --amber: #f59e0b;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: clip; }
-body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: clip;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-main { flex: 1; }
-a { color: inherit; text-decoration: none; }
-img, svg, canvas { max-width: 100%; height: auto; }
-.wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 0 20px; }
-@media (min-width: 640px) { .wrap { padding: 0 24px; } }
-
-:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--cyan);
-  color: #040914;
-  font-weight: 800;
-  padding: 12px 18px;
-  z-index: 1000;
-}
-.skip-link:focus { left: 12px; top: 12px; }
-
-.bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .5; }
-
-header {
-  border-bottom: 1px solid var(--border);
-  padding: 12px 0;
-  background: rgba(6, 10, 18, .96);
-  backdrop-filter: blur(12px);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.brand {
-  display: flex; align-items: center; gap: 10px;
-  font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; flex-shrink: 0;
-}
-.brand img {
-  width: 34px; height: 34px; border-radius: 8px;
-  object-fit: cover; border: 1px solid rgba(34, 211, 238, .4);
-}
-.menu-toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border-radius: 10px;
-  background: var(--card); border: 1px solid var(--border);
-  color: var(--text); font-size: 1.3rem; cursor: pointer;
-}
-.nav-links {
-  display: none; flex-direction: column; gap: 6px;
-  position: absolute; top: 100%; left: 0; right: 0;
-  background: #070d18; border-bottom: 1px solid var(--border);
-  padding: 16px 20px; z-index: 60;
-}
-.nav-links.open { display: flex; }
-.nav-links a {
-  padding: 10px 14px; border-radius: 8px;
-  font-size: .95rem; font-weight: 600; color: var(--muted);
-  transition: .15s;
-}
-.nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
-.nav-links a[aria-current="page"] {
-  color: var(--cyan); background: rgba(34, 211, 238, .12);
-  border: 1px solid rgba(34, 211, 238, .35);
-}
-@media (min-width: 768px) {
-  .menu-toggle { display: none; }
-  .nav-links {
-    display: flex; flex-direction: row; align-items: center; gap: 8px;
-    position: static; background: transparent; border: none; padding: 0;
-  }
-  .nav-links a { padding: 8px 14px; font-size: .88rem; }
-}
-
-.hero { padding: 36px 0 24px; text-align: center; }
-.hero-banner {
-  width: 100%; max-height: 400px; object-fit: cover;
-  border-radius: 18px; border: 1px solid rgba(34, 211, 238, .3);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .6), 0 0 30px rgba(168, 85, 247, .15);
-  margin-bottom: 24px; display: block;
-}
-.badge {
-  font-family: 'JetBrains Mono', monospace; display: inline-block;
-  background: linear-gradient(90deg, rgba(34, 211, 238, .14), rgba(168, 85, 247, .14));
-  color: var(--cyan); border: 1px solid rgba(34, 211, 238, .35);
-  padding: 5px 14px; border-radius: 99px; font-size: .75rem; margin-bottom: 14px;
-}
-h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
-h2.sec { font-size: clamp(1.35rem, 3.5vw, 1.7rem); margin-bottom: 10px; }
-.sec-sub { color: var(--muted); margin: 0 0 24px; font-size: .96rem; max-width: 720px; }
-.sec-block { margin: 48px 0; }
-.page-head { padding: 40px 0 12px; }
-
-.checker-box {
-  background: linear-gradient(180deg, rgba(34, 211, 238, .06), var(--card));
-  border: 1px solid rgba(34, 211, 238, .35); border-radius: 16px;
-  padding: 22px; margin-bottom: 32px;
-}
-.checker-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-.checker-top h2 { font-size: 1.2rem; font-weight: 800; }
-.checker-top span { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--cyan); }
-.checker-form { display: flex; flex-direction: column; gap: 12px; }
-@media (min-width: 768px) { .checker-form { flex-direction: row; } .checker-form .btn { flex-shrink: 0; } }
-.checker-input {
-  width: 100%; min-width: 0; min-height: 48px; background: #050911;
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
-  color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: .9rem;
-}
-.checker-result {
-  margin-top: 14px; padding: 12px 16px; border-radius: 12px;
-  background: rgba(6, 10, 18, .85); border: 1px solid var(--border);
-  font-size: .9rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-}
-.net-badge {
-  font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700;
-  padding: 5px 10px; border-radius: 99px; background: rgba(34, 211, 238, .15);
-  color: var(--cyan); border: 1px solid rgba(34, 211, 238, .35);
-}
-.net-badge.ok { background: rgba(16, 185, 129, .15); color: #6ee7b7; border-color: rgba(16, 185, 129, .45); }
-.net-badge.warn { background: rgba(245, 158, 11, .15); color: #fcd34d; border-color: rgba(245, 158, 11, .45); }
-
-.marquee-wrap {
-  width: 100%; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  background: rgba(12, 19, 34, .85); padding: 14px 0; margin: 24px 0 40px; position: relative;
-}
-.marquee-track { display: flex; gap: 12px; width: max-content; animation: scrollChains 42s linear infinite; }
-.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-@keyframes scrollChains { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
-.chain-pill {
-  font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 600;
-  padding: 7px 14px; border-radius: 99px; background: var(--card);
-  border: 1px solid var(--border); color: var(--text); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-}
-.chain-pill.btc { border-color: rgba(245, 158, 11, .5); color: #fcd34d; }
-
-.grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
-@media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-.grid-4 { display: grid; grid-template-columns: 1fr; gap: 18px; }
-@media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-.pricing-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-@media (min-width: 640px) { .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1080px) { .pricing-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
-
-.card, .pillar, .aud-card, .road-card, .net-card, .price-card, .legal-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-  padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
-}
-.aud-card, .price-card { justify-content: space-between; }
-.card.feat, .pillar.highlight { border-color: rgba(34, 211, 238, .45); }
-.btc-card { border-color: rgba(245, 158, 11, .45); }
-.tag, .net-tag, .road-tag, .preview-note {
-  font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--cyan); font-weight: 700; display: block;
-}
-.road-tag, .preview-note, .btc-card .net-tag { color: #fcd34d; }
-.card h3, .pillar h3, .aud-card h3, .road-card h3 { font-size: 1.08rem; }
-.card p, .pillar p, .aud-card p, .road-card p, .legal-card p, .legal-card li { color: var(--muted); font-size: .92rem; }
-.legal-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
-
-.preview-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
-.preview-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-bottom: 1px solid var(--border); background: #04070d; display: block; }
-.preview-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 12px; }
-
-.btc-time {
-  font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700;
-  color: var(--text); background: rgba(245, 158, 11, .12);
-  border: 1px solid rgba(245, 158, 11, .4); border-radius: 10px; padding: 10px 14px; width: fit-content;
-}
-
-.price-card { background: #090f1c; position: relative; }
-.price-card.popular {
-  border: 2px solid var(--purple); padding-top: 30px;
-  box-shadow: 0 0 28px rgba(168, 85, 247, .2);
-  background: linear-gradient(180deg, rgba(168, 85, 247, .14), #090f1c);
-}
-.pop-tag {
-  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-  font-family: 'JetBrains Mono', monospace; font-size: .68rem; font-weight: 700;
-  background: linear-gradient(90deg, var(--cyan), var(--purple)); color: #040914;
-  padding: 3px 12px; border-radius: 99px; white-space: nowrap;
-}
-.tier-badge {
-  font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700;
-  padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, .07);
-  color: var(--cyan); align-self: center;
-}
-.price-amount { font-size: 1.55rem; font-weight: 800; text-align: center; }
-.price-vat { font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--muted); text-align: center; }
-.tier-name { font-size: .92rem; font-weight: 700; text-align: center; }
-.feat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: .84rem; color: var(--muted); }
-.feat-list li::before { content: "✓ "; color: #6ee7b7; font-weight: 700; }
-
-.cta-box {
-  background: linear-gradient(90deg, rgba(34, 211, 238, .1), rgba(168, 85, 247, .12));
-  border: 1px solid rgba(34, 211, 238, .35); border-radius: 18px;
-  padding: 32px 24px; text-align: center; margin: 48px 0;
-}
-.cta-box p { color: var(--muted); max-width: 600px; margin: 8px auto 20px; }
-.btn {
-  padding: 11px 18px; min-height: 44px; border-radius: 10px;
-  font-size: .9rem; font-weight: 700; display: inline-flex;
-  align-items: center; justify-content: center; cursor: pointer;
-  border: none; transition: .15s; text-align: center;
-}
-.btn-p { background: linear-gradient(90deg, var(--cyan), #818cf8); color: #040914; }
-.btn-p:hover { filter: brightness(1.08); }
-.btn-s { background: rgba(255, 255, 255, .06); border: 1px solid var(--border); color: var(--text); }
-.btn-s:hover { border-color: var(--cyan); }
-.btn-full { width: 100%; }
-
-.contact-box { background: var(--card); border: 1px solid rgba(34, 211, 238, .35); border-radius: 18px; padding: 26px; }
-.contact-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-@media (min-width: 680px) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field.full { grid-column: 1 / -1; }
-.field label { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--cyan); }
-.field input, .field textarea {
-  width: 100%; background: #050911; border: 1px solid var(--border);
-  border-radius: 10px; padding: 12px 14px; color: var(--text);
-  font-family: inherit; font-size: 1rem;
-}
-.checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--muted); }
-.checkbox-row input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--cyan); }
-.checkbox-row a { color: var(--cyan); text-decoration: underline; }
-.contact-status { margin-top: 12px; font-size: .9rem; color: #6ee7b7; min-height: 22px; }
-
-footer {
-  border-top: 1px solid var(--border); padding: 40px 0 28px;
-  color: var(--muted); font-size: .86rem; background: #04070d; margin-top: 40px;
-}
-.fgrid { display: grid; grid-template-columns: 1fr; gap: 28px; }
-@media (min-width: 720px) { .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.fcol h3 { color: var(--text); font-size: .96rem; margin-bottom: 10px; }
-.flinks { display: flex; flex-direction: column; gap: 6px; }
-.flinks a:hover { color: var(--cyan); text-decoration: underline; }
-.risk-banner {
-  margin-top: 26px; padding: 14px 16px; border-radius: 12px;
-  background: rgba(245, 158, 11, .08); border: 1px solid rgba(245, 158, 11, .35);
-  color: #e2e8f0; font-size: .82rem; line-height: 1.5;
-}
-.copy {
-  margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
-  font-size: .8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-}
-
-.cookie-banner {
-  position: fixed; bottom: 16px; left: 16px; right: 16px;
-  max-width: 960px; margin: 0 auto;
-  background: #0a1220; border: 1px solid rgba(34, 211, 238, .45);
-  border-radius: 16px; padding: 18px 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .75);
-  z-index: 900; display: none; flex-direction: column; gap: 14px;
-}
-.cookie-banner.show { display: flex; }
-@media (min-width: 768px) {
-  .cookie-banner { flex-direction: row; align-items: center; justify-content: space-between; }
-}
-.cookie-banner p { font-size: .88rem; color: var(--text); }
-.cookie-banner a { color: var(--cyan); text-decoration: underline; }
-.cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
-
-=== FILE: js/main.js ===
-document.addEventListener("DOMContentLoaded", () => {
-  const toggle = document.getElementById("menu-toggle");
-  const navLinks = document.getElementById("nav-links");
-  if (toggle && navLinks) {
-    toggle.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.textContent = open ? "✕" : "☰";
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && navLinks.classList.contains("open")) {
-        navLinks.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "☰";
-        toggle.focus();
-      }
-    });
-  }
-
-  const COOKIE_KEY = "valuttaci_cookie_consent";
-  if (!localStorage.getItem(COOKIE_KEY)) {
-    const banner = document.createElement("div");
-    banner.className = "cookie-banner show";
-    banner.setAttribute("role", "dialog");
-    banner.setAttribute("aria-label", "Cookievoorkeuren");
-    banner.innerHTML = `
-      <p>Wij gebruiken alleen functionele opslag voor jouw voorkeuren. Optionele analytische cookies plaatsen wij alleen na toestemming. Lees meer in ons <a href="juridisch.html#cookies">cookiebeleid</a>.</p>
-      <div class="cookie-actions">
-        <button type="button" class="btn btn-s" id="cookie-decline">Alleen noodzakelijk</button>
-        <button type="button" class="btn btn-s" id="cookie-accept">Accepteren</button>
-      </div>
-    `;
-    document.body.appendChild(banner);
-    const close = (val) => { localStorage.setItem(COOKIE_KEY, val); banner.remove(); };
-    banner.querySelector("#cookie-decline").addEventListener("click", () => close("necessary"));
-    banner.querySelector("#cookie-accept").addEventListener("click", () => close("all"));
-  }
-
-  const walletForm = document.getElementById("wallet-form");
-  const walletInput = document.getElementById("wallet-input");
-  const walletStatus = document.getElementById("wallet-status");
-  const walletBadge = document.getElementById("wallet-badge");
-  const SCAN_BASE = "https://watchscan-app-1.emergent.host/scanner";
-
-  if (walletForm && walletInput && walletStatus && walletBadge) {
-    const detect = (addr) => {
-      const v = addr.trim();
-      if (!v) return { type: "idle", label: "WACHT OP ADRES", msg: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta." };
-      if (/^0x[a-fA-F0-9]{40}$/.test(v)) return { type: "ok", label: "EVM (0x...)", msg: "EVM-adres herkend (Ethereum, Base, Arbitrum, BNB Chain, Polygon e.a.)." };
-      if (/^0x[a-fA-F0-9]{64}$/.test(v)) return { type: "ok", label: "SUI (0x...)", msg: "Sui object/wallet-adres (64 hex) herkend." };
-      if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(v)) return { type: "ok", label: "TRON (T...)", msg: "Tron-adres herkend." };
-      if (/^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(v)) return { type: "warn", label: "BITCOIN", msg: "Bitcoin-ondersteuning opent op 1 januari 2027." };
-      if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)) return { type: "ok", label: "SOLANA", msg: "Solana base58-adres herkend." };
-      return { type: "warn", label: "CHECK ADRES", msg: "Opmaak niet zeker herkend; je kunt alsnog doorklikken naar Interax Manta." };
-    };
-    walletInput.addEventListener("input", () => {
-      const info = detect(walletInput.value);
-      walletStatus.textContent = info.msg;
-      walletBadge.textContent = info.label;
-      walletBadge.className = "net-badge" + (info.type === "ok" ? " ok" : info.type === "warn" ? " warn" : "");
-    });
-    walletForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const addr = walletInput.value.trim();
-      window.open(addr ? `SCANBASE?address={encodeURIComponent(addr)}` : SCAN_BASE, "_blank", "noopener");
-    });
-  }
-
-  const track = document.getElementById("chain-track");
-  if (track) {
-    const chains = [
-      "Ethereum", "Base", "Arbitrum", "BNB Chain", "Polygon", "Avalanche",
-      "Sui", "Solana", "Tron", "Optimism", "Linea", "Scroll", "Gnosis",
-      "Fantom", "Flare", "Taiko", "Telos", "X Layer", "Somnia"
-    ];
-    const items = chains.map(n => `<span class="chain-pill">${n}</span>`).join("") + `<span class="chain-pill btc">₿ Bitcoin · 1 Jan 2027</span>`;
-    track.innerHTML = items + items;
-  }
-
-  const btcTimer = document.getElementById("btc-timer");
-  if (btcTimer) {
-    const target = new Date("2027-01-01T00:00:00+01:00").getTime();
-    const tick = () => {
-      const diff = target - Date.now();
-      if (diff <= 0) { btcTimer.textContent = "LIVE!"; return; }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      btcTimer.textContent = `Nog ${d}d ${h}u ${m}m ${s}s`;
-    };
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  const contactForm = document.getElementById("contact-form");
-  const subjectInput = document.getElementById("c-subject");
-  if (subjectInput) {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("onderwerp")) subjectInput.value = params.get("onderwerp");
-  }
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const privacy = document.getElementById("c-privacy");
-      const status = document.getElementById("contact-status");
-      if (privacy && !privacy.checked) {
-        status.textContent = "Bevestig eerst dat je akkoord gaat met de privacyverklaring.";
-        return;
-      }
-      status.textContent = "Bedankt! Je aanvraag is gevalideerd. (Koppel je Formspree-URL in contact.html voor automatische verzending op GitHub Pages.)";
-      contactForm.reset();
-    });
-  }
-
-  const canvas = document.getElementById("bg-net");
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    let w, h, pts = [];
-    const rs = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; };
-    addEventListener("resize", rs);
-    rs();
-    for (let i = 0; i < 45; i++) {
-      pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, c: i % 2 ? "#22d3ee" : "#a855f7" });
-    }
-    (function loop() {
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); ctx.fill();
-        for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 130) {
-            ctx.strokeStyle = `rgba(34,211,238,${(1 - d / 130) * 0.16})`;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(loop);
-    })();
-  }
-});
-
-=== FILE: index.html ===
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -447,145 +7,314 @@ document.addEventListener("DOMContentLoaded", () => {
   <meta name="description" content="Analytische software, multi-chain blockchain-forensiek en vaste-prijs app-ontwikkeling voor transparantie en verifieerbare integriteit.">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
-  <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
-      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content">
-    <div class="wrap">
-      <section class="hero">
-        <img src="hero.jpg" alt="Valuttaci Web3 Compliance en Forensic Software dashboard" class="hero-banner">
-        <div class="badge">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
-        <h1>Betrouwbare digitale tools voor een transparante wereld.</h1>
-        <p class="sec-sub" style="margin:0 auto">Valuttaci ontwikkelt analytische software, blockchain-forensiek en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
-      </section>
-      <section id="checker" class="checker-box" aria-label="Quick Wallet en Netwerk Checker">
-        <div class="checker-top">
-          <h2>Quick Wallet &amp; Netwerk Checker</h2>
-          <span>AUTO-DETECT · EVM / TRON / SOLANA / SUI / BTC</span>
-        </div>
-        <form class="checker-form" id="wallet-form">
-          <label for="wallet-input" class="skip-link">Wallet-adres</label>
-          <input id="wallet-input" class="checker-input" type="text" autocomplete="off" spellcheck="false" placeholder="Plak een wallet-adres (0x..., T..., Solana base58 of bc1...)">
-          <button type="submit" class="btn btn-p">Open scan in Interax Manta</button>
-        </form>
-        <div class="checker-result">
-          <span id="wallet-status">Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.</span>
-          <span class="net-badge" id="wallet-badge">WACHT OP ADRES</span>
-        </div>
-      </section>
-    </div>
-    <section class="marquee-wrap" aria-label="Ondersteunde blockchain-netwerken">
-      <div class="marquee-track" id="chain-track"></div>
-    </section>
-    <div class="wrap">
-      <section class="sec-block">
-        <h2 class="sec">Netwerkdekking</h2>
-        <p class="sec-sub">Ondersteunt 16 EVM-netwerken, plus Sui, Solana en Tron. Bitcoin volgt op 1 januari 2027.</p>
-        <div class="grid-3">
-          <article class="net-card"><span class="net-tag">01 // VOLLEDIGE ANALYSE</span><h3>6 EVM-netwerken + Sui, Solana &amp; Tron</h3><p>Diepgaande ketentransfer-analyse, indicatieve risicoscores en dossier-exports.</p></article>
-          <article class="net-card"><span class="net-tag">02 // BASISSCAN</span><h3>10 EVM-netwerken</h3><p>Snelle netwerkdetectie en basis-transactiecontrole op aanvullende chains.</p></article>
-          <article class="net-card btc-card"><span class="net-tag">₿ BITCOIN · 1 JANUARI 2027</span><h3>UTXO-clustering in 2027</h3><p>Bitcoin-ondersteuning opent op 1 januari 2027 binnen Interax Manta.</p><div class="btc-time" id="btc-timer">Laden...</div></article>
-        </div>
-      </section>
-      <section class="sec-block">
-        <h2 class="sec">Dossiers &amp; Forensische Weergaven</h2>
-        <p class="sec-sub">Voorbeelden van dossier-exports en geldstroomvisualisaties (indicatieve data-analyse, geen juridisch document).</p>
-        <div class="grid-3">
-          <article class="preview-card"><img src="dossier-preview.jpg" alt="Voorbeeld van een forensisch incidentdossier met SHA-256 verzegeling"><div class="preview-body"><div><span class="preview-note">DOSSIER · SHA-256</span><h3>Forensisch Incident Dossier</h3><p>Gestructureerde samenvatting van risicoscore, hops, chain-of-custody en verificatie-QR.</p></div><a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener" class="btn btn-p btn-full">Open voorbeeld-PDF</a></div></article>
-          <article class="preview-card"><img src="preview-money-flow.jpg" alt="Conceptweergave van een blockchain-geldstroomvisualisatie"><div class="preview-body"><div><span class="preview-note">AI-CONCEPT / MOCK-UP</span><h3>Geldstroomvisualisatie</h3><p>Visuele ketenweergave van inkomende en uitgaande transfers met zijtakken.</p></div></div></article>
-          <article class="preview-card"><img src="preview-reporting-guide.jpg" alt="Conceptweergave van de meldingenwijzer"><div class="preview-body"><div><span class="preview-note">AI-CONCEPT / MOCK-UP</span><h3>Meldingenwijzer</h3><p>Stappenplan voor directe beveiliging, bewijsbehoud en melding bij instanties.</p></div></div></article>
-        </div>
-      </section>
-      <section class="cta-box">
-        <h2 class="sec">Klaar voor een demo, incidentdossier of eigen app?</h2>
-        <p>Neem direct contact op voor MKB/Enterprise compliance-vragen of een vaste-prijs pakket via Valuttaci Studio.</p>
-        <a href="contact.html" class="btn btn-p">Ga naar Contact</a>
-      </section>
-    </div>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap 2027+</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Risicodisclaimer</a></div></div>
-      </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
-      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
-    </div>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
+  <style>
+    :root {
+      --bg: #060a12;
+      --card: #0c1322;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #b8c4d4;
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: clip;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main { flex: 1; }
+    a { color: inherit; text-decoration: none; }
+    img, svg, canvas { max-width: 100%; height: auto; }
+    .wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 640px) { .wrap { padding: 0 24px; } }
 
-=== FILE: features.html ===
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Features &amp; Eigenschappen — Valuttaci</title>
-  <meta name="description" content="Ontdek de oplossingen per doelgroep, privacy-architectuur en het 3x3 Valuttaci DNA.">
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--cyan); color: #040914; font-weight: 800; padding: 12px 18px; z-index: 1000;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    .bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .5; }
+
+    header {
+      border-bottom: 1px solid var(--border); padding: 12px 0;
+      background: rgba(6, 10, 18, .96); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: relative; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; flex-shrink: 0; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(34, 211, 238, .4); }
+    .menu-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 1.3rem; cursor: pointer;
+    }
+    .nav-links {
+      display: none; flex-direction: column; gap: 6px;
+      position: absolute; top: calc(100% + 12px); left: 0; right: 0;
+      background: #070d18; border: 1px solid var(--border); border-radius: 14px; padding: 14px; z-index: 60;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 14px; border-radius: 8px; font-size: .95rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+    .nav-links a[aria-current="page"] { color: var(--cyan); background: rgba(34, 211, 238, .12); border: 1px solid rgba(34, 211, 238, .35); }
+    @media (min-width: 768px) {
+      .menu-toggle { display: none; }
+      .nav-links { display: flex; flex-direction: row; align-items: center; gap: 6px; position: static; background: transparent; border: none; padding: 0; }
+      .nav-links a { padding: 8px 14px; font-size: .88rem; }
+    }
+
+    .hero { padding: 36px 0 24px; text-align: center; }
+    .hero-banner {
+      width: 100%; max-height: 400px; object-fit: cover; border-radius: 18px;
+      border: 1px solid rgba(34, 211, 238, .3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .6), 0 0 30px rgba(168, 85, 247, .15);
+      margin-bottom: 24px; display: block;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace; display: inline-block;
+      background: linear-gradient(90deg, rgba(34, 211, 238, .14), rgba(168, 85, 247, .14));
+      color: var(--cyan); border: 1px solid rgba(34, 211, 238, .35);
+      padding: 5px 14px; border-radius: 99px; font-size: .75rem; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    h2.sec { font-size: clamp(1.35rem, 3.5vw, 1.7rem); margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); margin: 0 0 24px; font-size: .96rem; max-width: 720px; }
+    .sec-block { margin: 56px 0; }
+
+    .checker-box {
+      background: linear-gradient(180deg, rgba(34, 211, 238, .06), var(--card));
+      border: 1px solid rgba(34, 211, 238, .35); border-radius: 16px; padding: 22px; margin-bottom: 32px;
+    }
+    .checker-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .checker-top h2 { font-size: 1.2rem; font-weight: 800; }
+    .checker-top span { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--cyan); }
+    .checker-form { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 768px) { .checker-form { flex-direction: row; } .checker-form .btn { flex-shrink: 0; } }
+    .checker-input {
+      width: 100%; min-width: 0; min-height: 48px; background: #050911;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
+      color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: .9rem;
+    }
+    .checker-result {
+      margin-top: 14px; padding: 12px 16px; border-radius: 12px;
+      background: rgba(6, 10, 18, .85); border: 1px solid var(--border);
+      font-size: .9rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .net-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 99px; background: rgba(34, 211, 238, .15);
+      color: var(--cyan); border: 1px solid rgba(34, 211, 238, .35);
+    }
+    .net-badge.ok { background: rgba(16, 185, 129, .15); color: #6ee7b7; border-color: rgba(16, 185, 129, .45); }
+    .net-badge.warn { background: rgba(245, 158, 11, .15); color: #fcd34d; border-color: rgba(245, 158, 11, .45); }
+
+    .marquee-wrap {
+      width: 100%; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: rgba(12, 19, 34, .85); padding: 14px 0; margin: 24px 0 40px;
+    }
+    .marquee-track { display: flex; gap: 12px; width: max-content; animation: scrollChains 42s linear infinite; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes scrollChains { 0% { transform: translateX(-50%); } 100% { transform: translateX(0%); } }
+    .chain-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); white-space: nowrap;
+    }
+    .chain-pill.btc { border-color: rgba(245, 158, 11, .5); color: #fcd34d; }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1080px) { .pricing-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
+
+    .card, .pillar, .aud-card, .road-card, .net-card, .price-card, .legal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    }
+    .aud-card, .price-card { justify-content: space-between; }
+    .card.feat, .pillar.highlight { border-color: rgba(34, 211, 238, .45); }
+    .btc-card { border-color: rgba(245, 158, 11, .45); }
+    .tag, .net-tag, .road-tag, .preview-note {
+      font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--cyan); font-weight: 700; display: block;
+    }
+    .road-tag, .preview-note, .btc-card .net-tag { color: #fcd34d; }
+    .card h3, .pillar h3, .aud-card h3, .road-card h3 { font-size: 1.08rem; }
+    .card p, .pillar p, .aud-card p, .road-card p, .legal-card p, .legal-card li { color: var(--muted); font-size: .92rem; }
+    .legal-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+    .preview-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .preview-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-bottom: 1px solid var(--border); background: #04070d; display: block; }
+    .preview-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 12px; }
+
+    .btc-time {
+      font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700;
+      background: rgba(245, 158, 11, .12); border: 1px solid rgba(245, 158, 11, .4);
+      border-radius: 10px; padding: 10px 14px; width: fit-content;
+    }
+
+    .price-card { background: #090f1c; position: relative; }
+    .price-card.popular {
+      border: 2px solid var(--purple); padding-top: 30px;
+      box-shadow: 0 0 28px rgba(168, 85, 247, .2);
+      background: linear-gradient(180deg, rgba(168, 85, 247, .14), #090f1c);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace; font-size: .68rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--cyan), var(--purple)); color: #040914;
+      padding: 3px 12px; border-radius: 99px; white-space: nowrap;
+    }
+    .tier-badge { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, .07); color: var(--cyan); align-self: center; }
+    .price-amount { font-size: 1.55rem; font-weight: 800; text-align: center; }
+    .price-vat { font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--muted); text-align: center; }
+    .tier-name { font-size: .92rem; font-weight: 700; text-align: center; }
+    .feat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: .84rem; color: var(--muted); }
+    .feat-list li::before { content: "✓ "; color: #6ee7b7; font-weight: 700; }
+
+    .btn {
+      padding: 11px 18px; min-height: 44px; border-radius: 10px; font-size: .9rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: none; transition: .15s;
+    }
+    .btn-p { background: linear-gradient(90deg, var(--cyan), #818cf8); color: #040914; }
+    .btn-p:hover { filter: brightness(1.08); }
+    .btn-s { background: rgba(255, 255, 255, .06); border: 1px solid var(--border); color: var(--text); }
+    .btn-s:hover { border-color: var(--cyan); }
+    .btn-full { width: 100%; }
+
+    .contact-box { background: var(--card); border: 1px solid rgba(34, 211, 238, .35); border-radius: 18px; padding: 26px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--cyan); }
+    .field input, .field textarea {
+      width: 100%; background: #050911; border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; color: var(--text); font-family: inherit; font-size: 1rem;
+    }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--muted); }
+    .checkbox-row input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--cyan); }
+    .checkbox-row a { color: var(--cyan); text-decoration: underline; }
+    .contact-status { margin-top: 12px; font-size: .9rem; color: #6ee7b7; min-height: 22px; }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 0 28px; color: var(--muted); font-size: .86rem; background: #04070d; margin-top: 40px; }
+    .fgrid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 720px) { .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .fcol h3 { color: var(--text); font-size: .96rem; margin-bottom: 10px; }
+    .flinks { display: flex; flex-direction: column; gap: 6px; }
+    .flinks a:hover { color: var(--cyan); text-decoration: underline; }
+    .risk-banner {
+      margin-top: 26px; padding: 14px 16px; border-radius: 12px;
+      background: rgba(245, 158, 11, .08); border: 1px solid rgba(245, 158, 11, .35); color: #e2e8f0; font-size: .82rem;
+    }
+    .copy { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .cookie-banner {
+      position: fixed; bottom: 16px; left: 16px; right: 16px; max-width: 960px; margin: 0 auto;
+      background: #0a1220; border: 1px solid rgba(34, 211, 238, .45); border-radius: 16px; padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .75); z-index: 900; display: none; flex-direction: column; gap: 14px;
+    }
+    .cookie-banner.show { display: flex; }
+    @media (min-width: 768px) { .cookie-banner { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .cookie-banner p { font-size: .88rem; }
+    .cookie-banner a { color: var(--cyan); text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Direct naar inhoud</a>
   <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
+
   <header>
     <div class="wrap nav">
-      <a href="index.html" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
+      <a href="#home" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
       <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html" aria-current="page">Features</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html">Contact</a>
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#features">Features</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#prijzen">Prijzen</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
+
   <main id="main-content" class="wrap">
-    <section class="page-head">
-      <div class="badge">DIEPGANG &amp; EIGENSCHAPPEN</div>
-      <h1>Features &amp; Architectuur</h1>
-      <p class="sec-sub">Directe oplossingen per doelgroep en de technische pijlers achter onze analytische software. Wij beloven geen rendementen en bieden geen beleggingsadvies.</p>
+    <section id="home" class="hero">
+      <img src="hero.jpg" alt="Valuttaci Web3 Compliance en Forensic Software dashboard" class="hero-banner">
+      <div class="badge">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
+      <h1>Betrouwbare digitale tools voor een transparante wereld.</h1>
+      <p class="sec-sub" style="margin:0 auto">Valuttaci ontwikkelt analytische software, blockchain-forensiek en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
     </section>
+
+    <section id="checker" class="checker-box" aria-label="Quick Wallet en Netwerk Checker">
+      <div class="checker-top">
+        <h2>Quick Wallet &amp; Netwerk Checker</h2>
+        <span>AUTO-DETECT · EVM / TRON / SOLANA / SUI / BTC</span>
+      </div>
+      <form class="checker-form" id="wallet-form">
+        <label for="wallet-input" class="skip-link">Wallet-adres</label>
+        <input id="wallet-input" class="checker-input" type="text" autocomplete="off" spellcheck="false" placeholder="Plak een wallet-adres (0x..., T..., Solana base58 of bc1...)">
+        <button type="submit" class="btn btn-p">Open scan in Interax Manta</button>
+      </form>
+      <div class="checker-result">
+        <span id="wallet-status">Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.</span>
+        <span class="net-badge" id="wallet-badge">WACHT OP ADRES</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="marquee-wrap" aria-label="Ondersteunde blockchain-netwerken">
+    <div class="marquee-track" id="chain-track"></div>
+  </section>
+
+  <div class="wrap">
     <section class="sec-block">
-      <h2 class="sec">Oplossingen per Doelgroep</h2>
-      <div class="grid-4">
+      <h2 class="sec">Netwerkdekking</h2>
+      <p class="sec-sub">Ondersteunt 16 EVM-netwerken, plus Sui, Solana en Tron. Bitcoin volgt op 1 januari 2027.</p>
+      <div class="grid-3">
+        <article class="net-card"><span class="net-tag">01 // VOLLEDIGE ANALYSE</span><h3>6 EVM-netwerken + Sui, Solana &amp; Tron</h3><p>Diepgaande ketentransfer-analyse, indicatieve risicoscores en dossier-exports.</p></article>
+        <article class="net-card"><span class="net-tag">02 // BASISSCAN</span><h3>10 EVM-netwerken</h3><p>Snelle netwerkdetectie en basis-transactiecontrole op aanvullende chains.</p></article>
+        <article class="net-card btc-card"><span class="net-tag">₿ BITCOIN · 1 JANUARI 2027</span><h3>UTXO-clustering in 2027</h3><p>Bitcoin-ondersteuning opent op 1 januari 2027 binnen Interax Manta.</p><div class="btc-time" id="btc-timer">Laden...</div></article>
+      </div>
+    </section>
+
+    <section class="sec-block">
+      <h2 class="sec">Dossiers &amp; Forensische Weergaven</h2>
+      <p class="sec-sub">Voorbeelden van dossier-exports en geldstroomvisualisaties (indicatieve data-analyse, geen juridisch document).</p>
+      <div class="grid-3">
+        <article class="preview-card"><img src="dossier-preview.jpg" alt="Voorbeeld van een forensisch incidentdossier met SHA-256 verzegeling"><div class="preview-body"><div><span class="preview-note">DOSSIER · SHA-256</span><h3>Forensisch Incident Dossier</h3><p>Gestructureerde samenvatting van risicoscore, hops, chain-of-custody en verificatie-QR.</p></div><a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener" class="btn btn-p btn-full">Open voorbeeld-PDF</a></div></article>
+        <article class="preview-card"><img src="preview-money-flow.jpg" alt="Conceptweergave van een blockchain-geldstroomvisualisatie"><div class="preview-body"><div><span class="preview-note">AI-CONCEPT / MOCK-UP</span><h3>Geldstroomvisualisatie</h3><p>Visuele ketenweergave van inkomende en uitgaande transfers met zijtakken.</p></div></div></article>
+        <article class="preview-card"><img src="preview-reporting-guide.jpg" alt="Conceptweergave van de meldingenwijzer"><div class="preview-body"><div><span class="preview-note">AI-CONCEPT / MOCK-UP</span><h3>Meldingenwijzer</h3><p>Stappenplan voor directe beveiliging, bewijsbehoud en melding bij instanties.</p></div></div></article>
+      </div>
+    </section>
+
+    <section id="features" class="sec-block">
+      <h2 class="sec">Features &amp; Doelgroepen</h2>
+      <p class="sec-sub">Directe oplossingen per doelgroep en de pijlers achter onze software. Wij beloven geen rendementen en bieden geen beleggingsadvies.</p>
+      <div class="grid-4" style="margin-bottom:24px">
         <article class="aud-card"><div><span class="tag">01 // INCIDENT RESPONSE</span><h3>Slachtoffers van Fraude</h3><p>Snel cryptografisch bewijs (SHA-256) vastleggen en de meldingenwijzer gebruiken voor aangifte.</p></div><a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-full">Start Incident Dossier</a></article>
         <article class="aud-card"><div><span class="tag">02 // RETAIL</span><h3>Retail &amp; Particulieren</h3><p>Zelfstandig publieke wallets controleren, transacties volgen en risico-indicaties herkennen.</p></div><a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-s btn-full">Open Web App</a></article>
-        <article class="aud-card"><div><span class="tag">03 // MICA &amp; WWFT</span><h3>MKB &amp; Enterprise</h3><p>Ondersteunende wallet-screening en exporteerbare rapportages voor interne compliance-processen.</p></div><a href="contact.html?onderwerp=MKB%20%26%20Enterprise%20Demo" class="btn btn-s btn-full">Vraag Demo aan</a></article>
-        <article class="aud-card"><div><span class="tag">04 // OEM &amp; PARTNER</span><h3>White-Label Solutions</h3><p>Integreer onze forensische scanner en dossier-engine onder je eigen merknaam en huisstijl.</p></div><a href="contact.html?onderwerp=White-Label%20Solutions" class="btn btn-s btn-full">Bespreek White-Label</a></article>
+        <article class="aud-card"><div><span class="tag">03 // MICA &amp; WWFT</span><h3>MKB &amp; Enterprise</h3><p>Ondersteunende wallet-screening en exporteerbare rapportages voor interne compliance-processen.</p></div><a href="#contact" class="btn btn-s btn-full contact-jump" data-subject="MKB & Enterprise Demo">Vraag Demo aan</a></article>
+        <article class="aud-card"><div><span class="tag">04 // OEM &amp; PARTNER</span><h3>White-Label Solutions</h3><p>Integreer onze forensische scanner en dossier-engine onder je eigen merknaam en huisstijl.</p></div><a href="#contact" class="btn btn-s btn-full contact-jump" data-subject="White-Label Solutions">Bespreek White-Label</a></article>
       </div>
-    </section>
-    <section class="sec-block">
-      <h2 class="sec">Technische Pijlers</h2>
-      <div class="grid-3">
-        <article class="pillar"><span class="tag">01 // ZERO-TRUST</span><h3>Privacy &amp; Veiligheid</h3><p>Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.</p></article>
-        <article class="pillar"><span class="tag">02 // VERIFIABLE</span><h3>SHA-256 Integriteit</h3><p>Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en audit.</p></article>
-        <article class="pillar"><span class="tag">03 // MULTI-PLATFORM</span><h3>Web, Android &amp; iOS</h3><p>Eén uniforme architectuur voor snelle applicaties in meerdere talen op desktop en mobiel.</p></article>
-      </div>
-    </section>
-    <section class="sec-block">
-      <h2 class="sec">Het Valuttaci DNA (3×3)</h2>
       <div class="grid-3">
         <div class="pillar"><span class="tag">V — Value</span><p>Waarde creëren en beschermen voor gebruikers en bedrijven.</p></div>
         <div class="pillar"><span class="tag">A — Architecture</span><p>Sterke, veilige en toekomstbestendige software bouwen.</p></div>
@@ -598,311 +327,182 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="pillar"><span class="tag">I — Innovation</span><p>Continue vernieuwing in digitale analyse-oplossingen.</p></div>
       </div>
     </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap 2027+</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Risicodisclaimer</a></div></div>
-      </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
-      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
-    </div>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
 
-=== FILE: roadmap.html ===
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roadmap 2027+ — Valuttaci</title>
-  <meta name="description" content="Bekijk de ontwikkeling en geplande mijlpalen van Interax Manta en Valuttaci vanaf 2027.">
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
-  <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
-      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html" aria-current="page">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="wrap">
-    <section class="page-head">
-      <div class="badge">PLANNING &amp; DOORONTWIKKELING</div>
-      <h1>Roadmap 2027+</h1>
-      <p class="sec-sub">De geplande volgende stappen voor Interax Manta en het Valuttaci-ecosysteem.</p>
-    </section>
-    <section class="sec-block">
+    <section id="roadmap" class="sec-block">
+      <h2 class="sec">Roadmap 2027+</h2>
       <div class="grid-4">
-        <article class="road-card"><span class="road-tag">1 JAN 2027</span><h3>Bitcoin-lancering</h3><p>UTXO-clustering en multi-chain dossiers voor Bitcoin naast EVM, Sui, Solana en Tron.</p><div class="btc-time" id="btc-timer">Laden...</div></article>
+        <article class="road-card"><span class="road-tag">1 JAN 2027</span><h3>Bitcoin-lancering</h3><p>UTXO-clustering en multi-chain dossiers voor Bitcoin naast EVM, Sui, Solana en Tron.</p></article>
         <article class="road-card"><span class="road-tag">INTEGRITEIT</span><h3>SHA-256 &amp; QR-verificatie</h3><p>Verzegelde dossier-exports met openbare verificatie op dossiernummer en hash.</p></article>
         <article class="road-card"><span class="road-tag">FORENSICS</span><h3>Geldstroom &amp; vergelijking</h3><p>Diepere hop-visualisatie, zijtakken en adresoverlap tussen gerelateerde zaken.</p></article>
         <article class="road-card"><span class="road-tag">COMPLIANCE</span><h3>Meldingenwijzer</h3><p>Gerichte vervolgstappen voor bewijsbehoud, exchange-contact en MiCA/Wwft-kaders.</p></article>
       </div>
     </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap 2027+</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Risicodisclaimer</a></div></div>
-      </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
-      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
-    </div>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
 
-=== FILE: prijzen.html ===
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prijzen &amp; Pakketten — Valuttaci Studio</title>
-  <meta name="description" content="Overzichtelijke vaste-prijs pakketten van €550 t/m €9.500+ excl. btw voor web-apps, mobiele apps en SaaS-platformen.">
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
-  <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
-      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="prijzen.html" aria-current="page">Prijzen</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="wrap">
-    <section class="page-head">
-      <div class="badge">FIXED-PRICE PACKAGES</div>
-      <h1>Prijzen &amp; Vergelijking</h1>
-      <p class="sec-sub">Geen uurtje-factuurtje, maar één heldere vaste prijs voor softwareontwikkeling. Alle genoemde bedragen zijn <strong>exclusief btw</strong>. Wij bieden geen financiële producten of gegarandeerde rendementen.</p>
-    </section>
-    <section class="sec-block">
-      <article class="card feat">
-        <span class="tag">LIVE PRODUCT // VERGELIJKING</span>
-        <h2>Interax Manta — Multi-Chain Forensic Scanner</h2>
-        <p>Gebruik onze live scanner voor publieke blockchain-analyse, risicoscores en PDF-dossiers met SHA-256 verzegeling.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p">Open Web App</a><a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s">Google Play</a></div>
-      </article>
-    </section>
-    <section class="sec-block">
-      <h2 class="sec">Valuttaci Studio · 5 Pakketten</h2>
+    <section id="prijzen" class="sec-block">
+      <h2 class="sec">Valuttaci Studio · Prijzen &amp; Pakketten</h2>
+      <p class="sec-sub">Geen uurtje-factuurtje, maar één heldere vaste prijs. Alle genoemde bedragen zijn <strong>exclusief btw</strong>.</p>
       <div class="pricing-grid">
-        <article class="price-card"><div><div class="tier-badge">BRONS</div><div class="price-amount">€ 550</div><div class="price-vat">exclusief btw</div><div class="tier-name">Snelle MVP / Validatie</div><ul class="feat-list"><li>Tot 3 schermen</li><li>Basis database &amp; login</li><li>Inclusief bouwcredits</li><li>Oplevering in overleg</li></ul></div><a href="contact.html?onderwerp=Pakket%20Brons%20(%E2%82%AC550%20excl.%20btw)" class="btn btn-s btn-full">Kies Brons</a></article>
-        <article class="price-card"><div><div class="tier-badge">ZILVER</div><div class="price-amount">€ 1.950</div><div class="price-vat">exclusief btw</div><div class="tier-name">Complete Web-App</div><ul class="feat-list"><li>Tot 8 schermen</li><li>Klantenportaal &amp; rollen</li><li>1 API / AI-koppeling</li><li>Inclusief bouwcredits</li></ul></div><a href="contact.html?onderwerp=Pakket%20Zilver%20(%E2%82%AC1.950%20excl.%20btw)" class="btn btn-s btn-full">Kies Zilver</a></article>
-        <article class="price-card popular"><div class="pop-tag">MEEST GEKOZEN</div><div><div class="tier-badge">GOUD</div><div class="price-amount">€ 3.450</div><div class="price-vat">exclusief btw</div><div class="tier-name">App + Play Store</div><ul class="feat-list"><li>Tot 15 schermen</li><li>Betalingen &amp; workflows</li><li>Incl. Play Store testtraject</li><li>Inclusief bouwcredits</li></ul></div><a href="contact.html?onderwerp=Pakket%20Goud%20(%E2%82%AC3.450%20excl.%20btw)" class="btn btn-p btn-full">Kies Goud</a></article>
-        <article class="price-card"><div><div class="tier-badge">PLATINA</div><div class="price-amount">€ 5.950</div><div class="price-vat">exclusief btw</div><div class="tier-name">Volledig SaaS Platform</div><ul class="feat-list"><li>Multi-user SaaS &amp; export</li><li>Custom AI-assistenten</li><li>Incl. store-begeleiding</li><li>30 dagen support</li></ul></div><a href="contact.html?onderwerp=Pakket%20Platina%20(%E2%82%AC5.950%20excl.%20btw)" class="btn btn-s btn-full">Kies Platina</a></article>
-        <article class="price-card"><div><div class="tier-badge">DIAMANT</div><div class="price-amount">€ 9.500+</div><div class="price-vat">exclusief btw</div><div class="tier-name">Enterprise &amp; Maatwerk</div><ul class="feat-list"><li>Web + Android / iOS App</li><li>Maatwerk &amp; eigen server</li><li>Volledige store-begeleiding</li><li>90 dagen begeleiding</li></ul></div><a href="contact.html?onderwerp=Pakket%20Diamant%20(%E2%82%AC9.500%2B%20excl.%20btw)" class="btn btn-s btn-full">Kies Diamant</a></article>
+        <article class="price-card"><div><div class="tier-badge">BRONS</div><div class="price-amount">€ 550</div><div class="price-vat">exclusief btw</div><div class="tier-name">Snelle MVP / Validatie</div><ul class="feat-list"><li>Tot 3 schermen</li><li>Basis database &amp; login</li><li>Inclusief bouwcredits</li></ul></div><a href="#contact" class="btn btn-s btn-full contact-jump" data-subject="Pakket Brons (€550 excl. btw)">Kies Brons</a></article>
+        <article class="price-card"><div><div class="tier-badge">ZILVER</div><div class="price-amount">€ 1.950</div><div class="price-vat">exclusief btw</div><div class="tier-name">Complete Web-App</div><ul class="feat-list"><li>Tot 8 schermen</li><li>Klantenportaal &amp; rollen</li><li>1 API / AI-koppeling</li></ul></div><a href="#contact" class="btn btn-s btn-full contact-jump" data-subject="Pakket Zilver (€1.950 excl. btw)">Kies Zilver</a></article>
+        <article class="price-card popular"><div class="pop-tag">MEEST GEKOZEN</div><div><div class="tier-badge">GOUD</div><div class="price-amount">€ 3.450</div><div class="price-vat">exclusief btw</div><div class="tier-name">App + Play Store</div><ul class="feat-list"><li>Tot 15 schermen</li><li>Betalingen &amp; workflows</li><li>Incl. Play Store test</li></ul></div><a href="#contact" class="btn btn-p btn-full contact-jump" data-subject="Pakket Goud (€3.450 excl. btw)">Kies Goud</a></article>
+        <article class="price-card"><div><div class="tier-badge">PLATINA</div><div class="price-amount">€ 5.950</div><div class="price-vat">exclusief btw</div><div class="tier-name">Volledig SaaS Platform</div><ul class="feat-list"><li>Multi-user SaaS &amp; export</li><li>Custom AI-assistenten</li><li>30 dagen support</li></ul></div><a href="#contact" class="btn btn-s btn-full contact-jump" data-subject="Pakket Platina (€5.950 excl. btw)">Kies Platina</a></article>
+        <article class="price-card"><div><div class="tier-badge">DIAMANT</div><div class="price-amount">€ 9.500+</div><div class="price-vat">exclusief btw</div><div class="tier-name">Enterprise &amp; Maatwerk</div><ul class="feat-list"><li>Web + Android / iOS App</li><li>Maatwerk &amp; eigen server</li><li>90 dagen begeleiding</li></ul></div><a href="#contact" class="btn btn-s btn-full contact-jump" data-subject="Pakket Diamant (€9.500+ excl. btw)">Kies Diamant</a></article>
       </div>
     </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap 2027+</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Risicodisclaimer</a></div></div>
-      </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
-      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
-    </div>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
 
-=== FILE: contact.html ===
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Valuttaci</title>
-  <meta name="description" content="Neem contact op met Valuttaci voor demo's, white-label samenwerkingen of softwareontwikkeling.">
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
-  <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
-      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html" aria-current="page">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="wrap">
-    <section class="page-head">
-      <div class="badge">ZAKELIJK &amp; SUPPORT</div>
-      <h1>Contact &amp; Aanvraag</h1>
-      <p class="sec-sub">Vul het formulier in of mail direct naar <a href="mailto:[E-mailadres]" style="color:var(--cyan);text-decoration:underline">[E-mailadres]</a>.</p>
-    </section>
-    <section class="sec-block">
+    <section id="contact" class="sec-block">
+      <h2 class="sec">Contact &amp; Aanvraag</h2>
       <form class="contact-box contact-grid" id="contact-form" action="https://formspree.io/f/[JOUW_FORMSPREE_ID]" method="POST">
         <div class="field"><label for="c-name">Naam / Organisatie</label><input id="c-name" name="name" type="text" required placeholder="Bijv. Jan Willemsen / Bedrijf BV"></div>
         <div class="field"><label for="c-email">E-mailadres</label><input id="c-email" name="email" type="email" required placeholder="naam@bedrijf.nl"></div>
         <div class="field full"><label for="c-subject">Onderwerp / Pakket</label><input id="c-subject" name="subject" type="text" required placeholder="Bijv. Demo aanvraag of Pakket Goud"></div>
-        <div class="field full"><label for="c-message">Toelichting</label><textarea id="c-message" name="message" rows="5" required placeholder="Beschrijf kort je vraag of project..."></textarea></div>
-        <div class="field full"><label class="checkbox-row" for="c-privacy"><input id="c-privacy" type="checkbox" required><span>Ik ga akkoord met de verwerking van mijn gegevens conform de <a href="juridisch.html#privacy">privacyverklaring</a>.</span></label></div>
+        <div class="field full"><label for="c-message">Toelichting</label><textarea id="c-message" name="message" rows="4" required placeholder="Beschrijf kort je vraag of project..."></textarea></div>
+        <div class="field full"><label class="checkbox-row" for="c-privacy"><input id="c-privacy" type="checkbox" required><span>Ik ga akkoord met de verwerking van mijn gegevens conform de <a href="#juridisch">privacyverklaring</a>.</span></label></div>
         <div class="field full"><button type="submit" class="btn btn-p" style="width:fit-content;min-width:220px">Verstuur aanvraag</button><div class="contact-status" id="contact-status" role="status" aria-live="polite"></div></div>
       </form>
     </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap 2027+</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Risicodisclaimer</a></div></div>
-      </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
-      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
-    </div>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
 
-=== FILE: juridisch.html ===
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Juridisch, Privacy &amp; Disclaimer — Valuttaci</title>
-  <meta name="description" content="Privacyverklaring (AVG/GDPR), cookiebeleid, algemene voorwaarden en AFM/MiCAR risicodisclaimer.">
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
-  <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
-      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="wrap">
-    <section class="page-head">
-      <div class="badge">COMPLIANCE &amp; WETGEVING</div>
-      <h1>Juridisch &amp; Privacy</h1>
-      <p class="sec-sub">Laatst bijgewerkt: [Datum invullen].</p>
-    </section>
-    <section class="sec-block" style="display:flex;flex-direction:column;gap:20px">
-      <article id="privacy" class="legal-card"><span class="tag">01 // AVG / GDPR</span><h2>Privacyverklaring</h2><p>[Bedrijfsnaam], gevestigd aan [Vestigingsadres], verwerkt persoonsgegevens uitsluitend zoals omschreven in deze verklaring.</p><ul><li><strong>Welke gegevens:</strong> Naam, e-mailadres en berichtinhoud wanneer je het contactformulier invult.</li><li><strong>Doeleinden &amp; grondslag:</strong> Het beantwoorden van je aanvraag en uitvoering van overeenkomsten (art. 6 lid 1 sub b/f AVG).</li><li><strong>Bewaartermijn:</strong> [Bewaartermijn invullen, bijv. maximaal 12 maanden na laatste contact].</li><li><strong>Jouw rechten:</strong> Inzage, correctie, verwijdering, beperking en dataportabiliteit via [E-mailadres]. Klachten kun je indienen bij de Autoriteit Persoonsgegevens.</li></ul></article>
-      <article id="cookies" class="legal-card"><span class="tag">02 // COOKIES</span><h2>Cookiebeleid</h2><p>Wij gebruiken functionele opslag (<code>localStorage</code>) om jouw cookiekeuze te onthouden. Optionele analytische cookies worden uitsluitend geplaatst na jouw expliciete toestemming. Je kunt je keuze op elk moment intrekken door de websitegegevens in je browser te wissen.</p></article>
-      <article id="voorwaarden" class="legal-card"><span class="tag">03 // VOORWAARDEN</span><h2>Algemene Voorwaarden</h2><p>Op alle offertes, pakketten en softwareleveringen van [Bedrijfsnaam] zijn de algemene voorwaarden van toepassing. Alle op de website vermelde prijzen zijn exclusief btw, tenzij uitdrukkelijk anders aangegeven. [Link of volledige tekst algemene voorwaarden invoegen].</p></article>
-      <article id="disclaimer" class="legal-card"><span class="tag">04 // AFM &amp; MICAR</span><h2>Risicodisclaimer &amp; Statusvermelding</h2><p>De software en rapportages van [Bedrijfsnaam] zijn uitsluitend bedoeld voor informatieve en analytische doeleinden op basis van publieke blockchaindata. Zij vormen geen financieel, juridisch of fiscaal advies, geen beleggingsaanbeveling en geen gegarandeerd resultaat. Vergunningsstatus: [Geen vergunningplichtige activiteiten onder AFM/MiCAR / vul eventuele registratie in].</p></article>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap 2027+</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Risicodisclaimer</a></div></div>
+    <section id="juridisch" class="sec-block">
+      <h2 class="sec">Juridisch, Privacy &amp; Voorwaarden</h2>
+      <div class="grid-3">
+        <article class="legal-card"><span class="tag">01 // AVG / GDPR</span><h3>Privacyverklaring</h3><p>[Bedrijfsnaam] verwerkt alleen contactgegevens die je zelf invult. Verzoeken tot inzage of verwijdering via [E-mailadres].</p></article>
+        <article class="legal-card"><span class="tag">02 // COOKIES</span><h3>Cookiebeleid</h3><p>Functionele opslag (<code>localStorage</code>) voor je voorkeuren. Optionele analytics alleen na toestemming.</p></article>
+        <article class="legal-card"><span class="tag">03 // VOORWAARDEN</span><h3>Algemene Voorwaarden</h3><p>Vaste-prijs pakketten zijn exclusief btw. Geen financieel advies of gegarandeerde rendementen.</p></article>
       </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
-      <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
-    </div>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
+    </section>
+  </div>
 
-=== FILE: 404.html ===
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — Pagina niet gevonden | Valuttaci</title>
-  <meta name="description" content="De opgevraagde pagina bestaat niet of is verplaatst.">
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
-  <canvas id="bg-net" class="bg-canvas" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
-      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main-content" class="wrap" style="display:flex;align-items:center;justify-content:center;padding:80px 20px">
-    <section class="cta-box" style="max-width:560px;width:100%">
-      <div class="badge">FOUTCODE 404</div>
-      <h1>Pagina niet gevonden</h1>
-      <p>De pagina die je zoekt bestaat niet meer of het adres is onjuist ingevoerd.</p>
-      <a href="index.html" class="btn btn-p">Terug naar Home</a>
-    </section>
-  </main>
   <footer>
     <div class="wrap">
       <div class="fgrid">
         <div class="fcol"><h3>Bedrijfsgegevens</h3><p>[Bedrijfsnaam]</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap 2027+</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Risicodisclaimer</a></div></div>
+        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="#contact">Contactformulier</a></div></div>
+        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="#home">Home</a><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#prijzen">Prijzen</a><a href="#juridisch">Privacy, Voorwaarden &amp; Disclaimer</a></div></div>
       </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].</div>
+      <div class="risk-banner" role="note">
+        <strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van [Bedrijfsnaam] bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: [Geen vergunningplichtige activiteiten / eventuele registratie of vrijstelling invullen].
+      </div>
       <div class="copy"><span>© 2026–2027 [Bedrijfsnaam]. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
     </div>
   </footer>
-  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+      if (toggle && navLinks) {
+        toggle.addEventListener("click", () => {
+          const open = navLinks.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.textContent = open ? "✕" : "☰";
+        });
+        navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.textContent = "☰";
+        }));
+      }
+
+      const COOKIE_KEY = "valuttaci_cookie_consent";
+      if (!localStorage.getItem(COOKIE_KEY)) {
+        const banner = document.createElement("div");
+        banner.className = "cookie-banner show";
+        banner.setAttribute("role", "dialog");
+        banner.setAttribute("aria-label", "Cookievoorkeuren");
+        banner.innerHTML = '<p>Wij gebruiken alleen functionele opslag voor jouw voorkeuren. Optionele analytics alleen na toestemming. Lees het <a href="#juridisch">cookiebeleid</a>.</p><div class="cookie-actions"><button type="button" class="btn btn-s" id="cookie-decline">Alleen noodzakelijk</button><button type="button" class="btn btn-s" id="cookie-accept">Accepteren</button></div>';
+        document.body.appendChild(banner);
+        const close = (val) => { localStorage.setItem(COOKIE_KEY, val); banner.remove(); };
+        banner.querySelector("#cookie-decline").addEventListener("click", () => close("necessary"));
+        banner.querySelector("#cookie-accept").addEventListener("click", () => close("all"));
+      }
+
+      const walletForm = document.getElementById("wallet-form");
+      const walletInput = document.getElementById("wallet-input");
+      const walletStatus = document.getElementById("wallet-status");
+      const walletBadge = document.getElementById("wallet-badge");
+      const SCAN_BASE = "https://watchscan-app-1.emergent.host/scanner";
+      if (walletForm && walletInput && walletStatus && walletBadge) {
+        const detect = (addr) => {
+          const v = addr.trim();
+          if (!v) return { type: "idle", label: "WACHT OP ADRES", msg: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta." };
+          if (/^0x[a-fA-F0-9]{40}$/.test(v)) return { type: "ok", label: "EVM (0x...)", msg: "EVM-adres herkend (Ethereum, Base, Arbitrum, BNB Chain, Polygon e.a.)." };
+          if (/^0x[a-fA-F0-9]{64}$/.test(v)) return { type: "ok", label: "SUI (0x...)", msg: "Sui object/wallet-adres (64 hex) herkend." };
+          if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(v)) return { type: "ok", label: "TRON (T...)", msg: "Tron-adres herkend." };
+          if (/^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(v)) return { type: "warn", label: "BITCOIN", msg: "Bitcoin-ondersteuning opent op 1 januari 2027." };
+          if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)) return { type: "ok", label: "SOLANA", msg: "Solana base58-adres herkend." };
+          return { type: "warn", label: "CHECK ADRES", msg: "Opmaak niet zeker herkend; je kunt alsnog doorklikken naar Interax Manta." };
+        };
+        walletInput.addEventListener("input", () => {
+          const info = detect(walletInput.value);
+          walletStatus.textContent = info.msg;
+          walletBadge.textContent = info.label;
+          walletBadge.className = "net-badge" + (info.type === "ok" ? " ok" : info.type === "warn" ? " warn" : "");
+        });
+        walletForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const addr = walletInput.value.trim();
+          window.open(addr ? `${SCAN_BASE}?address=${encodeURIComponent(addr)}` : SCAN_BASE, "_blank", "noopener");
+        });
+      }
+
+      const track = document.getElementById("chain-track");
+      if (track) {
+        const chains = ["Ethereum","Base","Arbitrum","BNB Chain","Polygon","Avalanche","Sui","Solana","Tron","Optimism","Linea","Scroll","Gnosis","Fantom","Flare","Taiko","Telos","X Layer","Somnia"];
+        const items = chains.map(n => `<span class="chain-pill">${n}</span>`).join("") + '<span class="chain-pill btc">₿ Bitcoin · 1 Jan 2027</span>';
+        track.innerHTML = items + items;
+      }
+
+      const btcTimer = document.getElementById("btc-timer");
+      if (btcTimer) {
+        const target = new Date("2027-01-01T00:00:00+01:00").getTime();
+        const tick = () => {
+          const diff = target - Date.now();
+          if (diff <= 0) { btcTimer.textContent = "LIVE!"; return; }
+          const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+          btcTimer.textContent = `Nog ${d}d ${h}u ${m}m ${s}s`;
+        };
+        tick(); setInterval(tick, 1000);
+      }
+
+      const subjectInput = document.getElementById("c-subject");
+      document.querySelectorAll(".contact-jump").forEach(el => {
+        el.addEventListener("click", () => {
+          if (subjectInput && el.dataset.subject) subjectInput.value = el.dataset.subject;
+        });
+      });
+
+      const contactForm = document.getElementById("contact-form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const status = document.getElementById("contact-status");
+          status.textContent = "Bedankt! Je aanvraag is gevalideerd. (Vul je Formspree-ID in het action-attribuut in voor live verzending op GitHub Pages.)";
+          contactForm.reset();
+        });
+      }
+
+      const canvas = document.getElementById("bg-net");
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext("2d");
+        let w, h, pts = [];
+        const rs = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; };
+        addEventListener("resize", rs); rs();
+        for (let i = 0; i < 45; i++) pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, c: i % 2 ? "#22d3ee" : "#a855f7" });
+        (function loop() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i]; p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+            ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); ctx.fill();
+            for (let j = i + 1; j < pts.length; j++) {
+              const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 130) { ctx.strokeStyle = `rgba(34,211,238,${(1 - d / 130) * 0.16})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+            }
+          }
+          requestAnimationFrame(loop);
+        })();
+      }
+    });
+  </script>
 </body>
 </html>
