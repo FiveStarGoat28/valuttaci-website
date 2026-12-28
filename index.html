@@ -284,9 +284,10 @@
 
       const form = document.getElementById("wallet-form"), input = document.getElementById("wallet-input"), select = document.getElementById("network-select"), status = document.getElementById("wallet-status"), badge = document.getElementById("wallet-badge");
       const SCAN_BASE = "https://watchscan-app-1.emergent.host/scanner";
+      const isSr = () => localStorage.getItem("valuttaci_lang") === "sr" && !localStorage.getItem("valuttaci_gt_lang");
       const detect = (v) => {
         const s = v.trim();
-        if (!s) return { t:"", l:"WACHT OP ADRES", m:"Herken direct het netwerk en open de scan in Interax Manta." };
+        if (!s) return { t:"", l: isSr() ? "E WAKTI ADRES" : "WACHT OP ADRES", m: isSr() ? "Si wantronso sortu netwerk a de èn opo a scan na Interax Manta." : "Herken direct het netwerk en open de scan in Interax Manta." };
         if (/^0x[a-fA-F0-9]{40}$/.test(s)) return { t:"ok", l:"EVM (0x...)", m:"EVM-adres herkend." };
         if (/^0x[a-fA-F0-9]{64}$/.test(s)) return { t:"ok", l:"SUI", m:"Sui-adres herkend." };
         if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(s)) return { t:"ok", l:"TRON", m:"Tron-adres herkend." };
