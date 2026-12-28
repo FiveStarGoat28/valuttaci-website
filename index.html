@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,8 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      top: 0 !important;
+      position: static !important;
     }
     main { flex: 1; }
     a { color: inherit; text-decoration: none; }
@@ -52,29 +54,92 @@
       background: rgba(6, 10, 18, .96); backdrop-filter: blur(12px);
       position: sticky; top: 0; z-index: 50;
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: relative; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; flex-shrink: 0; }
-    .brand img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(34, 211, 238, .4); }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; position: relative; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; letter-spacing: .12em; flex-shrink: 0; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(34, 211, 238, .4); }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; }
     .menu-toggle {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px; border-radius: 10px;
-      background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 1.3rem; cursor: pointer;
+      width: 40px; height: 36px; border-radius: 9px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 1.15rem; cursor: pointer;
     }
     .nav-links {
       display: none; flex-direction: column; gap: 6px;
-      position: absolute; top: calc(100% + 12px); left: 0; right: 0;
+      position: absolute; top: calc(100% + 10px); left: 0; right: 0;
       background: #070d18; border: 1px solid var(--border); border-radius: 14px; padding: 14px; z-index: 60;
     }
     .nav-links.open { display: flex; }
-    .nav-links a { padding: 10px 14px; border-radius: 8px; font-size: .95rem; font-weight: 600; color: var(--muted); }
+    .nav-links a { padding: 10px 14px; border-radius: 8px; font-size: .92rem; font-weight: 600; color: var(--muted); }
     .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
     .nav-links a[aria-current="page"] { color: var(--cyan); background: rgba(34, 211, 238, .12); border: 1px solid rgba(34, 211, 238, .35); }
-    @media (min-width: 768px) {
+    @media (min-width: 860px) {
       .menu-toggle { display: none; }
-      .nav-links { display: flex; flex-direction: row; align-items: center; gap: 6px; position: static; background: transparent; border: none; padding: 0; }
-      .nav-links a { padding: 8px 14px; font-size: .88rem; }
+      .nav-links { display: flex; flex-direction: row; align-items: center; gap: 4px; position: static; background: transparent; border: none; padding: 0; }
+      .nav-links a { padding: 7px 12px; font-size: .86rem; white-space: nowrap; }
     }
 
+    /* Taalschakelaar + Dropdown */
+    .lang-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .lang-switcher {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
+      padding: 2px; border-radius: 999px;
+    }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 4px; background: transparent; border: none;
+      color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: rgba(34, 211, 238, .2); color: var(--cyan); }
+    .flag-icon { width: 15px; height: 10px; border-radius: 2px; flex-shrink: 0; display: block; }
+
+    .gt-custom { position: relative; }
+    .gt-trigger {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 9px;
+      border-radius: 9px; background: var(--card); border: 1px solid var(--border); color: var(--text);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .gt-trigger:hover, .gt-trigger[aria-expanded="true"] { border-color: var(--cyan); }
+    .gt-flag { width: 18px; min-width: 18px; height: 13px; border-radius: 2px; object-fit: cover; flex-shrink: 0; display: block; background: #1e293b; }
+    .gt-flag-fallback {
+      width: 18px; min-width: 18px; height: 13px; border-radius: 2px; background: #1e293b; color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .gt-menu {
+      position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: 292px;
+      background: #09101d; border: 1px solid rgba(34, 211, 238, .35); border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, .65); padding: 10px; z-index: 999; display: none; flex-direction: column; gap: 8px;
+    }
+    .gt-menu.open { display: flex; }
+    .gt-search {
+      width: 100%; min-height: 36px; padding: 7px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: #050911; color: var(--text); font-size: 13px;
+    }
+    .gt-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .gt-option {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 9px; border: none; background: transparent;
+      color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+    }
+    .gt-option:hover, .gt-option.active { background: rgba(34, 211, 238, .14); color: var(--cyan); }
+    .gt-option-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .gt-option-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gt-code { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; flex-shrink: 0; }
+    @media (max-width: 768px) {
+      .gt-menu {
+        position: fixed; left: 16px; right: 16px; inset-inline-start: 16px; inset-inline-end: 16px;
+        width: auto; max-width: calc(100vw - 32px); max-height: calc(100dvh - 140px);
+      }
+      .gt-list { max-height: calc(100dvh - 210px); }
+    }
+
+    .goog-te-banner-frame, iframe.skiptranslate, .goog-te-gadget-icon { display: none !important; }
+    .gt-native-host { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+    .goog-te-gadget, .goog-te-gadget select, .goog-te-combo { display: none !important; }
+
+    /* Pagina-inhoud */
     .hero { padding: 36px 0 24px; text-align: center; }
     .hero-banner {
       width: 100%; max-height: 400px; object-fit: cover; border-radius: 18px;
@@ -122,7 +187,7 @@
 
     .marquee-wrap {
       width: 100%; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: rgba(12, 19, 34, .85); padding: 14px 0; margin: 24px 0 40px;
+      background: rgba(12, 19, 34, .85); padding: 14px 0; margin: 24px 0 40px; direction: ltr;
     }
     .marquee-track { display: flex; gap: 12px; width: max-content; animation: scrollChains 42s linear infinite; }
     .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
@@ -136,29 +201,26 @@
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
     .grid-4 { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
     .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 640px) { .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1080px) { .pricing-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
 
-    .card, .pillar, .aud-card, .road-card, .net-card, .price-card, .legal-card {
+    .pillar, .aud-card, .road-card, .net-card, .price-card, .legal-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
     }
     .aud-card, .price-card { justify-content: space-between; }
-    .card.feat, .pillar.highlight { border-color: rgba(34, 211, 238, .45); }
+    .pillar.highlight { border-color: rgba(34, 211, 238, .45); }
     .btc-card { border-color: rgba(245, 158, 11, .45); }
     .tag, .net-tag, .road-tag, .preview-note {
       font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--cyan); font-weight: 700; display: block;
     }
     .road-tag, .preview-note, .btc-card .net-tag { color: #fcd34d; }
-    .card h3, .pillar h3, .aud-card h3, .road-card h3 { font-size: 1.08rem; }
-    .card p, .pillar p, .aud-card p, .road-card p, .legal-card p, .legal-card li { color: var(--muted); font-size: .92rem; }
-    .legal-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .pillar h3, .aud-card h3, .road-card h3 { font-size: 1.08rem; }
+    .pillar p, .aud-card p, .road-card p, .legal-card p { color: var(--muted); font-size: .92rem; }
 
     .preview-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
     .preview-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-bottom: 1px solid var(--border); background: #04070d; display: block; }
@@ -244,8 +306,7 @@
 
   <header>
     <div class="wrap nav">
-      <a href="#home" class="brand"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
+      <a href="#home" class="brand" translate="no"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
       <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
         <a href="#home" aria-current="page">Home</a>
         <a href="#features">Features</a>
@@ -253,35 +314,67 @@
         <a href="#prijzen">Prijzen</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="nav-right">
+        <div class="lang-controls">
+          <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
+            <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')">
+              <svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true">
+                <rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/>
+              </svg>
+              <span>NL</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="sr" onclick="setLanguage('sr')">
+              <svg class="flag-icon" viewBox="0 0 900 600" aria-hidden="true">
+                <rect width="900" height="600" fill="#377E3F"/><rect y="120" width="900" height="360" fill="#FFFFFF"/><rect y="180" width="900" height="240" fill="#B40A2D"/>
+                <polygon points="450,192 478,278 568,278 495,331 523,417 450,364 377,417 405,331 332,278 422,278" fill="#ECC81D"/>
+              </svg>
+              <span>SR</span>
+            </button>
+          </div>
+          <div class="gt-custom" translate="no">
+            <button type="button" class="gt-trigger" id="gt-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="gt-menu">
+              <img class="gt-flag" id="gt-trigger-flag" src="https://flagcdn.com/w40/nl.png" alt="" referrerpolicy="no-referrer">
+              <span id="gt-trigger-label">Talen</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <div class="gt-menu" id="gt-menu" role="listbox">
+              <input type="search" class="gt-search" id="gt-search" placeholder="Zoek taal (bijv. English, ES, AR)..." autocomplete="off" spellcheck="false">
+              <div class="gt-list" id="gt-list"></div>
+            </div>
+          </div>
+          <div id="google_translate_element" class="gt-native-host" aria-hidden="true" translate="no"></div>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
+      </div>
     </div>
   </header>
 
   <main id="main-content" class="wrap">
     <section id="home" class="hero">
       <img src="hero.jpg" alt="Valuttaci Web3 Compliance en Forensic Software dashboard" class="hero-banner">
-      <div class="badge">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
-      <h1>Betrouwbare digitale tools voor een transparante wereld.</h1>
-      <p class="sec-sub" style="margin:0 auto">Valuttaci ontwikkelt analytische software, blockchain-forensiek en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
+      <div class="badge" translate="no">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
+      <h1 data-i18n="hero_title">Betrouwbare digitale tools voor een transparante wereld.</h1>
+      <p class="sec-sub" style="margin:0 auto" data-i18n="hero_sub">Valuttaci ontwikkelt analytische software, blockchain-forensiek en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
     </section>
 
     <section id="checker" class="checker-box" aria-label="Quick Wallet en Netwerk Checker">
       <div class="checker-top">
-        <h2>Quick Wallet &amp; Netwerk Checker</h2>
-        <span>AUTO-DETECT · EVM / TRON / SOLANA / SUI / BTC</span>
+        <h2 data-i18n="checker_title">Quick Wallet &amp; Netwerk Checker</h2>
+        <span translate="no">AUTO-DETECT · EVM / TRON / SOLANA / SUI / BTC</span>
       </div>
       <form class="checker-form" id="wallet-form">
         <label for="wallet-input" class="skip-link">Wallet-adres</label>
         <input id="wallet-input" class="checker-input" type="text" autocomplete="off" spellcheck="false" placeholder="Plak een wallet-adres (0x..., T..., Solana base58 of bc1...)">
-        <button type="submit" class="btn btn-p">Open scan in Interax Manta</button>
+        <button type="submit" class="btn btn-p" data-i18n="checker_btn">Open scan in Interax Manta</button>
       </form>
       <div class="checker-result">
-        <span id="wallet-status">Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.</span>
+        <span id="wallet-status" data-i18n="checker_desc">Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.</span>
         <span class="net-badge" id="wallet-badge">WACHT OP ADRES</span>
       </div>
     </section>
   </main>
 
-  <section class="marquee-wrap" aria-label="Ondersteunde blockchain-netwerken">
+  <section class="marquee-wrap" aria-label="Ondersteunde blockchain-netwerken" translate="no">
     <div class="marquee-track" id="chain-track"></div>
   </section>
 
@@ -387,7 +480,176 @@
   </footer>
 
   <script>
+    const translations = {
+      nl: {
+        hero_title: "Betrouwbare digitale tools voor een transparante wereld.",
+        hero_sub: "Valuttaci ontwikkelt analytische software, blockchain-forensiek en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.",
+        checker_title: "Quick Wallet & Netwerk Checker",
+        checker_btn: "Open scan in Interax Manta",
+        checker_desc: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta."
+      },
+      sr: {
+        hero_title: "Diyitali wrokosani di yu kan frutrow gi wan krin grontapu.",
+        hero_sub: "Valuttaci e meki bun software, blockchain-ondrosuku wrokosani nanga fintech-seti di e wroko esi, krin èn di yu kan frutrow.",
+        checker_title: "Esde-esi Wallet & Netwerk Luku",
+        checker_btn: "Opo scan na ini Interax Manta",
+        checker_desc: "Poti wan adres dya fu si wantron sortu netwerk a de èn seni en go na Interax Manta."
+      }
+    };
+    const RTL_LANGS = new Set(["ar","he","iw","fa","ur","ps","sd","ug","yi","ckb"]);
+    const LANG_TO_CC = { nl:"nl", en:"gb", es:"es", de:"de", fr:"fr", pt:"pt", it:"it", ar:"sa", tr:"tr", ru:"ru", ja:"jp", ko:"kr", "zh-CN":"cn", hi:"in", sr:"rs", pl:"pl", sv:"se", no:"no", da:"dk", fi:"fi", el:"gr", he:"il", fa:"ir", ur:"pk", vi:"vn", th:"th", id:"id" };
+    const FALLBACK_GT_LANGUAGES = [
+      { code:"nl", label:"Nederlands" }, { code:"en", label:"English" }, { code:"es", label:"Español" }, { code:"de", label:"Deutsch" },
+      { code:"fr", label:"Français" }, { code:"pt", label:"Português" }, { code:"it", label:"Italiano" }, { code:"ar", label:"العربية" },
+      { code:"tr", label:"Türkçe" }, { code:"ru", label:"Русский" }, { code:"ja", label:"日本語" }, { code:"ko", label:"한국어" },
+      { code:"zh-CN", label:"中文 (简体)" }, { code:"hi", label:"हिन्दी" }, { code:"pl", label:"Polski" }, { code:"sv", label:"Svenska" },
+      { code:"no", label:"Norsk" }, { code:"da", label:"Dansk" }, { code:"fi", label:"Suomi" }, { code:"el", label:"Ελληνικά" },
+      { code:"he", label:"עברית" }, { code:"fa", label:"فارسی" }, { code:"ur", label:"اردو" }, { code:"vi", label:"Tiếng Việt" },
+      { code:"th", label:"ไทย" }, { code:"id", label:"Bahasa Indonesia" }
+    ];
+
+    let gtLanguages = [...FALLBACK_GT_LANGUAGES];
+    let activeGtCode = localStorage.getItem("valuttaci_gt_lang") || "";
+    const gtTrigger = document.getElementById("gt-trigger");
+    const gtTriggerFlag = document.getElementById("gt-trigger-flag");
+    const gtTriggerLabel = document.getElementById("gt-trigger-label");
+    const gtMenu = document.getElementById("gt-menu");
+    const gtSearch = document.getElementById("gt-search");
+    const gtList = document.getElementById("gt-list");
+
+    function clearGoogleTranslateCookie() {
+      const expires = "expires=Thu, 01 Jan 1970 00:00:01 GMT";
+      document.cookie = `googtrans=; ${expires}; path=/`;
+      if (location.hostname) {
+        document.cookie = `googtrans=; ${expires}; path=/; domain=${location.hostname}`;
+        document.cookie = `googtrans=; ${expires}; path=/; domain=.${location.hostname}`;
+      }
+    }
+    function applyTextDirection(code) {
+      document.documentElement.dir = RTL_LANGS.has((code || "nl").split("-")[0].toLowerCase()) ? "rtl" : "ltr";
+    }
+    function flagUrl(code) {
+      const cc = LANG_TO_CC[code] || (code.includes("-") ? code.split("-")[1].toLowerCase() : code.toLowerCase());
+      return cc ? `https://flagcdn.com/w40/${cc}.png` : "";
+    }
+    function renderFlagHtml(code) {
+      const url = flagUrl(code);
+      const short = code.split("-")[0].slice(0,2).toUpperCase();
+      if (!url) return `<span class="gt-flag-fallback">${short}</span>`;
+      return `<img class="gt-flag" src="${url}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'gt-flag-fallback\\'>${short}</span>'">`;
+    }
+    function syncTriggerDisplay() {
+      const saved = localStorage.getItem("valuttaci_lang") || "nl";
+      if (activeGtCode) {
+        const url = flagUrl(activeGtCode);
+        if (url) gtTriggerFlag.src = url;
+        gtTriggerLabel.textContent = activeGtCode.toUpperCase();
+      } else {
+        gtTriggerFlag.src = saved === "sr" ? "https://flagcdn.com/w40/sr.png" : "https://flagcdn.com/w40/nl.png";
+        gtTriggerLabel.textContent = "Talen";
+      }
+    }
+    function setLanguage(lang) {
+      const hadGt = Boolean(activeGtCode) || document.cookie.includes("googtrans=");
+      activeGtCode = "";
+      localStorage.removeItem("valuttaci_gt_lang");
+      clearGoogleTranslateCookie();
+      localStorage.setItem("valuttaci_lang", lang);
+      document.documentElement.lang = lang;
+      applyTextDirection(lang);
+      document.body.classList.toggle("notranslate", lang === "sr");
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (translations[lang]?.[k]) el.textContent = translations[lang][k];
+      });
+      syncTriggerDisplay();
+      renderGtOptions(gtSearch.value);
+      if (lang === "nl" && hadGt) location.reload();
+    }
+    function loadComboLanguages() {
+      const combo = document.querySelector(".goog-te-combo");
+      if (!combo || combo.options.length <= 1) return false;
+      const parsed = [];
+      for (const opt of combo.options) {
+        const code = (opt.value || "").trim(), label = (opt.textContent || "").trim();
+        if (code && label) parsed.push({ code, label });
+      }
+      if (parsed.length > 20) { gtLanguages = parsed; renderGtOptions(gtSearch.value); return true; }
+      return false;
+    }
+    function triggerGoogleCombo(code) {
+      let tries = 0;
+      const run = () => {
+        const combo = document.querySelector(".goog-te-combo");
+        if (combo) { combo.value = code; combo.dispatchEvent(new Event("change", { bubbles: true })); return true; }
+        return false;
+      };
+      if (run()) return;
+      const t = setInterval(() => { if (run() || ++tries >= 25) clearInterval(t); }, 150);
+    }
+    function renderGtOptions(filter = "") {
+      const q = (filter || "").trim().toLowerCase();
+      const items = gtLanguages.filter(i => i.label.toLowerCase().includes(q) || i.code.toLowerCase().includes(q));
+      gtList.innerHTML = items.map(item => `
+        <button type="button" class="gt-option${item.code === activeGtCode ? " active" : ""}" data-code="${item.code}">
+          <span class="gt-option-left">${renderFlagHtml(item.code)}<span class="gt-option-name">${item.label}</span></span>
+          <span class="gt-code">${item.code}</span>
+        </button>
+      `).join("") || `<div style="padding:12px;text-align:center;color:var(--muted);font-size:12px">Geen taal gevonden</div>`;
+      gtList.querySelectorAll(".gt-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.code;
+          if (code === "nl") return setLanguage("nl");
+          localStorage.setItem("valuttaci_lang", "nl");
+          localStorage.setItem("valuttaci_gt_lang", code);
+          activeGtCode = code;
+          applyTextDirection(code);
+          document.body.classList.remove("notranslate");
+          document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+          triggerGoogleCombo(code);
+          syncTriggerDisplay();
+          renderGtOptions(gtSearch.value);
+          gtMenu.classList.remove("open");
+          gtTrigger.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+    function positionGtMenu() {
+      if (window.innerWidth <= 768) {
+        const rect = gtTrigger.getBoundingClientRect();
+        gtMenu.style.top = `${Math.max(16, Math.round(rect.bottom + 8))}px`;
+      } else {
+        gtMenu.style.top = "";
+      }
+    }
+    gtTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !gtMenu.classList.contains("open");
+      if (open) { loadComboLanguages(); positionGtMenu(); gtMenu.classList.add("open"); renderGtOptions(gtSearch.value); setTimeout(() => gtSearch.focus(), 20); }
+      else gtMenu.classList.remove("open");
+      gtTrigger.setAttribute("aria-expanded", String(open));
+    });
+    gtSearch.addEventListener("input", () => renderGtOptions(gtSearch.value));
+    gtMenu.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", () => { gtMenu.classList.remove("open"); gtTrigger.setAttribute("aria-expanded", "false"); });
+    window.addEventListener("resize", () => { if (gtMenu.classList.contains("open")) positionGtMenu(); });
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: "nl", autoDisplay: false }, "google_translate_element");
+      let tries = 0;
+      const poll = setInterval(() => { if (loadComboLanguages() || ++tries >= 30) clearInterval(poll); }, 200);
+      const saved = localStorage.getItem("valuttaci_lang") || "nl";
+      if (saved !== "sr" && activeGtCode) { applyTextDirection(activeGtCode); triggerGoogleCombo(activeGtCode); }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem("valuttaci_lang") || "nl";
+      if (saved === "sr") { activeGtCode = ""; localStorage.removeItem("valuttaci_gt_lang"); clearGoogleTranslateCookie(); }
+      setLanguage(saved);
+      if (saved !== "sr" && activeGtCode) { activeGtCode = localStorage.getItem("valuttaci_gt_lang") || ""; applyTextDirection(activeGtCode); syncTriggerDisplay(); }
+      renderGtOptions();
+
       const toggle = document.getElementById("menu-toggle");
       const navLinks = document.getElementById("nav-links");
       if (toggle && navLinks) {
@@ -397,9 +659,7 @@
           toggle.textContent = open ? "✕" : "☰";
         });
         navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-          navLinks.classList.remove("open");
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.textContent = "☰";
+          navLinks.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.textContent = "☰";
         }));
       }
 
@@ -421,7 +681,7 @@
       const walletStatus = document.getElementById("wallet-status");
       const walletBadge = document.getElementById("wallet-badge");
       const SCAN_BASE = "https://watchscan-app-1.emergent.host/scanner";
-      if (walletForm && walletInput && walletStatus && walletBadge) {
+      if (walletForm && walletInput) {
         const detect = (addr) => {
           const v = addr.trim();
           if (!v) return { type: "idle", label: "WACHT OP ADRES", msg: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta." };
@@ -466,17 +726,14 @@
 
       const subjectInput = document.getElementById("c-subject");
       document.querySelectorAll(".contact-jump").forEach(el => {
-        el.addEventListener("click", () => {
-          if (subjectInput && el.dataset.subject) subjectInput.value = el.dataset.subject;
-        });
+        el.addEventListener("click", () => { if (subjectInput && el.dataset.subject) subjectInput.value = el.dataset.subject; });
       });
 
       const contactForm = document.getElementById("contact-form");
       if (contactForm) {
         contactForm.addEventListener("submit", (e) => {
           e.preventDefault();
-          const status = document.getElementById("contact-status");
-          status.textContent = "Bedankt! Je aanvraag is gevalideerd. (Vul je Formspree-ID in het action-attribuut in voor live verzending op GitHub Pages.)";
+          document.getElementById("contact-status").textContent = "Bedankt! Je aanvraag is gevalideerd. (Vul je Formspree-ID in het action-attribuut in voor live verzending op GitHub Pages.)";
           contactForm.reset();
         });
       }
@@ -504,5 +761,6 @@
       }
     });
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
