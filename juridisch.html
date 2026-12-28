@@ -23,7 +23,7 @@
     .nav { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; position:relative; }
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.08rem; letter-spacing:.12em; flex-shrink:0; }
     .brand img { width:32px; height:32px; border-radius:8px; object-fit:cover; border:1px solid rgba(34,211,238,.4); }
-    .nav-right { display:flex; align-items:center; gap:8px; }
+    .nav-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .menu-toggle { display:inline-flex; align-items:center; justify-content:center; width:40px; height:36px; border-radius:9px; background:var(--card); border:1px solid var(--border); color:var(--text); font-size:1.15rem; cursor:pointer; }
     .nav-links { display:none; flex-direction:column; gap:6px; position:absolute; top:calc(100% + 10px); left:0; right:0; background:#070d18; border:1px solid var(--border); border-radius:14px; padding:14px; z-index:60; }
     .nav-links.open { display:flex; }
@@ -35,6 +35,10 @@
       .nav-links { display:flex; flex-direction:row; align-items:center; gap:4px; position:static; background:transparent; border:none; padding:0; }
       .nav-links a { padding:7px 12px; font-size:.86rem; white-space:nowrap; }
     }
+    .nav-cta { display:inline-flex; align-items:center; gap:6px; }
+    .btn-mini { padding:7px 12px; border-radius:8px; font-size:.8rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+    .btn-mini-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
+    .btn-mini-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
     .lang-controls { display:flex; align-items:center; gap:6px; flex-shrink:0; }
     .lang-switcher { display:inline-flex; align-items:center; gap:2px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); padding:2px; border-radius:999px; }
     .lang-btn { display:inline-flex; align-items:center; gap:4px; background:transparent; border:none; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; padding:4px 8px; border-radius:999px; cursor:pointer; }
@@ -51,12 +55,10 @@
     .gt-option:hover, .gt-option.active { background:rgba(34,211,238,.14); color:var(--cyan); }
     .gt-option-left { display:flex; align-items:center; gap:9px; min-width:0; flex:1; }
     .gt-code { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; flex-shrink:0; }
-    @media (max-width:768px) {
-      .gt-menu { position:fixed; left:16px; right:16px; inset-inline-start:16px; inset-inline-end:16px; width:auto; max-width:calc(100vw - 32px); max-height:calc(100dvh - 140px); }
-      .gt-list { max-height:calc(100dvh - 210px); }
-    }
     .goog-te-banner-frame, iframe.skiptranslate, .goog-te-gadget-icon, .goog-te-gadget, .goog-te-gadget select, .goog-te-combo { display:none !important; }
     .gt-native-host { position:fixed; left:-9999px; top:0; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none; }
+    .sr-banner { display:none; margin:0 0 18px; max-width:660px; padding:8px 16px; border-radius:999px; background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.35); color:#bae6fd; font-size:.86rem; font-weight:600; }
+    .sr-banner.show { display:inline-block; }
     .page-head { padding:44px 0 12px; }
     .badge { font-family:'JetBrains Mono',monospace; display:inline-block; background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(168,85,247,.14)); color:var(--cyan); border:1px solid rgba(34,211,238,.35); padding:5px 14px; border-radius:99px; font-size:.75rem; margin-bottom:14px; }
     h1 { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:800; line-height:1.15; margin-bottom:12px; }
@@ -90,13 +92,17 @@
     <div class="wrap nav">
       <a href="index.html" class="brand" translate="no"><img src="logo.jpg" alt="Valuttaci logo">VALUTTACI</a>
       <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="index.html">Home</a>
-        <a href="features.html">Features</a>
-        <a href="roadmap.html">Roadmap</a>
-        <a href="prijzen.html">Prijzen</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="features.html" data-i18n="nav_features">Features</a>
+        <a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a>
+        <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
+        <div class="nav-cta">
+          <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn-mini btn-mini-p" data-i18n="cta_open_app">Open App</a>
+          <a href="prijzen.html" class="btn-mini btn-mini-s" data-i18n="cta_packages">Pakketten</a>
+        </div>
         <div class="lang-controls">
           <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
             <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')"><svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg><span>NL</span></button>
@@ -115,6 +121,7 @@
 
   <main id="main-content" class="wrap">
     <section class="page-head">
+      <div class="sr-banner" id="sr-reader-banner" role="status">Yu e leisi a website disi na ini Sranantongo.</div>
       <div class="badge" translate="no">JURIDISCH KADER · AVG / ACM / AFM / MiCAR</div>
       <h1>Juridisch, Privacy &amp; Voorwaarden</h1>
       <p class="sec-sub">Laatst bijgewerkt: december 2026. Van toepassing op alle websites, mobiele softwareapplicaties en diensten van <strong>Valuttaci</strong> (KvK-activiteit: <em>Ontwikkelen van mobiele softwareapplicaties</em>), waaronder het softwareproduct <strong>Interax Manta</strong>.</p>
@@ -201,8 +208,8 @@
     <div class="wrap">
       <div class="fgrid">
         <div class="fcol"><h3>Bedrijfsgegevens</h3><p>Valuttaci</p><p>[Vestigingsadres]</p><p>KvK: [KvK-nummer]</p><p>Btw-id: [Btw-identificatienummer]</p></div>
-        <div class="fcol"><h3>Contact</h3><div class="flinks"><a href="mailto:[E-mailadres]">[E-mailadres]</a><a href="tel:[Telefoonnummer]">[Telefoonnummer]</a><a href="contact.html">Contactformulier</a></div></div>
-        <div class="fcol"><h3>Navigatie &amp; Juridisch</h3><div class="flinks"><a href="index.html">Home</a><a href="features.html">Features</a><a href="roadmap.html">Roadmap</a><a href="prijzen.html">Prijzen</a><a href="juridisch.html">Privacy, Voorwaarden &amp; Disclaimer</a></div></div>
+        <div class="fcol"><h3 data-i18n="nav_pages">Pagina's</h3><div class="flinks"><a href="index.html" data-i18n="nav_home">Home</a><a href="features.html" data-i18n="nav_features">Features</a><a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a><a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a><a href="contact.html" data-i18n="nav_contact">Contact</a></div></div>
+        <div class="fcol"><h3 data-i18n="nav_legal">Juridisch</h3><div class="flinks"><a href="juridisch.html#privacy">Privacyverklaring</a><a href="juridisch.html#voorwaarden">Algemene Voorwaarden</a><a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a></div></div>
       </div>
       <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing &amp; Statusvermelding:</strong> De tools van Valuttaci (waaronder Interax Manta) bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata. Dit vormt <strong>geen</strong> financieel advies, beleggingsadvies, vermogensbeheer of een vergunningplichtige beleggings- of cryptodienst onder de AFM of MiCAR. Vergunningsstatus: geen vergunningplichtige activiteiten (KvK-activiteit: Ontwikkelen van mobiele softwareapplicaties).</div>
       <div class="copy"><span>© 2026–2027 Valuttaci. Alle rechten voorbehouden.</span><span>Web3 Compliance &amp; Forensic Software</span></div>
@@ -210,22 +217,12 @@
   </footer>
 
   <script>
-    const LANG_TO_CC = { nl:"nl", en:"gb", es:"es", de:"de", fr:"fr", pt:"pt", it:"it", ar:"sa", tr:"tr", ru:"ru", ja:"jp", ko:"kr", "zh-CN":"cn", hi:"in", sr:"rs", pl:"pl" };
-    let gtLanguages = [{code:"nl",label:"Nederlands"},{code:"en",label:"English"},{code:"es",label:"Español"},{code:"de",label:"Deutsch"},{code:"fr",label:"Français"},{code:"ar",label:"العربية"}];
-    let activeGtCode = localStorage.getItem("valuttaci_gt_lang") || "";
-    const gtTrigger = document.getElementById("gt-trigger"), gtTriggerFlag = document.getElementById("gt-trigger-flag"), gtTriggerLabel = document.getElementById("gt-trigger-label"), gtMenu = document.getElementById("gt-menu"), gtSearch = document.getElementById("gt-search"), gtList = document.getElementById("gt-list");
-    function setLanguage(lang){ activeGtCode=""; localStorage.removeItem("valuttaci_gt_lang"); localStorage.setItem("valuttaci_lang",lang); document.documentElement.lang=lang; document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang)); gtTriggerFlag.src=lang==="sr"?"https://flagcdn.com/w40/sr.png":"https://flagcdn.com/w40/nl.png"; gtTriggerLabel.textContent="Talen"; }
-    function renderGtOptions(f=""){ const q=f.trim().toLowerCase(); gtList.innerHTML=gtLanguages.filter(i=>i.label.toLowerCase().includes(q)||i.code.toLowerCase().includes(q)).map(i=>`<button type="button" class="gt-option" data-code="${i.code}"><span class="gt-option-left"><img class="gt-flag" src="https://flagcdn.com/w40/${LANG_TO_CC[i.code]||i.code}.png" alt=""><span>${i.label}</span></span><span class="gt-code">${i.code}</span></button>`).join(""); gtList.querySelectorAll(".gt-option").forEach(b=>b.addEventListener("click",()=>{ const c=b.dataset.code; if(c==="nl") return setLanguage("nl"); activeGtCode=c; localStorage.setItem("valuttaci_gt_lang",c); const combo=document.querySelector(".goog-te-combo"); if(combo){combo.value=c; combo.dispatchEvent(new Event("change",{bubbles:true}));} gtTriggerLabel.textContent=c.toUpperCase(); gtMenu.classList.remove("open"); })); }
-    gtTrigger.addEventListener("click",(e)=>{e.stopPropagation(); gtMenu.classList.toggle("open"); renderGtOptions(gtSearch.value);});
-    gtSearch.addEventListener("input",()=>renderGtOptions(gtSearch.value));
-    document.addEventListener("click",()=>gtMenu.classList.remove("open"));
-    function googleTranslateElementInit(){ new google.translate.TranslateElement({pageLanguage:"nl",autoDisplay:false},"google_translate_element"); }
-    document.addEventListener("DOMContentLoaded",()=>{
-      setLanguage(localStorage.getItem("valuttaci_lang")||"nl"); renderGtOptions();
-      const t=document.getElementById("menu-toggle"), n=document.getElementById("nav-links");
-      if(t&&n) t.addEventListener("click",()=>{const o=n.classList.toggle("open"); t.setAttribute("aria-expanded",String(o)); t.textContent=o?"✕":"☰";});
+    document.addEventListener("DOMContentLoaded", () => {
+      const t = document.getElementById("menu-toggle"), n = document.getElementById("nav-links");
+      if (t && n) t.addEventListener("click", () => { const o = n.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); t.textContent = o ? "✕" : "☰"; });
     });
   </script>
+  <script src="i18n.js"></script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
