@@ -10,7 +10,7 @@
     my: "mm", km: "kh", lo: "la", ms: "my", tl: "ph", sw: "ke", af: "za",
     am: "et", yo: "ng", ig: "ng", ha: "ng", zu: "za", xh: "za", so: "so",
     ka: "ge", hy: "am", az: "az", kk: "kz", uz: "uz", mn: "mn", sq: "al",
-    bs: "ba", mk: "mk", srp: "rs", is: "is", ga: "ie", cy: "gb", mt: "mt",
+    bs: "ba", mk: "mk", is: "is", ga: "ie", cy: "gb", mt: "mt",
     ca: "es", eu: "es", gl: "es"
   };
 
@@ -170,6 +170,10 @@
       }
     });
 
+    document.querySelectorAll(".odo-line").forEach((el) => {
+      el.style.display = active ? "block" : "none";
+    });
+
     const banner = document.getElementById("sr-reader-banner");
     if (banner) {
       banner.textContent = SR_RAG_DICT.sr_banner;
@@ -285,6 +289,7 @@
       applySrRag(true);
       syncSwitcherUi("sr", "");
     } else {
+      applySrRag(false);
       syncSwitcherUi("nl", savedGt);
     }
 
