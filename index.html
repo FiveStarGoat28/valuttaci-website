@@ -78,12 +78,12 @@
     .wallet-badge { font-family:'JetBrains Mono',monospace; font-size:.7rem; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); color:var(--cyan); }
 
     .ticker-wrap { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:#040810; overflow:hidden; margin:10px 0 28px; padding:9px 0; }
-    .ticker { display:flex; width:max-content; font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted); }
-    .ticker-group { display:flex; align-items:center; gap:24px; padding-right:24px; flex-shrink:0; animation:ticker-slide 32s linear infinite; will-change:transform; }
-    .ticker-group span { white-space:nowrap; }
-    .ticker-group .btc-pill { color:#fcd34d; border:1px solid rgba(245,158,11,.45); background:rgba(245,158,11,.1); padding:2px 10px; border-radius:999px; }
-    .ticker-wrap:hover .ticker-group { animation-play-state:paused; }
-    @keyframes ticker-slide { 0% { transform:translate3d(0,0,0); } 100% { transform:translate3d(-100%,0,0); } }
+    .ticker { display:flex; width:max-content; font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted); animation:ticker-loop var(--ticker-dur,36s) linear infinite; will-change:transform; }
+    .ticker-group { display:flex; align-items:center; flex-shrink:0; }
+    .ticker-group span { white-space:nowrap; margin-right:24px; }
+    .ticker .btc-pill { color:#fcd34d; border:1px solid rgba(245,158,11,.45); background:rgba(245,158,11,.1); padding:2px 10px; border-radius:999px; }
+    .ticker-wrap:hover .ticker { animation-play-state:paused; }
+    @keyframes ticker-loop { 0% { transform:translate3d(0,0,0); } 100% { transform:translate3d(-50%,0,0); } }
 
     .grid-3 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:26px; }
     @media (min-width:820px) { .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
@@ -181,11 +181,8 @@
     </section>
 
     <div class="ticker-wrap" aria-label="Ondersteunde netwerken">
-      <div class="ticker">
-        <div class="ticker-group">
-          <span>Sui</span><span>Solana</span><span>Ethereum</span><span>Tron</span><span>BNB Chain</span><span>Polygon</span><span>Arbitrum</span><span>Base</span><span>Optimism</span><span>Avalanche</span><span>Linea</span><span>Scroll</span><span>Gnosis</span><span>Flare</span><span>Taiko</span><span class="btc-pill">₿ Bitcoin · 1 Jan 2027</span>
-        </div>
-        <div class="ticker-group" aria-hidden="true">
+      <div class="ticker" id="ticker-track">
+        <div class="ticker-group" id="ticker-source">
           <span>Sui</span><span>Solana</span><span>Ethereum</span><span>Tron</span><span>BNB Chain</span><span>Polygon</span><span>Arbitrum</span><span>Base</span><span>Optimism</span><span>Avalanche</span><span>Linea</span><span>Scroll</span><span>Gnosis</span><span>Flare</span><span>Taiko</span><span class="btc-pill">₿ Bitcoin · 1 Jan 2027</span>
         </div>
       </div>
@@ -270,6 +267,20 @@
     document.addEventListener("DOMContentLoaded", () => {
       const t = document.getElementById("menu-toggle"), n = document.getElementById("nav-links");
       if (t && n) t.addEventListener("click", () => { const o = n.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); t.textContent = o ? "✕" : "☰"; });
+
+      const track = document.getElementById("ticker-track");
+      const source = document.getElementById("ticker-source");
+      if (track && source) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+        const halfWidth = source.scrollWidth;
+        if (halfWidth > 0) {
+          const pxPerSec = 52;
+          track.style.setProperty("--ticker-dur", `${Math.max(18, Math.round(halfWidth / pxPerSec))}s`);
+        }
+      }
 
       const input = document.getElementById("wallet-input");
       const badge = document.getElementById("wallet-badge");
