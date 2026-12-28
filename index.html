@@ -38,14 +38,15 @@ header{border-bottom:1px solid var(--border);padding:10px 0;background:rgba(6,10
 .gt-trigger{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 10px;border-radius:9px;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
 .gt-trigger:hover,.gt-trigger[aria-expanded="true"]{border-color:var(--cyan)}
 .gt-flag{width:18px;height:13px;border-radius:2px;object-fit:cover;flex-shrink:0;display:block;background:#1e293b}
+.gt-flag-fallback{width:18px;height:13px;border-radius:2px;background:#1e293b;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;text-transform:uppercase}
 .gt-caret{font-size:10px;color:var(--muted);transition:transform .15s}
 .gt-trigger[aria-expanded="true"] .gt-caret{transform:rotate(180deg);color:var(--cyan)}
-.gt-menu{position:absolute;right:0;top:calc(100% + 8px);width:276px;max-width:calc(100vw - 24px);background:#09101d;border:1px solid rgba(34,211,238,.35);border-radius:14px;box-shadow:0 20px 45px rgba(0,0,0,.65);padding:10px;z-index:60;display:none;flex-direction:column;gap:8px}
+.gt-menu{position:absolute;right:0;top:calc(100% + 8px);width:292px;max-width:calc(100vw - 24px);background:#09101d;border:1px solid rgba(34,211,238,.35);border-radius:14px;box-shadow:0 20px 45px rgba(0,0,0,.65);padding:10px;z-index:60;display:none;flex-direction:column;gap:8px}
 .gt-menu.open{display:flex}
 .gt-search-wrap{position:relative}
 .gt-search{width:100%;min-height:36px;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#050911;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none}
 .gt-search:focus{border-color:var(--cyan)}
-.gt-list{max-height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:#334155 transparent}
+.gt-list{max-height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:#334155 transparent}
 .gt-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;border:none;background:transparent;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.12s}
 .gt-option:hover,.gt-option.active{background:rgba(34,211,238,.14);color:var(--cyan)}
 .gt-option-left{display:flex;align-items:center;gap:9px;min-width:0}
@@ -59,7 +60,7 @@ header{border-bottom:1px solid var(--border);padding:10px 0;background:rgba(6,10
   .nav-links{width:100%;order:3;gap:6px 12px;padding-top:6px;border-top:1px solid rgba(30,41,59,.6);justify-content:space-between}
   .nav-links a{font-size:.78rem;min-height:32px}
   .gt-trigger{padding:4px 8px;min-height:32px;font-size:11px}
-  .gt-menu{right:-8px;width:256px}
+  .gt-menu{right:-8px;width:264px}
 }
 
 /* Hero */
@@ -938,35 +939,68 @@ function setLanguage(lang) {
   if (walletInput.value.trim()) renderWalletCheck();
 }
 
-// Custom Talendropdown gekoppeld aan Google Translate (.goog-te-combo)
-const GT_LANGUAGES = [
-  { code: "en", label: "English", cc: "gb" },
-  { code: "de", label: "Deutsch", cc: "de" },
-  { code: "fr", label: "Français", cc: "fr" },
-  { code: "es", label: "Español", cc: "es" },
-  { code: "pt", label: "Português", cc: "pt" },
-  { code: "it", label: "Italiano", cc: "it" },
-  { code: "pap", label: "Papiamentu", cc: "cw" },
-  { code: "ar", label: "العربية", cc: "sa" },
-  { code: "zh-CN", label: "中文 (简体)", cc: "cn" },
-  { code: "ja", label: "日本語", cc: "jp" },
-  { code: "ko", label: "한국어", cc: "kr" },
-  { code: "hi", label: "हिन्दी", cc: "in" },
-  { code: "tr", label: "Türkçe", cc: "tr" },
-  { code: "pl", label: "Polski", cc: "pl" },
-  { code: "uk", label: "Українська", cc: "ua" },
-  { code: "ru", label: "Русский", cc: "ru" },
-  { code: "sv", label: "Svenska", cc: "se" },
-  { code: "da", label: "Dansk", cc: "dk" },
-  { code: "no", label: "Norsk", cc: "no" },
-  { code: "fi", label: "Suomi", cc: "fi" },
-  { code: "cs", label: "Čeština", cc: "cz" },
-  { code: "el", label: "Ελληνικά", cc: "gr" },
-  { code: "he", label: "עברית", cc: "il" },
-  { code: "id", label: "Bahasa Indonesia", cc: "id" },
-  { code: "th", label: "ไทย", cc: "th" },
-  { code: "vi", label: "Tiếng Việt", cc: "vn" }
+// Volledige Google Translate-taalcodes -> ISO landcodes voor flagcdn.com
+const LANG_TO_CC = {
+  af: "za", sq: "al", am: "et", ar: "sa", hy: "am", as: "in", ay: "bo", az: "az",
+  bm: "ml", eu: "es", be: "by", bn: "bd", bho: "in", bs: "ba", bg: "bg", ca: "es",
+  ceb: "ph", ny: "mw", "zh-CN": "cn", "zh-TW": "tw", co: "fr", hr: "hr", cs: "cz",
+  da: "dk", dv: "mv", doi: "in", nl: "nl", en: "gb", eo: "", et: "ee", ee: "gh",
+  tl: "ph", fi: "fi", fr: "fr", fy: "nl", gl: "es", ka: "ge", de: "de", el: "gr",
+  gn: "py", gu: "in", ht: "ht", ha: "ng", haw: "us", iw: "il", he: "il", hi: "in",
+  hmn: "la", hu: "hu", is: "is", ig: "ng", ilo: "ph", id: "id", ga: "ie", it: "it",
+  ja: "jp", jw: "id", kn: "in", kk: "kz", km: "kh", rw: "rw", gom: "in", kri: "sl",
+  ku: "iq", ckb: "iq", ky: "kg", lo: "la", la: "va", lv: "lv", ln: "cd", lt: "lt",
+  lg: "ug", lb: "lu", mk: "mk", mai: "in", mg: "mg", ms: "my", ml: "in", mt: "mt",
+  mi: "nz", mr: "in", "mni-Mtei": "in", lus: "in", mn: "mn", my: "mm", ne: "np",
+  no: "no", or: "in", om: "et", ps: "af", fa: "ir", pl: "pl", pt: "pt", pa: "in",
+  qu: "pe", ro: "ro", ru: "ru", sm: "ws", sa: "in", gd: "gb", nso: "za", sr: "rs",
+  st: "ls", sn: "zw", sd: "pk", si: "lk", sk: "sk", sl: "si", so: "so", es: "es",
+  su: "id", sw: "ke", sv: "se", tg: "tj", ta: "in", tt: "ru", te: "in", th: "th",
+  ti: "er", ts: "za", tr: "tr", tk: "tm", ak: "gh", uk: "ua", ur: "pk", ug: "cn",
+  uz: "uz", vi: "vn", cy: "gb", xh: "za", yi: "", yo: "ng", zu: "za", pap: "cw"
+};
+
+const FALLBACK_GT_LANGUAGES = [
+  { code: "af", label: "Afrikaans" }, { code: "sq", label: "Shqip" }, { code: "am", label: "አማርኛ" },
+  { code: "ar", label: "العربية" }, { code: "hy", label: "Հայերեն" }, { code: "az", label: "Azərbaycan" },
+  { code: "eu", label: "Euskara" }, { code: "be", label: "Беларуская" }, { code: "bn", label: "বাংলা" },
+  { code: "bs", label: "Bosanski" }, { code: "bg", label: "Български" }, { code: "ca", label: "Català" },
+  { code: "ceb", label: "Cebuano" }, { code: "zh-CN", label: "中文 (简体)" }, { code: "zh-TW", label: "中文 (繁體)" },
+  { code: "co", label: "Corsu" }, { code: "hr", label: "Hrvatski" }, { code: "cs", label: "Čeština" },
+  { code: "da", label: "Dansk" }, { code: "nl", label: "Nederlands" }, { code: "en", label: "English" },
+  { code: "eo", label: "Esperanto" }, { code: "et", label: "Eesti" }, { code: "fi", label: "Suomi" },
+  { code: "fr", label: "Français" }, { code: "fy", label: "Frysk" }, { code: "gl", label: "Galego" },
+  { code: "ka", label: "ქართული" }, { code: "de", label: "Deutsch" }, { code: "el", label: "Ελληνικά" },
+  { code: "gu", label: "ગુજરાતી" }, { code: "ht", label: "Kreyòl ayisyen" }, { code: "ha", label: "Hausa" },
+  { code: "haw", label: "ʻŌlelo Hawaiʻi" }, { code: "he", label: "עברית" }, { code: "hi", label: "हिन्दी" },
+  { code: "hmn", label: "Hmong" }, { code: "hu", label: "Magyar" }, { code: "is", label: "Íslenska" },
+  { code: "ig", label: "Igbo" }, { code: "id", label: "Bahasa Indonesia" }, { code: "ga", label: "Gaeilge" },
+  { code: "it", label: "Italiano" }, { code: "ja", label: "日本語" }, { code: "jw", label: "Basa Jawa" },
+  { code: "kn", label: "ಕನ್ನಡ" }, { code: "kk", label: "Қазақ тілі" }, { code: "km", label: "ភាសាខ្មែរ" },
+  { code: "rw", label: "Kinyarwanda" }, { code: "ko", label: "한국어" }, { code: "ku", label: "Kurdî" },
+  { code: "ky", label: "Кыргызча" }, { code: "lo", label: "ລາວ" }, { code: "la", label: "Latina" },
+  { code: "lv", label: "Latviešu" }, { code: "lt", label: "Lietuvių" }, { code: "lb", label: "Lëtzebuergesch" },
+  { code: "mk", label: "Македонски" }, { code: "mg", label: "Malagasy" }, { code: "ms", label: "Bahasa Melayu" },
+  { code: "ml", label: "മലയാളം" }, { code: "mt", label: "Malti" }, { code: "mi", label: "Te Reo Māori" },
+  { code: "mr", label: "मराठी" }, { code: "mn", label: "Монгол" }, { code: "my", label: "မြန်မာ" },
+  { code: "ne", label: "नेपाली" }, { code: "no", label: "Norsk" }, { code: "ny", label: "Chichewa" },
+  { code: "or", label: "ଓଡ଼ିଆ" }, { code: "ps", label: "پښتو" }, { code: "fa", label: "فارسی" },
+  { code: "pl", label: "Polski" }, { code: "pt", label: "Português" }, { code: "pa", label: "ਪੰਜਾਬੀ" },
+  { code: "ro", label: "Română" }, { code: "ru", label: "Русский" }, { code: "sm", label: "Gagana Samoa" },
+  { code: "gd", label: "Gàidhlig" }, { code: "sr", label: "Српски" }, { code: "st", label: "Sesotho" },
+  { code: "sn", label: "ChiShona" }, { code: "sd", label: "سنڌي" }, { code: "si", label: "සිංහල" },
+  { code: "sk", label: "Slovenčina" }, { code: "sl", label: "Slovenščina" }, { code: "so", label: "Soomaali" },
+  { code: "es", label: "Español" }, { code: "su", label: "Basa Sunda" }, { code: "sw", label: "Kiswahili" },
+  { code: "sv", label: "Svenska" }, { code: "tl", label: "Filipino" }, { code: "tg", label: "Тоҷикӣ" },
+  { code: "ta", label: "தமிழ்" }, { code: "tt", label: "Татар" }, { code: "te", label: "తెలుగు" },
+  { code: "th", label: "ไทย" }, { code: "tr", label: "Türkçe" }, { code: "tk", label: "Türkmençe" },
+  { code: "uk", label: "Українська" }, { code: "ur", label: "اردو" }, { code: "ug", label: "ئۇيغۇرچە" },
+  { code: "uz", label: "Oʻzbek" }, { code: "vi", label: "Tiếng Việt" }, { code: "cy", label: "Cymraeg" },
+  { code: "xh", label: "isiXhosa" }, { code: "yi", label: "ייִדיש" }, { code: "yo", label: "Yorùbá" },
+  { code: "zu", label: "isiZulu" }
 ];
+
+let gtLanguages = [...FALLBACK_GT_LANGUAGES];
 
 const gtTrigger = document.getElementById("gt-trigger");
 const gtTriggerFlag = document.getElementById("gt-trigger-flag");
@@ -976,22 +1010,48 @@ const gtSearch = document.getElementById("gt-search");
 const gtList = document.getElementById("gt-list");
 let activeGtCode = localStorage.getItem("valuttaci_gt_lang") || "";
 
-function flagUrl(cc) {
-  return `https://flagcdn.com/w40/${cc}.png`;
+function flagUrl(code) {
+  const cc = LANG_TO_CC[code] ?? (code.includes("-") ? code.split("-")[1].toLowerCase() : code.toLowerCase());
+  return cc ? `https://flagcdn.com/w40/${cc}.png` : "";
+}
+
+function renderFlagHtml(code) {
+  const url = flagUrl(code);
+  const shortCode = code.split("-")[0].slice(0, 2).toUpperCase();
+  if (!url) return `<span class="gt-flag-fallback">${shortCode}</span>`;
+  return `<img class="gt-flag" src="${url}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'gt-flag-fallback\\'>${shortCode}</span>'">`;
 }
 
 function syncTriggerDisplay() {
   const savedLang = localStorage.getItem("valuttaci_lang") || "nl";
   if (activeGtCode) {
-    const found = GT_LANGUAGES.find(item => item.code === activeGtCode);
-    if (found) {
-      gtTriggerFlag.src = flagUrl(found.cc);
-      gtTriggerLabel.textContent = found.code.toUpperCase();
-      return;
-    }
+    const url = flagUrl(activeGtCode);
+    gtTriggerFlag.style.display = url ? "block" : "none";
+    if (url) gtTriggerFlag.src = url;
+    gtTriggerLabel.textContent = activeGtCode.toUpperCase();
+    return;
   }
-  gtTriggerFlag.src = flagUrl(savedLang === "sr" ? "sr" : "nl");
+  gtTriggerFlag.style.display = "block";
+  gtTriggerFlag.src = savedLang === "sr" ? "https://flagcdn.com/w40/sr.png" : "https://flagcdn.com/w40/nl.png";
   gtTriggerLabel.textContent = "Talen";
+}
+
+function loadComboLanguages() {
+  const combo = document.querySelector(".goog-te-combo");
+  if (!combo || !combo.options || combo.options.length <= 1) return false;
+  const parsed = [];
+  for (const opt of combo.options) {
+    const code = (opt.value || "").trim();
+    const label = (opt.textContent || "").trim();
+    if (!code || !label) continue;
+    parsed.push({ code, label });
+  }
+  if (parsed.length > 20) {
+    gtLanguages = parsed;
+    renderGtOptions(gtSearch.value);
+    return true;
+  }
+  return false;
 }
 
 function triggerGoogleCombo(code) {
@@ -999,6 +1059,7 @@ function triggerGoogleCombo(code) {
   const trySet = () => {
     const combo = document.querySelector(".goog-te-combo");
     if (combo) {
+      loadComboLanguages();
       combo.value = code;
       combo.dispatchEvent(new Event("input", { bubbles: true }));
       combo.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1009,7 +1070,7 @@ function triggerGoogleCombo(code) {
   if (trySet()) return;
   const timer = setInterval(() => {
     attempts += 1;
-    if (trySet() || attempts >= 20) clearInterval(timer);
+    if (trySet() || attempts >= 25) clearInterval(timer);
   }, 150);
 }
 
@@ -1043,7 +1104,7 @@ function selectManualOrGoogleLanguage(code) {
 
 function renderGtOptions(filter = "") {
   const q = filter.trim().toLowerCase();
-  const filtered = GT_LANGUAGES.filter(item =>
+  const filtered = gtLanguages.filter(item =>
     item.label.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
   );
 
@@ -1057,7 +1118,7 @@ function renderGtOptions(filter = "") {
     return `
       <button type="button" class="gt-option${isActive}" role="option" aria-selected="${item.code === activeGtCode}" data-gt-code="${item.code}">
         <span class="gt-option-left">
-          <img class="gt-flag" src="${flagUrl(item.cc)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+          ${renderFlagHtml(item.code)}
           <span class="gt-option-name">${item.label}</span>
         </span>
         <span class="gt-code">${item.code}</span>
@@ -1071,6 +1132,7 @@ function renderGtOptions(filter = "") {
 }
 
 function openGtMenu() {
+  loadComboLanguages();
   gtMenu.classList.add("open");
   gtTrigger.setAttribute("aria-expanded", "true");
   renderGtOptions(gtSearch.value);
@@ -1111,13 +1173,18 @@ window.setLanguage = function(lang) {
   renderGtOptions(gtSearch.value);
 };
 
-// Google Translate
+// Google Translate — volledige lijst zonder includedLanguages-beperking
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({
     pageLanguage: "nl",
-    includedLanguages: GT_LANGUAGES.map(l => l.code).join(","),
     autoDisplay: false
   }, "google_translate_element");
+
+  let tries = 0;
+  const poll = setInterval(() => {
+    tries += 1;
+    if (loadComboLanguages() || tries >= 30) clearInterval(poll);
+  }, 200);
 
   const savedLang = localStorage.getItem("valuttaci_lang") || "nl";
   if (savedLang !== "sr" && activeGtCode) {
