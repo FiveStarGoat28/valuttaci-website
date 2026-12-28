@@ -25,8 +25,13 @@ header{border-bottom:1px solid var(--border);padding:10px 0;background:rgba(6,10
 .nav-links a{min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
 .nav-links a:hover{color:var(--cyan)}
 .lang-controls{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;max-width:100%}
-.srn-btn{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;padding:6px 10px;min-height:34px;border-radius:8px;border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.1);color:var(--cyan);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;white-space:nowrap}
-.srn-btn:hover,.srn-btn.active{background:var(--cyan);color:#040914;border-color:var(--cyan)}
+
+/* Moderne Taalschakelaar met SVG-vlaggen */
+.lang-switcher{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:3px;border-radius:999px;flex-shrink:0}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:none;color:#94a3b8;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:5px 9px;min-height:28px;border-radius:999px;cursor:pointer;transition:all .2s ease;white-space:nowrap}
+.lang-btn:hover{color:#fff}
+.lang-btn.active{background:rgba(34,211,238,.18);color:var(--cyan);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.flag-icon{width:16px;height:11px;border-radius:2px;flex-shrink:0;display:block}
 
 @media (max-width:639px){
   header{position:relative}
@@ -207,10 +212,10 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
   display:inline-block!important;font-size:13px!important;line-height:1.2!important;min-height:34px!important;
   font-family:'JetBrains Mono',monospace!important;background:var(--card)!important;
   color:var(--text)!important;border:1px solid var(--border)!important;border-radius:8px!important;
-  padding:6px 8px!important;cursor:pointer!important;max-width:100%!important;width:140px!important;
+  padding:6px 8px!important;cursor:pointer!important;max-width:100%!important;width:128px!important;
 }
 @media (max-width:639px){
-  .goog-te-gadget .goog-te-combo{width:124px!important;min-height:34px!important;font-size:12px!important;padding:4px 8px!important}
+  .goog-te-gadget .goog-te-combo{width:110px!important;min-height:32px!important;font-size:12px!important;padding:4px 6px!important}
 }
 </style>
 </head>
@@ -224,13 +229,31 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
       VALUTTACI
     </a>
     <nav class="nav-links" aria-label="Hoofdnavigatie">
-      <a href="#checker" data-t="navCheck">Wallet Checker</a>
-      <a href="#doelgroepen" data-t="navAud">Doelgroepen</a>
+      <a href="#checker" data-i18n="nav_checker">Wallet Checker</a>
+      <a href="#doelgroepen" data-i18n="nav_audiences">Doelgroepen</a>
       <a href="#studio" translate="no">Valuttaci Studio</a>
-      <a href="#contact" data-t="navContact">Contact</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="lang-controls">
-      <button type="button" id="srn-toggle" class="srn-btn" translate="no">Sranantongo (SR)</button>
+      <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
+        <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')">
+          <svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true">
+            <rect width="9" height="2" y="0" fill="#AE1C28"/>
+            <rect width="9" height="2" y="2" fill="#FFFFFF"/>
+            <rect width="9" height="2" y="4" fill="#21468B"/>
+          </svg>
+          <span>NL</span>
+        </button>
+        <button type="button" class="lang-btn" data-lang="sr" onclick="setLanguage('sr')">
+          <svg class="flag-icon" viewBox="0 0 900 600" aria-hidden="true">
+            <rect width="900" height="600" fill="#377E3F"/>
+            <rect y="120" width="900" height="360" fill="#FFFFFF"/>
+            <rect y="180" width="900" height="240" fill="#B40A2D"/>
+            <polygon points="450,192 478,278 568,278 495,331 523,417 450,364 377,417 405,331 332,278 422,278" fill="#ECC81D"/>
+          </svg>
+          <span>SR</span>
+        </button>
+      </div>
       <div id="google_translate_element" translate="no"></div>
     </div>
   </div>
@@ -239,24 +262,24 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
 <main class="wrap">
   <section class="hero">
     <img src="hero.jpg" alt="Valuttaci Web3 Compliance & Forensic Software" class="hero-banner">
-    <div class="badge" data-t="badge">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
-    <h1 data-t="h1">Betrouwbare digitale tools voor een transparante wereld.</h1>
-    <p data-t="sub">Valuttaci ontwikkelt hoogwaardige softwareproducten, blockchain-forensische tools en fintech-architectuur gericht op snelheid, helderheid en verifieerbare integriteit.</p>
+    <div class="badge" translate="no">WEB3 COMPLIANCE &amp; FORENSIC SOFTWARE</div>
+    <h1 data-i18n="hero_title">Betrouwbare digitale tools voor een transparante wereld.</h1>
+    <p data-i18n="hero_sub">Valuttaci ontwikkelt hoogwaardige software, blockchain-forensiek en fintech-architectuur voor snelheid, helderheid en verifieerbare integriteit.</p>
   </section>
 
   <!-- 1. Interactieve Quick Wallet & Netwerk Checker -->
   <section id="checker" class="checker-box" aria-label="Quick Wallet & Netwerk Checker">
     <div class="checker-top">
-      <h2 data-t="chkTitle">Quick Wallet &amp; Netwerk Checker</h2>
+      <h2 data-i18n="checker_title">Quick Wallet &amp; Netwerk Checker</h2>
       <span translate="no">AUTO-DETECT · EVM / TRON / SOLANA / SUI / BTC</span>
     </div>
     <form class="checker-form" id="wallet-form">
       <input id="wallet-input" class="checker-input" type="text" autocomplete="off" spellcheck="false" placeholder="Plak een wallet-adres (0x..., T..., 0x sui, Solana base58 of bc1.../1.../3...)">
-      <button type="submit" class="btn btn-p" id="wallet-scan-btn" data-t="chkBtn">Open volledige scan in Interax Manta</button>
+      <button type="submit" class="btn btn-p" id="wallet-scan-btn" data-i18n="checker_btn">Open volledige scan in Interax Manta</button>
     </form>
     <div class="checker-result" id="wallet-result">
-      <span id="wallet-status" data-t="chkIdle">Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.</span>
-      <span class="net-badge" id="wallet-badge" translate="no">WACHT OP ADRES</span>
+      <span id="wallet-status" data-i18n="checker_desc">Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.</span>
+      <span class="net-badge" id="wallet-badge" data-i18n="checker_status" translate="no">WACHT OP ADRES</span>
     </div>
   </section>
 </main>
@@ -269,27 +292,25 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
 <main class="wrap">
   <!-- Netwerkdekking -->
   <section class="sec-block">
-    <h2 class="sec" data-t="netTitle">Netwerkdekking</h2>
-    <p class="sec-sub" data-t="netSummary">
-      Ondersteunt <strong>16 EVM-netwerken</strong>: 6 met volledige analyse en 10 met basisscan, plus <strong>Sui</strong>, <strong>Solana</strong> en <strong>Tron</strong>. Bitcoin volgt op <strong>1 januari 2027</strong>.
-    </p>
+    <h2 class="sec" data-i18n="net_title">Netwerkdekking</h2>
+    <p class="sec-sub" data-i18n="net_sub">Ondersteunt 16 EVM-netwerken, plus Sui, Solana en Tron. Bitcoin volgt op 1 januari 2027.</p>
     <div class="net-grid">
       <article class="net-card">
-        <span class="net-tag" data-t="fullTag">01 // VOLLEDIGE ANALYSE</span>
-        <h3 data-t="fullTitle">6 EVM-netwerken + Sui, Solana &amp; Tron</h3>
-        <p data-t="fullDesc">Diepgaande ketentransfer-analyse, risicoscores en dossier-exports.</p>
+        <span class="net-tag">01 // VOLLEDIGE ANALYSE</span>
+        <h3 data-i18n="net_full">6 EVM-netwerken + Sui, Solana &amp; Tron</h3>
+        <p>Diepgaande ketentransfer-analyse, risicoscores en dossier-exports.</p>
         <div class="net-chips" id="full-chips" translate="no"></div>
       </article>
       <article class="net-card">
-        <span class="net-tag" data-t="basicTag">02 // BASISSCAN</span>
-        <h3 data-t="basicTitle">10 EVM-netwerken</h3>
-        <p data-t="basicDesc">Snelle netwerkdetectie en basis-transactiecontrole op aanvullende chains.</p>
+        <span class="net-tag">02 // BASISSCAN</span>
+        <h3 data-i18n="net_basic">10 EVM-netwerken</h3>
+        <p>Snelle netwerkdetectie en basis-transactiecontrole op aanvullende chains.</p>
         <div class="net-chips" id="basic-chips" translate="no"></div>
       </article>
       <article class="net-card btc-card">
-        <span class="net-tag" data-t="btcLbl">₿ BITCOIN · 1 JANUARI 2027</span>
-        <h3 data-t="btcTitle">UTXO-clustering live in 2027</h3>
-        <p data-t="btcDesc">Bitcoin-ondersteuning opent op 1 januari 2027 binnen Interax Manta.</p>
+        <span class="net-tag">₿ BITCOIN · 1 JANUARI 2027</span>
+        <h3 data-i18n="net_btc">UTXO-clustering live in 2027</h3>
+        <p>Bitcoin-ondersteuning opent op 1 januari 2027 binnen Interax Manta.</p>
         <div class="btc-time" id="btc-timer">Laden...</div>
       </article>
     </div>
@@ -297,112 +318,110 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
 
   <!-- 2. Oplossingen per Doelgroep (Slachtoffers eerst, daarna Retail — beide direct naar Web App) -->
   <section id="doelgroepen" class="sec-block">
-    <h2 class="sec" data-t="audTitle">Oplossingen per Doelgroep</h2>
-    <p class="sec-sub" data-t="audSub">Directe toegang tot de Interax Manta Web App voor gedupeerden en particulieren, plus zakelijke routes.</p>
+    <h2 class="sec" data-i18n="aud_title">Oplossingen per Doelgroep</h2>
+    <p class="sec-sub">Directe toegang tot de Interax Manta Web App voor gedupeerden en particulieren, plus zakelijke routes.</p>
     <div class="audience-grid">
       <article class="aud-card">
         <div>
           <span class="tag" translate="no">01 // INCIDENT RESPONSE</span>
-          <h3>Slachtoffers van Fraude</h3>
+          <h3 data-i18n="aud_1_title">Slachtoffers van Fraude</h3>
           <p>Snel cryptografisch bewijs (SHA-256) vastleggen en de meldingenwijzer gebruiken voor aangifte.</p>
         </div>
-        <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-full">Start Incident Dossier</a>
+        <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-full" data-i18n="aud_1_btn">Start Incident Dossier</a>
       </article>
       <article class="aud-card">
         <div>
           <span class="tag" translate="no">02 // RETAIL</span>
-          <h3>Retail &amp; Particulieren</h3>
+          <h3 data-i18n="aud_2_title">Retail &amp; Particulieren</h3>
           <p>Zelfstandig wallets checken, transacties volgen en risico's herkennen.</p>
         </div>
-        <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-s btn-full">Open Web App</a>
+        <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-s btn-full" data-i18n="aud_2_btn">Open Web App</a>
       </article>
       <article class="aud-card">
         <div>
           <span class="tag" translate="no">03 // MICA &amp; WWFT</span>
-          <h3>MKB &amp; Enterprise</h3>
+          <h3 data-i18n="aud_3_title">MKB &amp; Enterprise</h3>
           <p>Voldoe aan MiCA- en Wwft-richtlijnen met zakelijke wallet-screening en compliance-rapportages.</p>
         </div>
-        <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="MKB & Enterprise — Zakelijke Demo">Vraag Zakelijke Demo aan</button>
+        <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="MKB & Enterprise — Zakelijke Demo" data-i18n="aud_3_btn">Vraag Zakelijke Demo aan</button>
       </article>
       <article class="aud-card">
         <div>
           <span class="tag" translate="no">04 // OEM &amp; PARTNER</span>
-          <h3>White-Label Solutions</h3>
+          <h3 data-i18n="aud_4_title">White-Label Solutions</h3>
           <p>Integreer onze forensische scanner en dossier-engine onder je eigen merknaam en huisstijl.</p>
         </div>
-        <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="White-Label Solutions — Bespreking">Bespreek White-Label</button>
+        <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="White-Label Solutions — Bespreking" data-i18n="aud_4_btn">Bespreek White-Label</button>
       </article>
     </div>
   </section>
 
   <section class="pillars">
-    <div class="pillar"><span class="tag" translate="no">01 // ZERO-TRUST</span><h3 data-t="p1t">Privacy &amp; Veiligheid</h3><p data-t="p1d">Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.</p></div>
-    <div class="pillar"><span class="tag" translate="no">02 // VERIFIABLE</span><h3 data-t="p2t">SHA-256 Integriteit</h3><p data-t="p2d">Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.</p></div>
-    <div class="pillar"><span class="tag" translate="no">03 // MULTI-PLATFORM</span><h3 data-t="p3t">Web, Android &amp; iOS</h3><p data-t="p3d">Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.</p></div>
+    <div class="pillar"><span class="tag" translate="no">01 // ZERO-TRUST</span><h3 data-i18n="priv_title">Privacy &amp; Veiligheid</h3><p data-i18n="priv_desc">Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.</p></div>
+    <div class="pillar"><span class="tag" translate="no">02 // VERIFIABLE</span><h3 data-i18n="sha_title">SHA-256 Integriteit</h3><p data-i18n="sha_desc">Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.</p></div>
+    <div class="pillar"><span class="tag" translate="no">03 // MULTI-PLATFORM</span><h3 data-i18n="multi_title">Web, Android &amp; iOS</h3><p data-i18n="multi_desc">Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.</p></div>
   </section>
 
   <!-- Het Valuttaci Dna -->
   <section class="sec-block">
-    <h2 class="sec" data-t="dnaTitle">Het Valuttaci Dna</h2>
-    <p class="sec-sub" data-t="dnaSub">
-      Geïnspireerd op <strong class="sec-accent">Valuta</strong> (waarde) en gebouwd op transparantie — elke letter staat voor een kernprincipe:
-    </p>
+    <h2 class="sec" data-i18n="dna_title">Het Valuttaci Dna</h2>
+    <p class="sec-sub">Geïnspireerd op <strong class="sec-accent">Valuta</strong> (waarde) en gebouwd op transparantie — elke letter staat voor een kernprincipe:</p>
     <div class="dna-grid">
-      <div class="pillar"><span class="tag dna-letter" translate="no">V — Value</span><p data-t="dnaV">Waarde creëren en beschermen voor gebruikers en bedrijven.</p></div>
-      <div class="pillar"><span class="tag dna-letter" translate="no">A — Architecture</span><p data-t="dnaA">Sterke, veilige en toekomstbestendige software bouwen.</p></div>
-      <div class="pillar"><span class="tag dna-letter" translate="no">L — Logic</span><p data-t="dnaL">Slimme, geautomatiseerde en heldere systemen.</p></div>
-      <div class="pillar"><span class="tag dna-letter" translate="no">U — Utility</span><p data-t="dnaU">Praktische tools waar mensen direct iets aan hebben.</p></div>
-      <div class="pillar"><span class="tag dna-letter" translate="no">T — Trust</span><p data-t="dnaT1">Vertrouwen als onmisbaar fundament onder elk product.</p></div>
-      <div class="pillar dna-highlight"><span class="tag dna-letter" translate="no">T — Transparency</span><p data-t="dnaT2">Volledige openheid en eerlijkheid in data en werkwijze.</p></div>
-      <div class="pillar"><span class="tag dna-letter" translate="no">A — Accuracy</span><p data-t="dnaA2">Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.</p></div>
-      <div class="pillar"><span class="tag dna-letter" translate="no">C — Compliance</span><p data-t="dnaC">Altijd gebouwd volgens Europese regels en wetgeving.</p></div>
-      <div class="pillar"><span class="tag dna-letter" translate="no">I — Innovation</span><p data-t="dnaI">Continue vernieuwing en vooruitgang in digitale oplossingen.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">V — Value</span><p data-i18n="dna_v">Value — Waarde creëren en beschermen voor gebruikers en bedrijven.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">A — Architecture</span><p data-i18n="dna_a1">Architecture — Sterke, veilige en toekomstbestendige software bouwen.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">L — Logic</span><p data-i18n="dna_l">Logic — Slimme, geautomatiseerde en heldere systemen.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">U — Utility</span><p data-i18n="dna_u">Utility — Praktische tools waar mensen direct iets aan hebben.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">T — Trust</span><p data-i18n="dna_t1">Trust — Vertrouwen als onmisbaar fundament onder elk product.</p></div>
+      <div class="pillar dna-highlight"><span class="tag dna-letter" translate="no">T — Transparency</span><p data-i18n="dna_t2">Transparency — Volledige openheid en eerlijkheid in data en werkwijze.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">A — Accuracy</span><p data-i18n="dna_a2">Accuracy — Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">C — Compliance</span><p data-i18n="dna_c">Compliance — Altijd gebouwd volgens Europese regels en wetgeving.</p></div>
+      <div class="pillar"><span class="tag dna-letter" translate="no">I — Innovation</span><p data-i18n="dna_i">Innovation — Continue vernieuwing en vooruitgang in digitale oplossingen.</p></div>
     </div>
   </section>
 
   <!-- Roadmap -->
   <section class="sec-block">
-    <h2 class="sec" data-t="roadTitle">Roadmap · 2027</h2>
-    <p class="sec-sub" data-t="roadSub">De volgende stappen voor Interax Manta en het Valuttaci-ecosysteem.</p>
+    <h2 class="sec" data-i18n="road_title">Roadmap · 2027</h2>
+    <p class="sec-sub">De volgende stappen voor Interax Manta en het Valuttaci-ecosysteem.</p>
     <div class="roadmap-grid">
       <article class="road-card">
         <span class="road-tag" translate="no">1 JAN 2027</span>
-        <h3 data-t="r1t">Bitcoin-lancering</h3>
-        <p data-t="r1d">UTXO-clustering en multi-chain dossiers voor Bitcoin naast EVM, Sui, Solana en Tron.</p>
+        <h3 data-i18n="road_btc">Bitcoin-lancering</h3>
+        <p>UTXO-clustering en multi-chain dossiers voor Bitcoin naast EVM, Sui, Solana en Tron.</p>
       </article>
       <article class="road-card">
-        <span class="road-tag" data-t="r2tag">INTEGRITEIT</span>
-        <h3 data-t="r2t">SHA-256 &amp; QR-verificatie</h3>
-        <p data-t="r2d">Verzegelde dossier-exports met openbare verificatie op dossiernummer en hash.</p>
+        <span class="road-tag">INTEGRITEIT</span>
+        <h3 data-i18n="road_sha">SHA-256 &amp; QR-verificatie</h3>
+        <p>Verzegelde dossier-exports met openbare verificatie op dossiernummer en hash.</p>
       </article>
       <article class="road-card">
-        <span class="road-tag" data-t="r3tag">FORENSICS</span>
-        <h3 data-t="r3t">Geldstroom &amp; vergelijking</h3>
-        <p data-t="r3d">Diepere hop-visualisatie, zijtakken en adresoverlap tussen gerelateerde zaken.</p>
+        <span class="road-tag">FORENSICS</span>
+        <h3 data-i18n="road_flow">Geldstroom &amp; vergelijking</h3>
+        <p>Diepere hop-visualisatie, zijtakken en adresoverlap tussen gerelateerde zaken.</p>
       </article>
       <article class="road-card">
-        <span class="road-tag" data-t="r4tag">COMPLIANCE</span>
-        <h3 data-t="r4t">Meldingenwijzer</h3>
-        <p data-t="r4d">Gerichte vervolgstappen voor bewijsbehoud, exchange-contact en MiCA/Wwft-kaders.</p>
+        <span class="road-tag">COMPLIANCE</span>
+        <h3 data-i18n="road_guide">Meldingenwijzer</h3>
+        <p>Gerichte vervolgstappen voor bewijsbehoud, exchange-contact en MiCA/Wwft-kaders.</p>
       </article>
     </div>
   </section>
 
   <!-- Dossiers -->
   <section class="sec-block">
-    <h2 class="sec" data-t="prevTitle">Dossiers &amp; Forensische Weergaven</h2>
-    <p class="sec-sub" data-t="prevSub">Voorbeelden van dossier-exports, meldwijzer-flows en geldstroomvisualisaties binnen Interax Manta (indicatieve data-analyse, geen juridisch document).</p>
+    <h2 class="sec" data-i18n="dos_title">Dossiers &amp; Forensische Weergaven</h2>
+    <p class="sec-sub">Voorbeelden van dossier-exports, meldwijzer-flows en geldstroomvisualisaties binnen Interax Manta (indicatieve data-analyse, geen juridisch document).</p>
     <div class="preview-grid">
       <article class="preview-card">
         <img src="dossier-preview.jpg" alt="Forensisch Incident Dossier voorbeeld">
         <div class="preview-body">
           <div>
             <span class="preview-note" translate="no">DOSSIER · SHA-256</span>
-            <h3 data-t="d1t">Forensisch Incident Dossier</h3>
-            <p data-t="d1d">Gestructureerde samenvatting van risicoscore, hops, chain-of-custody en verificatie-QR.</p>
+            <h3>Forensisch Incident Dossier</h3>
+            <p>Gestructureerde samenvatting van risicoscore, hops, chain-of-custody en verificatie-QR.</p>
           </div>
           <div class="btns">
-            <a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener" class="btn btn-p btn-full" data-t="openPdf">Open voorbeeld-PDF</a>
+            <a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener" class="btn btn-p btn-full" data-i18n="dos_btn">Open voorbeeld-PDF</a>
           </div>
         </div>
       </article>
@@ -410,9 +429,9 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
         <img src="preview-money-flow.jpg" alt="Geldstroomvisualisatie concept">
         <div class="preview-body">
           <div>
-            <span class="preview-note" data-t="mockLbl">AI-CONCEPT / MOCK-UP</span>
-            <h3 data-t="d2t">Geldstroomvisualisatie</h3>
-            <p data-t="d2d">Visuele ketenweergave van inkomende en uitgaande transfers met zijtakken.</p>
+            <span class="preview-note">AI-CONCEPT / MOCK-UP</span>
+            <h3>Geldstroomvisualisatie</h3>
+            <p>Visuele ketenweergave van inkomende en uitgaande transfers met zijtakken.</p>
           </div>
         </div>
       </article>
@@ -420,9 +439,9 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
         <img src="preview-reporting-guide.jpg" alt="Meldingenwijzer concept">
         <div class="preview-body">
           <div>
-            <span class="preview-note" data-t="mockLbl">AI-CONCEPT / MOCK-UP</span>
-            <h3 data-t="d3t">Meldingenwijzer (Reporting Guide)</h3>
-            <p data-t="d3d">Stappenplan voor directe beveiliging, bewijsbehoud en melding bij instanties.</p>
+            <span class="preview-note">AI-CONCEPT / MOCK-UP</span>
+            <h3>Meldingenwijzer (Reporting Guide)</h3>
+            <p>Stappenplan voor directe beveiliging, bewijsbehoud en melding bij instanties.</p>
           </div>
         </div>
       </article>
@@ -431,16 +450,16 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
 
   <!-- Product Ecosysteem -->
   <section class="sec-block">
-    <h2 class="sec" data-t="ecoTitle">Product Ecosysteem</h2>
+    <h2 class="sec">Product Ecosysteem</h2>
     <div class="grid">
       <article class="card feat">
         <div>
-          <div class="st live" data-t="liveLbl">● LIVE · HOOFDPRODUCT</div>
-          <h3 translate="no">Interax Manta</h3>
-          <p data-t="mantaDesc">Multi-Chain Forensic Scanner &amp; Crypto Tracker voor 19+ live netwerken (BTC vanaf 1 jan 2027). Volg transacties, analyseer wallet-risico's en genereer forensische PDF-dossiers met SHA-256-zegel.</p>
+          <div class="st live">● LIVE · HOOFDPRODUCT</div>
+          <h3 data-i18n="eco_title" translate="no">Interax Manta</h3>
+          <p data-i18n="eco_desc">Multi-Chain Forensic Scanner &amp; Crypto Tracker voor 19+ netwerken. Volg transacties en maak PDF-dossiers met SHA-256.</p>
         </div>
         <div class="btns">
-          <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p" data-t="openWeb">Open Web App</a>
+          <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p" data-i18n="aud_2_btn">Open Web App</a>
           <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s" translate="no">Google Play</a>
           <a href="https://youtube.com/@Valuttaci" target="_blank" rel="noopener" class="btn btn-s" translate="no">▶ YouTube</a>
         </div>
@@ -453,8 +472,8 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
     <div class="studio-shell">
       <div class="studio-header">
         <div>
-          <h2 class="sec" style="margin-bottom:6px" translate="no">Valuttaci Studio · App &amp; SaaS Development</h2>
-          <p class="sec-sub" style="margin:0" translate="no">Emergent AI &amp; No-Code Studio — Geen uurtje-factuurtje. Eén vaste prijs.</p>
+          <h2 class="sec" style="margin-bottom:6px" data-i18n="stu_title">Valuttaci Studio · App &amp; SaaS Development</h2>
+          <p class="sec-sub" style="margin:0" data-i18n="stu_sub">Geen uurtje-factuurtje. Eén vaste prijs.</p>
         </div>
         <span class="studio-pill" translate="no">FIXED-PRICE PACKAGES</span>
       </div>
@@ -465,7 +484,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
             <div class="tier-badge" translate="no">BRONS</div>
             <div class="price-amount">€ 950</div>
             <div class="price-vat">excl. btw</div>
-            <div class="tier-name">Snelle MVP / Validatie</div>
+            <div class="tier-name" data-i18n="stu_brons">Brons — Snelle MVP / Validatie</div>
             <ul class="feat-list">
               <li>Tot 3 schermen</li>
               <li>Basis database &amp; login</li>
@@ -473,7 +492,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
               <li>Oplevering binnen 5 dagen</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Brons (€ 950 excl. btw)">Kies Brons</button>
+          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Brons (€ 950 excl. btw)" data-i18n="stu_choose">Kies pakket</button>
         </article>
 
         <article class="price-card">
@@ -481,7 +500,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
             <div class="tier-badge" translate="no">ZILVER</div>
             <div class="price-amount">€ 1.950</div>
             <div class="price-vat">excl. btw</div>
-            <div class="tier-name">Complete Web-App</div>
+            <div class="tier-name" data-i18n="stu_zilver">Zilver — Complete Web-App</div>
             <ul class="feat-list">
               <li>Tot 8 schermen</li>
               <li>Klantenportaal &amp; rollen</li>
@@ -489,7 +508,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
               <li>Inclusief bouwcredits</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Zilver (€ 1.950 excl. btw)">Kies Zilver</button>
+          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Zilver (€ 1.950 excl. btw)" data-i18n="stu_choose">Kies pakket</button>
         </article>
 
         <article class="price-card popular">
@@ -498,7 +517,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
             <div class="tier-badge" translate="no">GOUD</div>
             <div class="price-amount">€ 3.450</div>
             <div class="price-vat">excl. btw</div>
-            <div class="tier-name">App + Play Store</div>
+            <div class="tier-name" data-i18n="stu_goud">Goud — App + Play Store</div>
             <ul class="feat-list">
               <li>Tot 15 schermen</li>
               <li>Betalingen &amp; AI-workflows</li>
@@ -506,7 +525,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
               <li>Inclusief bouwcredits</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-p btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Goud (€ 3.450 excl. btw)">Kies Goud</button>
+          <button type="button" class="btn btn-p btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Goud (€ 3.450 excl. btw)" data-i18n="stu_choose">Kies pakket</button>
         </article>
 
         <article class="price-card">
@@ -514,7 +533,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
             <div class="tier-badge" translate="no">PLATINA</div>
             <div class="price-amount">€ 5.950</div>
             <div class="price-vat">excl. btw</div>
-            <div class="tier-name">Volledig SaaS Platform</div>
+            <div class="tier-name" data-i18n="stu_platina">Platina — Volledig SaaS Platform</div>
             <ul class="feat-list">
               <li>Multi-user SaaS &amp; code-export</li>
               <li>Custom AI-assistenten</li>
@@ -522,7 +541,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
               <li>30 dagen VIP support</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Platina (€ 5.950 excl. btw)">Kies Platina</button>
+          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Platina (€ 5.950 excl. btw)" data-i18n="stu_choose">Kies pakket</button>
         </article>
 
         <article class="price-card">
@@ -530,7 +549,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
             <div class="tier-badge" translate="no">DIAMANT</div>
             <div class="price-amount">€ 9.500+</div>
             <div class="price-vat">excl. btw</div>
-            <div class="tier-name">Enterprise &amp; Maatwerk</div>
+            <div class="tier-name" data-i18n="stu_diamant">Diamant — Enterprise &amp; Maatwerk</div>
             <ul class="feat-list">
               <li>Web + Android / iOS App</li>
               <li>Complex maatwerk &amp; eigen server</li>
@@ -538,7 +557,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
               <li>90 dagen VIP begeleiding</li>
             </ul>
           </div>
-          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Diamant (€ 9.500+ excl. btw)">Kies Diamant</button>
+          <button type="button" class="btn btn-s btn-full contact-trigger" data-subject="Valuttaci Studio — Pakket Diamant (€ 9.500+ excl. btw)" data-i18n="stu_choose">Kies pakket</button>
         </article>
       </div>
 
@@ -550,8 +569,8 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
 
   <!-- 4. Slim Zakelijk Contactblok -->
   <section id="contact" class="contact-box" aria-label="Zakelijk Contact">
-    <h2 class="sec" style="margin-bottom:6px" data-t="cntTitle">Zakelijk Contact &amp; Aanvraag</h2>
-    <p class="sec-sub" data-t="cntSub">Kies linksboven een zakelijke route of Studio-pakket om het onderwerp automatisch in te vullen, of verstuur direct je aanvraag naar info@valuttaci.com.</p>
+    <h2 class="sec" style="margin-bottom:6px" data-i18n="contact_title">Zakelijk Contact &amp; Aanvraag</h2>
+    <p class="sec-sub">Kies linksboven een zakelijke route of Studio-pakket om het onderwerp automatisch in te vullen, of verstuur direct je aanvraag naar info@valuttaci.com.</p>
     <form class="contact-grid" id="contact-form">
       <div class="field">
         <label for="c-name">Naam / Organisatie</label>
@@ -570,7 +589,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
         <textarea id="c-message" rows="4" placeholder="Vertel kort wat je wilt bouwen, testen of compliant wilt inrichten..."></textarea>
       </div>
       <div class="field full">
-        <button type="submit" class="btn btn-p btn-full" style="width:fit-content;min-width:220px">Verstuur aanvraag via e-mail</button>
+        <button type="submit" class="btn btn-p btn-full" style="width:fit-content;min-width:220px" data-i18n="contact_btn">Verstuur aanvraag via e-mail</button>
         <div class="contact-status" id="contact-status"></div>
       </div>
     </form>
@@ -582,27 +601,27 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
     <div class="fgrid">
       <div class="fcol">
         <h4 translate="no">Valuttaci</h4>
-        <p data-t="tradeNames">Handelsnamen: Valuttaci · Interax Manta · Manta</p>
+        <p>Handelsnamen: Valuttaci · Interax Manta · Manta</p>
         <p>Apeldoorn, The Netherlands</p>
-        <p data-t="kvkLbl">KvK: [Invullen op 29 dec 2026]</p>
+        <p>KvK: [Invullen op 29 dec 2026]</p>
       </div>
       <div class="fcol">
-        <h4 data-t="legalLbl">Juridisch &amp; Contact</h4>
+        <h4>Juridisch &amp; Contact</h4>
         <div class="flinks">
           <a href="https://www.youtube.com/@Valuttaci" target="_blank" rel="noopener" translate="no">YouTube (@Valuttaci)</a>
           <a href="https://watchscan-app-1.emergent.host/scanner" target="_blank" rel="noopener" translate="no">Interax Manta Web App</a>
-          <a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener" data-t="pdfLink">Voorbeelddossier (PDF)</a>
-          <a href="https://interaxmanta.com" target="_blank" rel="noopener" data-t="privLink">Privacyverklaring</a>
+          <a href="sample-dossier-7f5572e4.pdf" target="_blank" rel="noopener">Voorbeelddossier (PDF)</a>
+          <a href="https://interaxmanta.com" target="_blank" rel="noopener">Privacyverklaring</a>
           <a href="mailto:info@valuttaci.com" translate="no">info@valuttaci.com</a>
         </div>
       </div>
     </div>
-    <p class="fallback-note" data-t="discNote">
+    <p class="fallback-note">
       Wereldwijde vertaling via Google Translate of de ingebouwde vertaalfunctie van je browser. Automatische vertaling en dossier-exports zijn geen juridisch advies of officieel proces-verbaal.
     </p>
     <div class="copy">
       <span>© 2026–2027 Valuttaci. All rights reserved.</span>
-      <span data-t="footTag">Web3 Compliance &amp; Forensic Software</span>
+      <span>Web3 Compliance &amp; Forensic Software</span>
     </div>
   </div>
 </footer>
@@ -617,13 +636,14 @@ const walletForm = document.getElementById("wallet-form");
 
 function detectNetwork(addr) {
   const v = addr.trim();
-  if (!v) return { type: "idle", label: "WACHT OP ADRES", msg: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.", isBtc: false };
-  if (/^0x[a-fA-F0-9]{40}$/.test(v)) return { type: "ok", label: "EVM (0x...)", msg: "EVM-adres herkend (Ethereum, Base, Arbitrum, BNB Chain, Polygon e.a.).", isBtc: false };
-  if (/^0x[a-fA-F0-9]{64}$/.test(v)) return { type: "ok", label: "SUI (0x...)", msg: "Sui object/wallet-adres (64 hex) herkend.", isBtc: false };
-  if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(v)) return { type: "ok", label: "TRON (T...)", msg: "Tron-adres herkend.", isBtc: false };
-  if (/^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(v)) return { type: "warn", label: "BITCOIN", msg: "Bitcoin-ondersteuning opent op 1 januari 2027.", isBtc: true };
-  if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)) return { type: "ok", label: "SOLANA", msg: "Solana base58-adres herkend.", isBtc: false };
-  return { type: "warn", label: "ONBEKEND / CHECK", msg: "Opmaak nog niet zeker herkend; je kunt alsnog doorklikken naar Interax Manta.", isBtc: false };
+  const isSr = (localStorage.getItem('valuttaci_lang') || 'nl') === 'sr';
+  if (!v) return { type: "idle", label: isSr ? "E WAKTI WAN ADRES" : "WACHT OP ADRES", msg: isSr ? "Poti wan adres dya fu si wantron sortu netwerk a de èn seni en go na Interax Manta." : "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta." };
+  if (/^0x[a-fA-F0-9]{40}$/.test(v)) return { type: "ok", label: "EVM (0x...)", msg: "EVM-adres herkend (Ethereum, Base, Arbitrum, BNB Chain, Polygon e.a.)." };
+  if (/^0x[a-fA-F0-9]{64}$/.test(v)) return { type: "ok", label: "SUI (0x...)", msg: "Sui object/wallet-adres (64 hex) herkend." };
+  if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(v)) return { type: "ok", label: "TRON (T...)", msg: "Tron-adres herkend." };
+  if (/^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(v)) return { type: "warn", label: "BITCOIN", msg: isSr ? "Bitcoin e kon na 1 yanuari 2027." : "Bitcoin-ondersteuning opent op 1 januari 2027." };
+  if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v)) return { type: "ok", label: "SOLANA", msg: "Solana base58-adres herkend." };
+  return { type: "warn", label: "ONBEKEND / CHECK", msg: "Opmaak nog niet zeker herkend; je kunt alsnog doorklikken naar Interax Manta." };
 }
 
 function renderWalletCheck() {
@@ -667,100 +687,6 @@ contactForm.addEventListener("submit", (e) => {
   window.location.href = mailto;
 });
 
-// Sranantongo vertaling (Resolutie 1986 — geen vernederlandste nepwoorden, tech-termen in het Engels behouden)
-const SRN = {
-  navCheck: "Wallet Kontrol",
-  navAud: "Suma di wi e yepi",
-  navContact: "Kontakti",
-  badge: "WEB3 COMPLIANCE & FORENSIC SOFTWARE",
-  h1: "Diyitali wrokosani di yu kan frutrow gi wan krin grontapu.",
-  sub: "Valuttaci e meki bun software, blockchain forensic wrokosani nanga fintech architecture di e wroko esi, krin èn di yu kan kontrol.",
-  chkTitle: "Quick Wallet & Network Kontrol",
-  chkBtn: "Opo a scan na ini Interax Manta",
-  chkIdle: "Poti wan wallet address dyaso fu luku sortu network a de èn go na Interax Manta.",
-  netTitle: "Ala network di wi e yepi",
-  netSummary: "A e wroko nanga <strong>16 EVM networks</strong>: 6 nanga bigi scan èn 10 nanga basi-scan, makandra nanga <strong>Sui</strong>, <strong>Solana</strong> nanga <strong>Tron</strong>. Bitcoin o kon tapu <strong>1 januari 2027</strong>.",
-  fullTag: "01 // BIGI SCAN",
-  fullTitle: "6 EVM networks + Sui, Solana & Tron",
-  fullDesc: "Furu detay fu transaction, risk score nanga dossier export.",
-  basicTag: "02 // BASI-SCAN",
-  basicTitle: "10 EVM networks",
-  basicDesc: "Esi kontrol fu network nanga transaction tapu tra chains.",
-  btcLbl: "₿ BITCOIN · 1 JANUARI 2027",
-  btcTitle: "UTXO clustering e kon na ini 2027",
-  btcDesc: "Bitcoin o bigin tapu 1 januari 2027 na ini Interax Manta.",
-  audTitle: "Yepi gi ibri grupu",
-  audSub: "Opo a Web App wantron efu yu lasi moni efu yu wani kontrol wan wallet, noso seni wan kontakti boskopu gi business.",
-  p1t: "Privacy & Safety",
-  p1d: "A e wroko soso nanga open data. Yu no abi fu gi yu private key noso password.",
-  p2t: "SHA-256 Proof",
-  p2d: "A e poti wan UTC timestamp nanga hash fu yu kan sori taki a rapport de krin èn no kenki.",
-  p3t: "Web, Android & iOS",
-  p3d: "Wan cloud system gi esi apps na ini moro leki 25 tongo tapu ibri device.",
-  dnaTitle: "A Valuttaci DNA",
-  dnaSub: 'A nen e kon fu <strong class="sec-accent">Valuta</strong> (value) èn a fondamenti na krin wroko — ibri letter abi wan sani di a e tan gi:',
-  dnaV: "Meki èn kibri value gi suma nanga business.",
-  dnaA: "Bow tranga èn safe software gi a ten di e kon.",
-  dnaL: "Krin system di e wroko srefi èn bun.",
-  dnaU: "Wrokosani di yu kan gebroiki wantron.",
-  dnaT1: "Frutrow leki a fondamenti fu ibri sani di wi e meki.",
-  dnaT2: "Krin èn tru tori abra a data nanga fa wi e wroko.",
-  dnaA2: "Tru data di yu kan luku èn kontrol.",
-  dnaC: "Meki akordi nanga den wet fu Europa.",
-  dnaI: "Tan meki nyun èn moro bun software.",
-  roadTitle: "Roadmap · 2027",
-  roadSub: "Den tra sani di e kon gi Interax Manta nanga Valuttaci.",
-  r1t: "Bitcoin launch",
-  r1d: "UTXO clustering nanga multi-chain dossier gi Bitcoin na sei EVM, Sui, Solana nanga Tron.",
-  r2tag: "INTEGRITY",
-  r2t: "SHA-256 & QR kontrol",
-  r2d: "Dossier export di yu kan luku èn kontrol nanga dossier number èn hash.",
-  r3tag: "FORENSICS",
-  r3t: "Money flow & compare",
-  r3d: "Sori moro krin fa a moni e waka nanga efu address e miti makandra.",
-  r4tag: "COMPLIANCE",
-  r4t: "Reporting Guide",
-  r4d: "Stapu fu kibri proof, taki nanga exchange èn hori den wet fu MiCA/Wwft.",
-  prevTitle: "Dossier & Forensic View",
-  prevSub: "Eksempre fu dossier export, reporting guide nanga money flow na ini Interax Manta (a no de wan official legal document).",
-  d1t: "Forensic Incident Dossier",
-  d1d: "Kortu overzicht fu risk score, hops, chain-of-custody nanga QR.",
-  openPdf: "Opo eksempre PDF",
-  mockLbl: "AI CONCEPT / MOCK-UP",
-  d2t: "Money Flow View",
-  d2d: "Sori krin fa a moni e go in nanga go out.",
-  d3t: "Reporting Guide",
-  d3d: "Stapu fu kibri yu account, hori proof èn meki aangifte.",
-  ecoTitle: "Product Ecosystem",
-  liveLbl: "● LIVE · MAIN PRODUCT",
-  mantaDesc: "Multi-Chain Forensic Scanner & Crypto Tracker gi 19+ networks (BTC fu 1 jan 2027). Luku transactions, kontrol wallet risk èn meki PDF dossier nanga SHA-256.",
-  openWeb: "Opo Web App",
-  cntTitle: "Business Kontakti & Request",
-  cntSub: "Piki wan business route noso Studio package tapu a page fu poti a subject wantron, noso seni wan mail go na info@valuttaci.com.",
-  tradeNames: "Nen: Valuttaci · Interax Manta · Manta",
-  kvkLbl: "KvK: [Fu skrifi tapu 29 des 2026]",
-  legalLbl: "Legal & Kontakti",
-  pdfLink: "Eksempre dossier (PDF)",
-  privLink: "Privacy Policy",
-  discNote: "Vertaling na ini tra tongo e go via Google Translate noso yu browser. A automatic vertaling nanga den dossier no de legal advice.",
-  footTag: "Web3 Compliance & Forensic Software"
-};
-
-const origNodes = new Map();
-document.querySelectorAll("[data-t]").forEach(el => origNodes.set(el, el.innerHTML));
-let srnActive = false;
-const srnBtn = document.getElementById("srn-toggle");
-srnBtn.addEventListener("click", () => {
-  srnActive = !srnActive;
-  srnBtn.classList.toggle("active", srnActive);
-  document.documentElement.lang = srnActive ? "srn" : "nl";
-  origNodes.forEach((html, el) => {
-    const key = el.getAttribute("data-t");
-    el.innerHTML = srnActive && SRN[key] ? SRN[key] : html;
-  });
-  updateBtcCountdown();
-});
-
 // SVG-icoontjes & Netwerken
 const badgeSvg = (bg, txt, color = "#fff") =>
   `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="${bg}"/><text x="12" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="${color}">${txt}</text></svg>`;
@@ -797,9 +723,10 @@ const btcTarget = new Date("2027-01-01T00:00:00+01:00").getTime();
 const btcTimer = document.getElementById("btc-timer");
 function updateBtcCountdown() {
   const diff = btcTarget - Date.now();
+  const isSr = (localStorage.getItem('valuttaci_lang') || 'nl') === 'sr';
   if (diff <= 0) { btcTimer.textContent = "LIVE!"; return; }
   const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-  btcTimer.textContent = srnActive ? `E tan ${d}d ${h}u ${m}m ${s}s` : `Nog ${d}d ${h}u ${m}m ${s}s`;
+  btcTimer.textContent = isSr ? `E tan ${d}d ${h}y ${m}m ${s}s` : `Nog ${d}d ${h}u ${m}m ${s}s`;
 }
 updateBtcCountdown();
 setInterval(updateBtcCountdown, 1000);
@@ -828,6 +755,160 @@ for (let i = 0; i < 55; i++) pts.push({ x: Math.random() * w, y: Math.random() *
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({ pageLanguage: "nl", autoDisplay: false }, "google_translate_element");
 }
+
+// Productieklaar NL / SR vertaalscript (inclusief localStorage, notranslate & actieve vlaggen)
+const translations = {
+  nl: {
+    nav_checker: "Wallet Checker",
+    nav_audiences: "Doelgroepen",
+    nav_contact: "Contact",
+    hero_title: "Betrouwbare digitale tools voor een transparante wereld.",
+    hero_sub: "Valuttaci ontwikkelt hoogwaardige software, blockchain-forensiek en fintech-architectuur voor snelheid, helderheid en verifieerbare integriteit.",
+    checker_title: "Quick Wallet & Netwerk Checker",
+    checker_btn: "Open volledige scan in Interax Manta",
+    checker_desc: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.",
+    checker_status: "WACHT OP ADRES",
+    net_title: "Netwerkdekking",
+    net_sub: "Ondersteunt 16 EVM-netwerken, plus Sui, Solana en Tron. Bitcoin volgt op 1 januari 2027.",
+    net_full: "6 EVM-netwerken + Sui, Solana & Tron",
+    net_basic: "10 EVM-netwerken",
+    net_btc: "UTXO-clustering live in 2027",
+    aud_title: "Oplossingen per Doelgroep",
+    aud_1_title: "Slachtoffers van Fraude",
+    aud_1_btn: "Start Incident Dossier",
+    aud_2_title: "Retail & Particulieren",
+    aud_2_btn: "Open Web App",
+    aud_3_title: "MKB & Enterprise",
+    aud_3_btn: "Vraag Zakelijke Demo aan",
+    aud_4_title: "White-Label Solutions",
+    aud_4_btn: "Bespreek White-Label",
+    priv_title: "Privacy & Veiligheid",
+    priv_desc: "Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.",
+    sha_title: "SHA-256 Integriteit",
+    sha_desc: "Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.",
+    multi_title: "Web, Android & iOS",
+    multi_desc: "Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.",
+    dna_title: "Het Valuttaci Dna",
+    dna_v: "Value — Waarde creëren en beschermen voor gebruikers en bedrijven.",
+    dna_a1: "Architecture — Sterke, veilige en toekomstbestendige software bouwen.",
+    dna_l: "Logic — Slimme, geautomatiseerde en heldere systemen.",
+    dna_u: "Utility — Praktische tools waar mensen direct iets aan hebben.",
+    dna_t1: "Trust — Vertrouwen als onmisbaar fundament onder elk product.",
+    dna_t2: "Transparency — Volledige openheid en eerlijkheid in data en werkwijze.",
+    dna_a2: "Accuracy — Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.",
+    dna_c: "Compliance — Altijd gebouwd volgens Europese regels en wetgeving.",
+    dna_i: "Innovation — Continue vernieuwing en vooruitgang in digitale oplossingen.",
+    road_title: "Roadmap · 2027",
+    road_btc: "Bitcoin-lancering",
+    road_sha: "SHA-256 & QR-verificatie",
+    road_flow: "Geldstroom & vergelijking",
+    road_guide: "Meldingenwijzer",
+    dos_title: "Dossiers & Forensische Weergaven",
+    dos_btn: "Open voorbeeld-PDF",
+    eco_title: "Interax Manta",
+    eco_desc: "Multi-Chain Forensic Scanner & Crypto Tracker voor 19+ netwerken. Volg transacties en maak PDF-dossiers met SHA-256.",
+    stu_title: "Valuttaci Studio · App & SaaS Development",
+    stu_sub: "Geen uurtje-factuurtje. Eén vaste prijs.",
+    stu_brons: "Brons — Snelle MVP / Validatie",
+    stu_zilver: "Zilver — Complete Web-App",
+    stu_goud: "Goud — App + Play Store",
+    stu_platina: "Platina — Volledig SaaS Platform",
+    stu_diamant: "Diamant — Enterprise & Maatwerk",
+    stu_choose: "Kies pakket",
+    contact_title: "Zakelijk Contact & Aanvraag",
+    contact_btn: "Verstuur aanvraag via e-mail"
+  },
+  sr: {
+    nav_checker: "Luku Wallet",
+    nav_audiences: "Suma wi e yepi",
+    nav_contact: "Kontakti",
+    hero_title: "Diyitali wrokosani di yu kan frutrow gi wan krin grontapu.",
+    hero_sub: "Valuttaci e meki bun software, blockchain-ondrosuku wrokosani nanga fintech-seti di e wroko esi, krin èn di yu kan frutrow.",
+    checker_title: "Esde-esi Wallet & Netwerk Luku",
+    checker_btn: "Opo ala ondrosuku na ini Interax Manta",
+    checker_desc: "Poti wan adres dya fu si wantron sortu netwerk a de èn seni en go na Interax Manta.",
+    checker_status: "E WAKTI WAN ADRES",
+    net_title: "Netwerk di wi e luku",
+    net_sub: "Wi e horibaka gi 16 EVM-netwerk, plus Sui, Solana nanga Tron. Bitcoin e kon na 1 yanuari 2027.",
+    net_full: "6 EVM-netwerk + Sui, Solana & Tron",
+    net_basic: "10 EVM-netwerk",
+    net_btc: "UTXO-ondrosuku e opo na 2027",
+    aud_title: "Yepi gi Ibri Grupu",
+    aud_1_title: "Suma di Frowde Mit' Den",
+    aud_1_btn: "Seti Wan Frowde Dossier",
+    aud_2_title: "Alakondre Suma",
+    aud_2_btn: "Opo Web App",
+    aud_3_title: "Bisnis & Bigi Bedrijf",
+    aud_3_btn: "Aksi Wan Bisnis Demo",
+    aud_4_title: "White-Label Wrokosani",
+    aud_4_btn: "Taki fu White-Label",
+    priv_title: "Kibri yu Srefi & Veiligheid",
+    priv_desc: "A e wroko nanga data di ala sma kan si. Yu no abi fu gi yu private keys noiti.",
+    sha_title: "SHA-256 Krakti",
+    sha_desc: "A e sroto den papira nanga wan kodo èn ten-marki di yu kan gebroiki gi krutu.",
+    multi_title: "Web, Android & iOS",
+    multi_desc: "Wan sistema di e wroko esi na tapu ala telefoon nanga computer na ini moro leki 25 tongo.",
+    dna_title: "A Valuttaci DNA",
+    dna_v: "Value — Meki èn kibri waarde gi sma nanga bedrijf.",
+    dna_a1: "Architecture — Bow tranga software di e tan langa.",
+    dna_l: "Logic — Koni sistema di e wroko krin.",
+    dna_u: "Utility — Wrokosani di e yepi sma wantron.",
+    dna_t1: "Trust — Frutrow leki a moro prenspari fondamenti.",
+    dna_t2: "Transparency — Krin-ati wroko sondro kibri sani.",
+    dna_a2: "Accuracy — Seker ondrosuku nanga buweisi di yu kan luku baka.",
+    dna_c: "Compliance — A e wroko leki fa den wet fu Europa e aksi.",
+    dna_i: "Innovation — Tan meki nyun èn moro bun diyitali sani.",
+    road_title: "Plani gi 2027",
+    road_btc: "Bitcoin e opo",
+    road_sha: "SHA-256 & QR-luku",
+    road_flow: "Pe a moni e go",
+    road_guide: "Sori-pasi gi aangifte",
+    dos_title: "Dossier & Ondrosuku Sori",
+    dos_btn: "Opo eksempre-PDF",
+    eco_title: "Interax Manta",
+    eco_desc: "Ondrosuku wrokosani gi 19+ netwerk. Luku pe moni e go èn meki PDF-dossier nanga SHA-256.",
+    stu_title: "Valuttaci Studio · App & Software",
+    stu_sub: "No wan yuru-rekining. Wan fasti prijs.",
+    stu_brons: "Brons — Esde-esi MVP (5 dei)",
+    stu_zilver: "Zilver — Kompleti Web-App",
+    stu_goud: "Goud — App + Play Store",
+    stu_platina: "Platina — SaaS Platform",
+    stu_diamant: "Diamant — Bigi Bedrijf & Maatwerk",
+    stu_choose: "Teki disi",
+    contact_title: "Bisnis Kontakti & Aksi",
+    contact_btn: "Seni yu aksi nanga e-mail"
+  }
+};
+
+function setLanguage(lang) {
+  localStorage.setItem('valuttaci_lang', lang);
+  document.documentElement.lang = lang;
+
+  if (lang === 'sr') {
+    document.body.classList.add('notranslate');
+  } else {
+    document.body.classList.remove('notranslate');
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  updateBtcCountdown();
+  if (walletInput.value.trim()) renderWalletCheck();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const savedLang = localStorage.getItem('valuttaci_lang') || 'nl';
+  setLanguage(savedLang);
+});
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
