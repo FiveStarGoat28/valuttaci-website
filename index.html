@@ -44,8 +44,8 @@ header{border-bottom:1px solid var(--border);padding:10px 0;background:rgba(6,10
 .gt-custom{position:relative;flex-shrink:0}
 .gt-trigger{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 10px;border-radius:9px;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
 .gt-trigger:hover,.gt-trigger[aria-expanded="true"]{border-color:var(--cyan)}
-.gt-flag{width:18px;height:13px;border-radius:2px;object-fit:cover;flex-shrink:0;display:block;background:#1e293b}
-.gt-flag-fallback{width:18px;height:13px;border-radius:2px;background:#1e293b;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;text-transform:uppercase}
+.gt-flag{width:18px;min-width:18px;height:13px;border-radius:2px;object-fit:cover;flex-shrink:0;display:block;background:#1e293b}
+.gt-flag-fallback{width:18px;min-width:18px;height:13px;border-radius:2px;background:#1e293b;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;text-transform:uppercase}
 .gt-caret{font-size:10px;color:var(--muted);transition:transform .15s}
 .gt-trigger[aria-expanded="true"] .gt-caret{transform:rotate(180deg);color:var(--cyan)}
 .gt-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:min(292px,calc(100vw - 24px));background:#09101d;border:1px solid rgba(34,211,238,.35);border-radius:14px;box-shadow:0 20px 45px rgba(0,0,0,.65);padding:10px;z-index:60;display:none;flex-direction:column;gap:8px}
@@ -56,11 +56,16 @@ header{border-bottom:1px solid var(--border);padding:10px 0;background:rgba(6,10
 .gt-list{max-height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:#334155 transparent}
 .gt-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;border:none;background:transparent;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.12s}
 .gt-option:hover,.gt-option.active,.gt-option:focus-visible{background:rgba(34,211,238,.14);color:var(--cyan);outline:none}
-.gt-option-left{display:flex;align-items:center;gap:9px;min-width:0}
+.gt-option-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .gt-option-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gt-code{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;flex-shrink:0}
 .gt-empty{padding:14px 10px;text-align:center;font-size:12px;color:var(--muted)}
 .noscript-banner{background:rgba(245,158,11,.14);border-bottom:1px solid rgba(245,158,11,.45);color:#fef3c7;padding:10px 16px;text-align:center;font-size:.86rem}
+
+@media (max-width:768px){
+  .gt-menu{position:fixed;left:16px;right:16px;inset-inline-start:16px;inset-inline-end:16px;top:112px;width:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 140px);z-index:999}
+  .gt-list{max-height:calc(100dvh - 210px)}
+}
 
 @media (max-width:639px){
   header{position:relative}
@@ -219,6 +224,7 @@ h2.sec{font-size:clamp(1.35rem,3.5vw,1.6rem);margin-bottom:14px;overflow-wrap:an
 .field input,.field textarea{width:100%;min-width:0;background:#050911;border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;outline:none}
 .field input{min-height:44px}
 .field input:focus,.field textarea:focus{border-color:var(--cyan)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .contact-status{margin-top:12px;font-size:.88rem;color:var(--green);min-height:22px;overflow-wrap:anywhere}
 
 /* Footer */
@@ -608,7 +614,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
     </div>
   </section>
 
-  <!-- 4. Slim Zakelijk Contactblok (bewaard voor morgen) -->
+  <!-- 4. Slim Zakelijk Contactblok -->
   <section id="contact" class="contact-box" aria-label="Zakelijk Contact">
     <h2 class="sec" style="margin-bottom:6px" data-i18n="contact_title">Zakelijk Contact &amp; Aanvraag</h2>
     <p class="sec-sub">Kies linksboven een zakelijke route of Studio-pakket om het onderwerp automatisch in te vullen, of verstuur direct je aanvraag naar info@valuttaci.com.</p>
@@ -630,7 +636,10 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
         <textarea id="c-message" rows="4" placeholder="Vertel kort wat je wilt bouwen, testen of compliant wilt inrichten..."></textarea>
       </div>
       <div class="field full">
-        <button type="submit" class="btn btn-p btn-full" style="width:fit-content;min-width:220px" data-i18n="contact_btn">Verstuur aanvraag via e-mail</button>
+        <div class="contact-actions">
+          <button type="submit" class="btn btn-p" style="min-width:220px" data-i18n="contact_btn">Verstuur aanvraag via e-mail</button>
+          <button type="button" class="btn btn-s" id="copy-email-btn" translate="no">Kopieer info@valuttaci.com</button>
+        </div>
         <div class="contact-status" id="contact-status"></div>
       </div>
     </form>
@@ -644,7 +653,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
         <h4 translate="no">Valuttaci</h4>
         <p>Handelsnamen: Valuttaci · Interax Manta · Manta</p>
         <p>Apeldoorn, The Netherlands</p>
-        <p>KvK: [Invullen op 29 dec 2026]</p>
+        <p>KvK: In aanvraag (registratie 28 dec 2026)</p>
       </div>
       <div class="fcol">
         <h4>Juridisch &amp; Contact</h4>
@@ -702,10 +711,11 @@ walletForm.addEventListener("submit", (e) => {
   window.open(url, "_blank", "noopener");
 });
 
-// 4. Slim Zakelijk Contactblok
+// 4. Slim Zakelijk Contactblok + Kopieerknop
 const subjectInput = document.getElementById("c-subject");
 const contactForm = document.getElementById("contact-form");
 const contactStatus = document.getElementById("contact-status");
+const copyEmailBtn = document.getElementById("copy-email-btn");
 
 document.querySelectorAll(".contact-trigger").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -714,6 +724,27 @@ document.querySelectorAll(".contact-trigger").forEach((btn) => {
     document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(() => document.getElementById("c-name").focus(), 350);
   });
+});
+
+copyEmailBtn.addEventListener("click", async () => {
+  const addr = "info@valuttaci.com";
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(addr);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = addr;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    contactStatus.textContent = "E-mailadres info@valuttaci.com gekopieerd naar klembord.";
+  } catch {
+    contactStatus.textContent = "Kopiëren niet ondersteund; stuur je bericht naar info@valuttaci.com.";
+  }
 });
 
 contactForm.addEventListener("submit", (e) => {
@@ -1101,8 +1132,19 @@ function renderGtOptions(filter = "") {
   });
 }
 
+function positionGtMenu() {
+  if (window.innerWidth <= 768) {
+    const rect = gtTrigger.getBoundingClientRect();
+    const topPos = Math.max(16, Math.round(rect.bottom + 8));
+    gtMenu.style.top = `${topPos}px`;
+  } else {
+    gtMenu.style.top = "";
+  }
+}
+
 function openGtMenu() {
   loadComboLanguages();
+  positionGtMenu();
   gtMenu.classList.add("open");
   gtTrigger.setAttribute("aria-expanded", "true");
   renderGtOptions(gtSearch.value);
@@ -1127,6 +1169,10 @@ gtTrigger.addEventListener("click", (e) => {
   e.stopPropagation();
   if (gtMenu.classList.contains("open")) closeGtMenu();
   else openGtMenu();
+});
+
+window.addEventListener("resize", () => {
+  if (gtMenu.classList.contains("open")) positionGtMenu();
 });
 
 gtSearch.addEventListener("input", () => renderGtOptions(gtSearch.value));
