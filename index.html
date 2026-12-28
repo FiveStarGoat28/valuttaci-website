@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Valuttaci — Web3 Compliance & Forensic Software</title>
+<meta name="description" content="Valuttaci ontwikkelt software, blockchain-forensiek en fintech-architectuur voor snelheid, helderheid en verifieerbare integriteit.">
+<link rel="canonical" href="https://valuttaci.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valuttaci.com/">
+<meta property="og:title" content="Valuttaci — Web3 Compliance & Forensic Software">
+<meta property="og:description" content="Multi-chain forensische dossiers, Quick Wallet Checker en Valuttaci Studio vaste-prijs pakketten.">
+<meta property="og:image" content="https://valuttaci.com/hero.jpg">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -41,18 +48,19 @@ header{border-bottom:1px solid var(--border);padding:10px 0;background:rgba(6,10
 .gt-flag-fallback{width:18px;height:13px;border-radius:2px;background:#1e293b;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;text-transform:uppercase}
 .gt-caret{font-size:10px;color:var(--muted);transition:transform .15s}
 .gt-trigger[aria-expanded="true"] .gt-caret{transform:rotate(180deg);color:var(--cyan)}
-.gt-menu{position:absolute;right:0;top:calc(100% + 8px);width:292px;max-width:calc(100vw - 24px);background:#09101d;border:1px solid rgba(34,211,238,.35);border-radius:14px;box-shadow:0 20px 45px rgba(0,0,0,.65);padding:10px;z-index:60;display:none;flex-direction:column;gap:8px}
+.gt-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:min(292px,calc(100vw - 24px));background:#09101d;border:1px solid rgba(34,211,238,.35);border-radius:14px;box-shadow:0 20px 45px rgba(0,0,0,.65);padding:10px;z-index:60;display:none;flex-direction:column;gap:8px}
 .gt-menu.open{display:flex}
 .gt-search-wrap{position:relative}
 .gt-search{width:100%;min-height:36px;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#050911;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none}
 .gt-search:focus{border-color:var(--cyan)}
 .gt-list{max-height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:#334155 transparent}
 .gt-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;border:none;background:transparent;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.12s}
-.gt-option:hover,.gt-option.active{background:rgba(34,211,238,.14);color:var(--cyan)}
+.gt-option:hover,.gt-option.active,.gt-option:focus-visible{background:rgba(34,211,238,.14);color:var(--cyan);outline:none}
 .gt-option-left{display:flex;align-items:center;gap:9px;min-width:0}
 .gt-option-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gt-code{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;flex-shrink:0}
 .gt-empty{padding:14px 10px;text-align:center;font-size:12px;color:var(--muted)}
+.noscript-banner{background:rgba(245,158,11,.14);border-bottom:1px solid rgba(245,158,11,.45);color:#fef3c7;padding:10px 16px;text-align:center;font-size:.86rem}
 
 @media (max-width:639px){
   header{position:relative}
@@ -60,7 +68,6 @@ header{border-bottom:1px solid var(--border);padding:10px 0;background:rgba(6,10
   .nav-links{width:100%;order:3;gap:6px 12px;padding-top:6px;border-top:1px solid rgba(30,41,59,.6);justify-content:space-between}
   .nav-links a{font-size:.78rem;min-height:32px}
   .gt-trigger{padding:4px 8px;min-height:32px;font-size:11px}
-  .gt-menu{right:-8px;width:264px}
 }
 
 /* Hero */
@@ -90,7 +97,7 @@ h1{font-size:clamp(1.75rem,5.5vw,3.1rem);font-weight:800;line-height:1.15;margin
 .net-badge.ok{background:rgba(16,185,129,.14);color:var(--green);border-color:rgba(16,185,129,.4)}
 
 /* Doorlopende Chain-banner */
-.marquee-wrap{width:100%;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(12,19,34,.85);padding:14px 0;margin:28px 0 44px;position:relative}
+.marquee-wrap{width:100%;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(12,19,34,.85);padding:14px 0;margin:28px 0 44px;position:relative;direction:ltr}
 .marquee-wrap::before,.marquee-wrap::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
 @media (min-width:640px){.marquee-wrap::before,.marquee-wrap::after{width:80px}}
 .marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
@@ -133,7 +140,7 @@ h2.sec{font-size:clamp(1.35rem,3.5vw,1.6rem);margin-bottom:14px;overflow-wrap:an
 .dna-letter{font-size:1.05rem;font-weight:800}
 .pillar.dna-highlight{border-color:rgba(34,211,238,.45)}
 
-/* 2. Oplossingen per Doelgroep (1 kolom mobiel, 2 tablet, 4 desktop) */
+/* 2. Oplossingen per Doelgroep */
 .audience-grid{display:grid;grid-template-columns:1fr;gap:18px}
 @media (min-width:640px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){.audience-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -173,7 +180,7 @@ h2.sec{font-size:clamp(1.35rem,3.5vw,1.6rem);margin-bottom:14px;overflow-wrap:an
 .card h3{font-size:1.45rem;margin-bottom:10px}
 .card p{color:var(--muted);font-size:.95rem;margin-bottom:22px}
 
-/* 3. Valuttaci Studio Prijskaarten (1 kolom mobiel, 2 tablet, 5 desktop) */
+/* 3. Valuttaci Studio Prijskaarten */
 .studio-shell{background:linear-gradient(180deg,rgba(168,85,247,.06),rgba(12,19,34,.95));border:1px solid var(--border);border-radius:20px;padding:22px 18px}
 @media (min-width:640px){.studio-shell{padding:30px}}
 .studio-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
@@ -192,7 +199,7 @@ h2.sec{font-size:clamp(1.35rem,3.5vw,1.6rem);margin-bottom:14px;overflow-wrap:an
 .feat-list li::before{content:"✓ ";color:var(--green);font-weight:700}
 .studio-fineprint{margin-top:22px;padding-top:16px;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);text-align:center;overflow-wrap:anywhere}
 
-/* Knoppen (minimaal 44px tikhoogte op mobiel) */
+/* Knoppen */
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{padding:11px 16px;min-height:44px;border-radius:10px;font-size:.88rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:none;transition:.15s;max-width:100%;text-align:center}
 .btn-p{background:linear-gradient(90deg,var(--cyan),#818cf8);color:#040914}
@@ -234,6 +241,11 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
 </style>
 </head>
 <body>
+<noscript>
+  <div class="noscript-banner">
+    JavaScript is uitgeschakeld: de wallet-checker, aftelklok en eigen taalschakelaar vereisen JavaScript. De pagina zelf en externe links blijven beschikbaar.
+  </div>
+</noscript>
 <canvas id="bg-net" class="bg-canvas"></canvas>
 
 <header>
@@ -250,7 +262,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
     </nav>
     <div class="lang-controls">
       <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
-        <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')">
+        <button type="button" class="lang-btn active" data-lang="nl" aria-label="Nederlands (handmatige vertaling)" onclick="setLanguage('nl')">
           <svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true">
             <rect width="9" height="2" y="0" fill="#AE1C28"/>
             <rect width="9" height="2" y="2" fill="#FFFFFF"/>
@@ -258,7 +270,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
           </svg>
           <span>NL</span>
         </button>
-        <button type="button" class="lang-btn" data-lang="sr" onclick="setLanguage('sr')">
+        <button type="button" class="lang-btn" data-lang="sr" aria-label="Sranantongo (handmatige vertaling)" onclick="setLanguage('sr')">
           <svg class="flag-icon" viewBox="0 0 900 600" aria-hidden="true">
             <rect width="900" height="600" fill="#377E3F"/>
             <rect y="120" width="900" height="360" fill="#FFFFFF"/>
@@ -270,14 +282,14 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
       </div>
 
       <div class="gt-custom" id="gt-custom" translate="no">
-        <button type="button" class="gt-trigger" id="gt-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="gt-menu">
+        <button type="button" class="gt-trigger" id="gt-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="gt-menu" aria-label="Alle talen via Google Translate">
           <img class="gt-flag" id="gt-trigger-flag" src="https://flagcdn.com/w40/nl.png" alt="" referrerpolicy="no-referrer">
           <span id="gt-trigger-label">Talen</span>
           <span class="gt-caret" aria-hidden="true">▾</span>
         </button>
         <div class="gt-menu" id="gt-menu" role="listbox" aria-label="Alle talen">
           <div class="gt-search-wrap">
-            <input type="search" class="gt-search" id="gt-search" placeholder="Zoek taal (bijv. English, ES, AR)..." autocomplete="off" spellcheck="false">
+            <input type="search" class="gt-search" id="gt-search" placeholder="Zoek taal (bijv. English, ES, AR)..." aria-label="Zoek taal" autocomplete="off" spellcheck="false">
           </div>
           <div class="gt-list" id="gt-list"></div>
         </div>
@@ -345,7 +357,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
     </div>
   </section>
 
-  <!-- 2. Oplossingen per Doelgroep (Slachtoffers eerst, daarna Retail — beide direct naar Web App) -->
+  <!-- 2. Oplossingen per Doelgroep -->
   <section id="doelgroepen" class="sec-block">
     <h2 class="sec" data-i18n="aud_title">Oplossingen per Doelgroep</h2>
     <p class="sec-sub">Directe toegang tot de Interax Manta Web App voor gedupeerden en particulieren, plus zakelijke routes.</p>
@@ -596,7 +608,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font
     </div>
   </section>
 
-  <!-- 4. Slim Zakelijk Contactblok -->
+  <!-- 4. Slim Zakelijk Contactblok (bewaard voor morgen) -->
   <section id="contact" class="contact-box" aria-label="Zakelijk Contact">
     <h2 class="sec" style="margin-bottom:6px" data-i18n="contact_title">Zakelijk Contact &amp; Aanvraag</h2>
     <p class="sec-sub">Kies linksboven een zakelijke route of Studio-pakket om het onderwerp automatisch in te vullen, of verstuur direct je aanvraag naar info@valuttaci.com.</p>
@@ -690,7 +702,7 @@ walletForm.addEventListener("submit", (e) => {
   window.open(url, "_blank", "noopener");
 });
 
-// 4. Slim Zakelijk Contactblok (scroll + onderwerp invullen + mailto)
+// 4. Slim Zakelijk Contactblok
 const subjectInput = document.getElementById("c-subject");
 const contactForm = document.getElementById("contact-form");
 const contactStatus = document.getElementById("contact-status");
@@ -780,38 +792,22 @@ for (let i = 0; i < 55; i++) pts.push({ x: Math.random() * w, y: Math.random() *
   requestAnimationFrame(loop);
 })();
 
-// Productieklaar NL / SR vertaalscript (inclusief localStorage, notranslate & actieve vlaggen)
+// Productieklaar NL / SR vertaalscript
 const translations = {
   nl: {
-    nav_checker: "Wallet Checker",
-    nav_audiences: "Doelgroepen",
-    nav_contact: "Contact",
+    nav_checker: "Wallet Checker", nav_audiences: "Doelgroepen", nav_contact: "Contact",
     hero_title: "Betrouwbare digitale tools voor een transparante wereld.",
     hero_sub: "Valuttaci ontwikkelt hoogwaardige software, blockchain-forensiek en fintech-architectuur voor snelheid, helderheid en verifieerbare integriteit.",
-    checker_title: "Quick Wallet & Netwerk Checker",
-    checker_btn: "Open volledige scan in Interax Manta",
-    checker_desc: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.",
-    checker_status: "WACHT OP ADRES",
-    net_title: "Netwerkdekking",
-    net_sub: "Ondersteunt 16 EVM-netwerken, plus Sui, Solana en Tron. Bitcoin volgt op 1 januari 2027.",
-    net_full: "6 EVM-netwerken + Sui, Solana & Tron",
-    net_basic: "10 EVM-netwerken",
-    net_btc: "UTXO-clustering live in 2027",
-    aud_title: "Oplossingen per Doelgroep",
-    aud_1_title: "Slachtoffers van Fraude",
-    aud_1_btn: "Start Incident Dossier",
-    aud_2_title: "Retail & Particulieren",
-    aud_2_btn: "Open Web App",
-    aud_3_title: "MKB & Enterprise",
-    aud_3_btn: "Vraag Zakelijke Demo aan",
-    aud_4_title: "White-Label Solutions",
-    aud_4_btn: "Bespreek White-Label",
-    priv_title: "Privacy & Veiligheid",
-    priv_desc: "Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.",
-    sha_title: "SHA-256 Integriteit",
-    sha_desc: "Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.",
-    multi_title: "Web, Android & iOS",
-    multi_desc: "Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.",
+    checker_title: "Quick Wallet & Netwerk Checker", checker_btn: "Open volledige scan in Interax Manta",
+    checker_desc: "Plak een adres om direct het netwerk te herkennen en door te sturen naar Interax Manta.", checker_status: "WACHT OP ADRES",
+    net_title: "Netwerkdekking", net_sub: "Ondersteunt 16 EVM-netwerken, plus Sui, Solana en Tron. Bitcoin volgt op 1 januari 2027.",
+    net_full: "6 EVM-netwerken + Sui, Solana & Tron", net_basic: "10 EVM-netwerken", net_btc: "UTXO-clustering live in 2027",
+    aud_title: "Oplossingen per Doelgroep", aud_1_title: "Slachtoffers van Fraude", aud_1_btn: "Start Incident Dossier",
+    aud_2_title: "Retail & Particulieren", aud_2_btn: "Open Web App", aud_3_title: "MKB & Enterprise", aud_3_btn: "Vraag Zakelijke Demo aan",
+    aud_4_title: "White-Label Solutions", aud_4_btn: "Bespreek White-Label",
+    priv_title: "Privacy & Veiligheid", priv_desc: "Gebouwd op publieke data. Gebruikers delen nooit hun private keys of gevoelige toegangsgegevens.",
+    sha_title: "SHA-256 Integriteit", sha_desc: "Automatische cryptografische verzegeling en UTC-tijdstempels geschikt voor rapportage en compliance.",
+    multi_title: "Web, Android & iOS", multi_desc: "Eén uniforme cloud-architectuur voor snelle applicaties in meer dan 25 talen op elk apparaat.",
     dna_title: "Het Valuttaci Dna",
     dna_v: "Value — Waarde creëren en beschermen voor gebruikers en bedrijven.",
     dna_a1: "Architecture — Sterke, veilige en toekomstbestendige software bouwen.",
@@ -822,56 +818,28 @@ const translations = {
     dna_a2: "Accuracy — Nauwkeurigheid en feitelijke, verifieerbare bewijsvoering.",
     dna_c: "Compliance — Altijd gebouwd volgens Europese regels en wetgeving.",
     dna_i: "Innovation — Continue vernieuwing en vooruitgang in digitale oplossingen.",
-    road_title: "Roadmap · 2027",
-    road_btc: "Bitcoin-lancering",
-    road_sha: "SHA-256 & QR-verificatie",
-    road_flow: "Geldstroom & vergelijking",
-    road_guide: "Meldingenwijzer",
-    dos_title: "Dossiers & Forensische Weergaven",
-    dos_btn: "Open voorbeeld-PDF",
-    eco_title: "Interax Manta",
-    eco_desc: "Multi-Chain Forensic Scanner & Crypto Tracker voor 19+ netwerken. Volg transacties en maak PDF-dossiers met SHA-256.",
-    stu_title: "Valuttaci Studio · App & SaaS Development",
-    stu_sub: "Geen uurtje-factuurtje. Eén vaste prijs.",
-    stu_brons: "Brons — Snelle MVP / Validatie",
-    stu_zilver: "Zilver — Complete Web-App",
-    stu_goud: "Goud — App + Play Store",
-    stu_platina: "Platina — Volledig SaaS Platform",
-    stu_diamant: "Diamant — Enterprise & Maatwerk",
-    stu_choose: "Kies pakket",
-    contact_title: "Zakelijk Contact & Aanvraag",
-    contact_btn: "Verstuur aanvraag via e-mail"
+    road_title: "Roadmap · 2027", road_btc: "Bitcoin-lancering", road_sha: "SHA-256 & QR-verificatie", road_flow: "Geldstroom & vergelijking", road_guide: "Meldingenwijzer",
+    dos_title: "Dossiers & Forensische Weergaven", dos_btn: "Open voorbeeld-PDF",
+    eco_title: "Interax Manta", eco_desc: "Multi-Chain Forensic Scanner & Crypto Tracker voor 19+ netwerken. Volg transacties en maak PDF-dossiers met SHA-256.",
+    stu_title: "Valuttaci Studio · App & SaaS Development", stu_sub: "Geen uurtje-factuurtje. Eén vaste prijs.",
+    stu_brons: "Brons — Snelle MVP / Validatie", stu_zilver: "Zilver — Complete Web-App", stu_goud: "Goud — App + Play Store",
+    stu_platina: "Platina — Volledig SaaS Platform", stu_diamant: "Diamant — Enterprise & Maatwerk", stu_choose: "Kies pakket",
+    contact_title: "Zakelijk Contact & Aanvraag", contact_btn: "Verstuur aanvraag via e-mail"
   },
   sr: {
-    nav_checker: "Luku Wallet",
-    nav_audiences: "Suma wi e yepi",
-    nav_contact: "Kontakti",
+    nav_checker: "Luku Wallet", nav_audiences: "Suma wi e yepi", nav_contact: "Kontakti",
     hero_title: "Diyitali wrokosani di yu kan frutrow gi wan krin grontapu.",
     hero_sub: "Valuttaci e meki bun software, blockchain-ondrosuku wrokosani nanga fintech-seti di e wroko esi, krin èn di yu kan frutrow.",
-    checker_title: "Esde-esi Wallet & Netwerk Luku",
-    checker_btn: "Opo ala ondrosuku na ini Interax Manta",
-    checker_desc: "Poti wan adres dya fu si wantron sortu netwerk a de èn seni en go na Interax Manta.",
-    checker_status: "E WAKTI WAN ADRES",
-    net_title: "Netwerk di wi e luku",
-    net_sub: "Wi e horibaka gi 16 EVM-netwerk, plus Sui, Solana nanga Tron. Bitcoin e kon na 1 yanuari 2027.",
-    net_full: "6 EVM-netwerk + Sui, Solana & Tron",
-    net_basic: "10 EVM-netwerk",
-    net_btc: "UTXO-ondrosuku e opo na 2027",
-    aud_title: "Yepi gi Ibri Grupu",
-    aud_1_title: "Suma di Frowde Mit' Den",
-    aud_1_btn: "Seti Wan Frowde Dossier",
-    aud_2_title: "Alakondre Suma",
-    aud_2_btn: "Opo Web App",
-    aud_3_title: "Bisnis & Bigi Bedrijf",
-    aud_3_btn: "Aksi Wan Bisnis Demo",
-    aud_4_title: "White-Label Wrokosani",
-    aud_4_btn: "Taki fu White-Label",
-    priv_title: "Kibri yu Srefi & Veiligheid",
-    priv_desc: "A e wroko nanga data di ala sma kan si. Yu no abi fu gi yu private keys noiti.",
-    sha_title: "SHA-256 Krakti",
-    sha_desc: "A e sroto den papira nanga wan kodo èn ten-marki di yu kan gebroiki gi krutu.",
-    multi_title: "Web, Android & iOS",
-    multi_desc: "Wan sistema di e wroko esi na tapu ala telefoon nanga computer na ini moro leki 25 tongo.",
+    checker_title: "Esde-esi Wallet & Netwerk Luku", checker_btn: "Opo ala ondrosuku na ini Interax Manta",
+    checker_desc: "Poti wan adres dya fu si wantron sortu netwerk a de èn seni en go na Interax Manta.", checker_status: "E WAKTI WAN ADRES",
+    net_title: "Netwerk di wi e luku", net_sub: "Wi e horibaka gi 16 EVM-netwerk, plus Sui, Solana nanga Tron. Bitcoin e kon na 1 yanuari 2027.",
+    net_full: "6 EVM-netwerk + Sui, Solana & Tron", net_basic: "10 EVM-netwerk", net_btc: "UTXO-ondrosuku e opo na 2027",
+    aud_title: "Yepi gi Ibri Grupu", aud_1_title: "Suma di Frowde Mit' Den", aud_1_btn: "Seti Wan Frowde Dossier",
+    aud_2_title: "Alakondre Suma", aud_2_btn: "Opo Web App", aud_3_title: "Bisnis & Bigi Bedrijf", aud_3_btn: "Aksi Wan Bisnis Demo",
+    aud_4_title: "White-Label Wrokosani", aud_4_btn: "Taki fu White-Label",
+    priv_title: "Kibri yu Srefi & Veiligheid", priv_desc: "A e wroko nanga data di ala sma kan si. Yu no abi fu gi yu private keys noiti.",
+    sha_title: "SHA-256 Krakti", sha_desc: "A e sroto den papira nanga wan kodo èn ten-marki di yu kan gebroiki gi krutu.",
+    multi_title: "Web, Android & iOS", multi_desc: "Wan sistema di e wroko esi na tapu ala telefoon nanga computer na ini moro leki 25 tongo.",
     dna_title: "A Valuttaci DNA",
     dna_v: "Value — Meki èn kibri waarde gi sma nanga bedrijf.",
     dna_a1: "Architecture — Bow tranga software di e tan langa.",
@@ -882,27 +850,17 @@ const translations = {
     dna_a2: "Accuracy — Seker ondrosuku nanga buweisi di yu kan luku baka.",
     dna_c: "Compliance — A e wroko leki fa den wet fu Europa e aksi.",
     dna_i: "Innovation — Tan meki nyun èn moro bun diyitali sani.",
-    road_title: "Plani gi 2027",
-    road_btc: "Bitcoin e opo",
-    road_sha: "SHA-256 & QR-luku",
-    road_flow: "Pe a moni e go",
-    road_guide: "Sori-pasi gi aangifte",
-    dos_title: "Dossier & Ondrosuku Sori",
-    dos_btn: "Opo eksempre-PDF",
-    eco_title: "Interax Manta",
-    eco_desc: "Ondrosuku wrokosani gi 19+ netwerk. Luku pe moni e go èn meki PDF-dossier nanga SHA-256.",
-    stu_title: "Valuttaci Studio · App & Software",
-    stu_sub: "No wan yuru-rekining. Wan fasti prijs.",
-    stu_brons: "Brons — Esde-esi MVP (5 dei)",
-    stu_zilver: "Zilver — Kompleti Web-App",
-    stu_goud: "Goud — App + Play Store",
-    stu_platina: "Platina — SaaS Platform",
-    stu_diamant: "Diamant — Bigi Bedrijf & Maatwerk",
-    stu_choose: "Teki disi",
-    contact_title: "Bisnis Kontakti & Aksi",
-    contact_btn: "Seni yu aksi nanga e-mail"
+    road_title: "Plani gi 2027", road_btc: "Bitcoin e opo", road_sha: "SHA-256 & QR-luku", road_flow: "Pe a moni e go", road_guide: "Sori-pasi gi aangifte",
+    dos_title: "Dossier & Ondrosuku Sori", dos_btn: "Opo eksempre-PDF",
+    eco_title: "Interax Manta", eco_desc: "Ondrosuku wrokosani gi 19+ netwerk. Luku pe moni e go èn meki PDF-dossier nanga SHA-256.",
+    stu_title: "Valuttaci Studio · App & Software", stu_sub: "No wan yuru-rekining. Wan fasti prijs.",
+    stu_brons: "Brons — Esde-esi MVP (5 dei)", stu_zilver: "Zilver — Kompleti Web-App", stu_goud: "Goud — App + Play Store",
+    stu_platina: "Platina — SaaS Platform", stu_diamant: "Diamant — Bigi Bedrijf & Maatwerk", stu_choose: "Teki disi",
+    contact_title: "Bisnis Kontakti & Aksi", contact_btn: "Seni yu aksi nanga e-mail"
   }
 };
+
+const RTL_LANGS = new Set(["ar", "he", "iw", "fa", "ur", "ps", "sd", "ug", "yi", "ckb"]);
 
 function clearGoogleTranslateCookie() {
   const host = location.hostname;
@@ -914,9 +872,15 @@ function clearGoogleTranslateCookie() {
   }
 }
 
+function applyTextDirection(langCode) {
+  const base = (langCode || "nl").split("-")[0].toLowerCase();
+  document.documentElement.dir = RTL_LANGS.has(base) ? "rtl" : "ltr";
+}
+
 function setLanguage(lang) {
   localStorage.setItem('valuttaci_lang', lang);
   document.documentElement.lang = lang;
+  applyTextDirection(lang);
 
   if (lang === 'sr') {
     document.body.classList.add('notranslate');
@@ -1001,6 +965,7 @@ const FALLBACK_GT_LANGUAGES = [
 ];
 
 let gtLanguages = [...FALLBACK_GT_LANGUAGES];
+let focusedIndex = -1;
 
 const gtTrigger = document.getElementById("gt-trigger");
 const gtTriggerFlag = document.getElementById("gt-trigger-flag");
@@ -1018,8 +983,8 @@ function flagUrl(code) {
 function renderFlagHtml(code) {
   const url = flagUrl(code);
   const shortCode = code.split("-")[0].slice(0, 2).toUpperCase();
-  if (!url) return `<span class="gt-flag-fallback">${shortCode}</span>`;
-  return `<img class="gt-flag" src="${url}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'gt-flag-fallback\\'>${shortCode}</span>'">`;
+  if (!url) return `<span class="gt-flag-fallback" aria-hidden="true">${shortCode}</span>`;
+  return `<img class="gt-flag" src="${url}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'gt-flag-fallback\\' aria-hidden=\\'true\\'>${shortCode}</span>'">`;
 }
 
 function syncTriggerDisplay() {
@@ -1076,47 +1041,52 @@ function triggerGoogleCombo(code) {
 
 function selectManualOrGoogleLanguage(code) {
   if (code === "nl" || code === "sr") {
+    const hadGoogleTranslation = Boolean(activeGtCode) || document.cookie.includes("googtrans=");
     activeGtCode = "";
     localStorage.removeItem("valuttaci_gt_lang");
     clearGoogleTranslateCookie();
-    const combo = document.querySelector(".goog-te-combo");
-    if (combo && combo.value) {
-      combo.value = "";
-      combo.dispatchEvent(new Event("change", { bubbles: true }));
-    }
     setLanguage(code);
     syncTriggerDisplay();
     renderGtOptions(gtSearch.value);
-    closeGtMenu();
+    closeGtMenu(true);
+    if (code === "nl" && hadGoogleTranslation) {
+      location.reload();
+    }
     return;
   }
 
   localStorage.setItem("valuttaci_lang", "nl");
   localStorage.setItem("valuttaci_gt_lang", code);
   activeGtCode = code;
+  applyTextDirection(code);
   document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
   document.body.classList.remove("notranslate");
   triggerGoogleCombo(code);
   syncTriggerDisplay();
   renderGtOptions(gtSearch.value);
-  closeGtMenu();
+  closeGtMenu(true);
+}
+
+function getFilteredLanguages(filter = "") {
+  const q = filter.trim().toLowerCase();
+  return gtLanguages.filter(item =>
+    item.label.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
+  );
 }
 
 function renderGtOptions(filter = "") {
-  const q = filter.trim().toLowerCase();
-  const filtered = gtLanguages.filter(item =>
-    item.label.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
-  );
+  const filtered = getFilteredLanguages(filter);
+  focusedIndex = -1;
 
   if (!filtered.length) {
     gtList.innerHTML = `<div class="gt-empty">Geen taal gevonden</div>`;
     return;
   }
 
-  gtList.innerHTML = filtered.map(item => {
+  gtList.innerHTML = filtered.map((item, idx) => {
     const isActive = item.code === activeGtCode ? " active" : "";
     return `
-      <button type="button" class="gt-option${isActive}" role="option" aria-selected="${item.code === activeGtCode}" data-gt-code="${item.code}">
+      <button type="button" class="gt-option${isActive}" role="option" tabindex="-1" data-idx="${idx}" aria-selected="${item.code === activeGtCode}" data-gt-code="${item.code}">
         <span class="gt-option-left">
           ${renderFlagHtml(item.code)}
           <span class="gt-option-name">${item.label}</span>
@@ -1139,9 +1109,18 @@ function openGtMenu() {
   setTimeout(() => gtSearch.focus(), 20);
 }
 
-function closeGtMenu() {
+function closeGtMenu(restoreFocus = false) {
   gtMenu.classList.remove("open");
   gtTrigger.setAttribute("aria-expanded", "false");
+  focusedIndex = -1;
+  if (restoreFocus) gtTrigger.focus();
+}
+
+function moveOptionFocus(delta) {
+  const opts = Array.from(gtList.querySelectorAll(".gt-option"));
+  if (!opts.length) return;
+  focusedIndex = (focusedIndex + delta + opts.length) % opts.length;
+  opts[focusedIndex].focus();
 }
 
 gtTrigger.addEventListener("click", (e) => {
@@ -1151,26 +1130,42 @@ gtTrigger.addEventListener("click", (e) => {
 });
 
 gtSearch.addEventListener("input", () => renderGtOptions(gtSearch.value));
-gtMenu.addEventListener("click", (e) => e.stopPropagation());
-document.addEventListener("click", closeGtMenu);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeGtMenu();
+gtSearch.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    moveOptionFocus(1);
+  }
 });
+
+gtMenu.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeGtMenu(true);
+  } else if (e.key === "ArrowDown" && document.activeElement !== gtSearch) {
+    e.preventDefault();
+    moveOptionFocus(1);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    moveOptionFocus(-1);
+  }
+});
+
+gtMenu.addEventListener("click", (e) => e.stopPropagation());
+document.addEventListener("click", () => closeGtMenu(false));
 
 // Originele NL/SR knoppen blijven altijd prioriteit houden over Google Translate
 const origSetLanguage = setLanguage;
 window.setLanguage = function(lang) {
+  const hadGoogleTranslation = Boolean(activeGtCode) || document.cookie.includes("googtrans=");
   activeGtCode = "";
   localStorage.removeItem("valuttaci_gt_lang");
   clearGoogleTranslateCookie();
-  const combo = document.querySelector(".goog-te-combo");
-  if (combo && combo.value) {
-    combo.value = "";
-    combo.dispatchEvent(new Event("change", { bubbles: true }));
-  }
   origSetLanguage(lang);
   syncTriggerDisplay();
   renderGtOptions(gtSearch.value);
+  if (lang === "nl" && hadGoogleTranslation) {
+    location.reload();
+  }
 };
 
 // Google Translate — volledige lijst zonder includedLanguages-beperking
@@ -1188,6 +1183,7 @@ function googleTranslateElementInit() {
 
   const savedLang = localStorage.getItem("valuttaci_lang") || "nl";
   if (savedLang !== "sr" && activeGtCode) {
+    applyTextDirection(activeGtCode);
     triggerGoogleCombo(activeGtCode);
   }
 }
@@ -1200,6 +1196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearGoogleTranslateCookie();
   }
   origSetLanguage(savedLang);
+  if (savedLang !== 'sr' && activeGtCode) applyTextDirection(activeGtCode);
   syncTriggerDisplay();
   renderGtOptions();
 });
