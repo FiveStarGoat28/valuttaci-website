@@ -1,1 +1,233 @@
+(function () {
+  const LANG_TO_CC = {
+    nl: "nl", en: "gb", es: "es", de: "de", fr: "fr", pt: "pt", it: "it",
+    ar: "sa", tr: "tr", ru: "ru", ja: "jp", ko: "kr", "zh-CN": "cn", hi: "in",
+    sr: "sr", pl: "pl", id: "id", vi: "vi", th: "th", sv: "se", da: "dk",
+    fi: "fi", el: "gr", cs: "cz", hu: "hu", ro: "ro", uk: "ua"
+  };
 
+  const GT_LANGUAGES = [
+    { code: "nl", label: "Nederlands" }, { code: "en", label: "English" },
+    { code: "es", label: "Español" }, { code: "de", label: "Deutsch" },
+    { code: "fr", label: "Français" }, { code: "pt", label: "Português" },
+    { code: "it", label: "Italiano" }, { code: "ar", label: "العربية" },
+    { code: "tr", label: "Türkçe" }, { code: "ru", label: "Русский" },
+    { code: "ja", label: "日本語" }, { code: "ko", label: "한국어" },
+    { code: "zh-CN", label: "简体中文" }, { code: "hi", label: "हिन्दी" },
+    { code: "pl", label: "Polski" }, { code: "uk", label: "Українська" },
+    { code: "sv", label: "Svenska" }, { code: "da", label: "Dansk" },
+    { code: "fi", label: "Suomi" }, { code: "el", label: "Ελληνικά" },
+    { code: "cs", label: "Čeština" }, { code: "hu", label: "Magyar" },
+    { code: "ro", label: "Română" }, { code: "id", label: "Bahasa Indonesia" },
+    { code: "vi", label: "Tiếng Việt" }, { code: "th", label: "ไทย" }
+  ];
+
+  // Lokale RAG-glossariumlaag voor Sranantongo (1986-spelling)
+  const SR_RAG_DICT = {
+    nav_home: "Omo",
+    nav_features: "Funksje",
+    nav_roadmap: "Pasi-plan",
+    nav_pricing: "Prijs",
+    nav_contact: "Kontakti",
+    nav_pages: "Pej",
+    nav_legal: "Wet-tor",
+    cta_open_app: "Opo App",
+    cta_packages: "Pakket",
+    hero_title: "Beter digitale wroko gi wan krin grontapu.",
+    hero_sub: "Valuttaci e meki software, blockchain-ondrosuku èn app di abi wan fasti prijs.",
+    check_label: "INTERAX MANTA · ESI WALLET- ÈN NETWERK-LUKU",
+    check_btn: "Bigin luku",
+    check_status: "Si wantronso sortu netwerk a de èn opo a scan na Interax Manta.",
+    c1_title: "Wantronso Ondrosuku",
+    c1_desc: "Luku netwerk èn keti na tapu EVM, Sui, Solana nanga Tron sondro fu meki account.",
+    c2_title: "Krin Data",
+    c2_desc: "A e wroko nanga openbari blockchain-data sondro kibri kostu.",
+    odo_transparantie: "“Sani di krin, no abi fu kibri.”",
+    odo_transparantie_nl: "Wat zuiver of eerlijk is, hoeft zich niet te verstoppen.",
+    c3_title: "Esi Kontrole",
+    c3_desc: "SHA-256 tapu PDF-papira nanga QR-kontrole fu abi wan krin verslag.",
+    p1_title: "Incident Dossier",
+    p1_desc: "Korti overzigt fu hops, risico-nomro èn QR-kontrole.",
+    p1_btn: "Opo eksempre-PDF",
+    p2_title: "Moni-strumei",
+    p2_desc: "Luku fa moni e go in nanga go doro.",
+    p2_btn: "Luku funksje",
+    p3_title: "Meld-wiser & Bitcoin",
+    p3_desc: "Stapu fu hori buwisi èn Bitcoin bigin 1 jan 2027.",
+    p3_btn: "Luku pasi-plan",
+    cta_title: "Yu de klari fu bigin nanga Valuttaci?",
+    cta_desc: "Luku den pakket fu Valuttaci Studio noso seni wan boskopu wantronso.",
+    cta_prices: "Prijs €550 (~$600) – €9.500+",
+    cta_contact: "Seni kontakti",
+    sr_banner: "Yu e leisi a website disi na ini Sranantongo."
+  };
+
+  const NL_BACKUP = new Map();
+  let activeGtCode = localStorage.getItem("valuttaci_gt_lang") || "";
+
+  function snapshotNl() {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (!NL_BACKUP.has(el)) NL_BACKUP.set(el, el.innerHTML);
+    });
+  }
+
+  function setGoogTransCookie(targetLang) {
+    const val = targetLang && targetLang !== "nl" ? `/nl/${targetLang}` : "";
+    const domain = location.hostname;
+    if (!val) {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      if (domain) document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${domain};`;
+    } else {
+      document.cookie = `googtrans=${val}; path=/;`;
+      if (domain) document.cookie = `googtrans=${val}; path=/; domain=${domain};`;
+    }
+  }
+
+  function applySrRag(active) {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (!active) {
+        if (NL_BACKUP.has(el)) el.innerHTML = NL_BACKUP.get(el);
+        return;
+      }
+      if (key === "odo_transparantie") {
+        el.innerHTML = `“Sani di krin, no abi fu kibri.”<span class="odo-translation">${SR_RAG_DICT.odo_transparantie_nl}</span>`;
+      } else if (SR_RAG_DICT[key]) {
+        el.textContent = SR_RAG_DICT[key];
+      }
+    });
+
+    const banner = document.getElementById("sr-reader-banner");
+    if (banner) {
+      banner.textContent = SR_RAG_DICT.sr_banner;
+      banner.classList.toggle("show", active);
+    }
+  }
+
+  function applyGoogleTranslate(code) {
+    if (!code || code === "nl") {
+      setGoogTransCookie("nl");
+      localStorage.removeItem("valuttaci_gt_lang");
+      activeGtCode = "";
+      if (document.cookie.includes("googtrans=")) location.reload();
+      return;
+    }
+    activeGtCode = code;
+    localStorage.setItem("valuttaci_gt_lang", code);
+    setGoogTransCookie(code);
+    const combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = code;
+      combo.dispatchEvent(new Event("change", { bubbles: true }));
+    } else {
+      location.reload();
+    }
+  }
+
+  function syncSwitcherUi(lang, gtCode) {
+    const triggerFlag = document.getElementById("gt-trigger-flag");
+    const triggerLabel = document.getElementById("gt-trigger-label");
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", !gtCode && b.dataset.lang === lang);
+    });
+    if (triggerFlag && triggerLabel) {
+      if (gtCode) {
+        triggerFlag.src = `https://flagcdn.com/w40/${LANG_TO_CC[gtCode] || gtCode}.png`;
+        triggerLabel.textContent = gtCode.toUpperCase();
+      } else if (lang === "sr") {
+        triggerFlag.src = "https://flagcdn.com/w40/sr.png";
+        triggerLabel.textContent = "SR";
+      } else {
+        triggerFlag.src = "https://flagcdn.com/w40/nl.png";
+        triggerLabel.textContent = "Talen";
+      }
+    }
+  }
+
+  window.setLanguage = function setLanguage(lang) {
+    localStorage.setItem("valuttaci_lang", lang);
+    document.documentElement.lang = lang;
+    if (lang === "sr") {
+      setGoogTransCookie("nl");
+      localStorage.removeItem("valuttaci_gt_lang");
+      activeGtCode = "";
+      applySrRag(true);
+      syncSwitcherUi("sr", "");
+      if (document.cookie.includes("googtrans=")) location.reload();
+    } else {
+      applySrRag(false);
+      syncSwitcherUi("nl", "");
+      applyGoogleTranslate("nl");
+    }
+  };
+
+  function renderGtOptions(filterText = "") {
+    const list = document.getElementById("gt-list");
+    if (!list) return;
+    const q = filterText.trim().toLowerCase();
+    list.innerHTML = GT_LANGUAGES
+      .filter((i) => i.label.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
+      .map((i) => `<button type="button" class="gt-option ${activeGtCode === i.code ? "active" : ""}" data-code="${i.code}"><span class="gt-option-left"><img class="gt-flag" src="https://flagcdn.com/w40/${LANG_TO_CC[i.code] || i.code}.png" alt="" referrerpolicy="no-referrer"><span>${i.label}</span></span><span class="gt-code">${i.code}</span></button>`)
+      .join("");
+
+    list.querySelectorAll(".gt-option").forEach((b) => {
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const code = b.dataset.code;
+        const menu = document.getElementById("gt-menu");
+        const trigger = document.getElementById("gt-trigger");
+        applySrRag(false);
+        localStorage.setItem("valuttaci_lang", "nl");
+        syncSwitcherUi("nl", code === "nl" ? "" : code);
+        if (menu) menu.classList.remove("open");
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+        applyGoogleTranslate(code);
+      });
+    });
+  }
+
+  window.googleTranslateElementInit = function googleTranslateElementInit() {
+    if (window.google && window.google.translate) {
+      new window.google.translate.TranslateElement(
+        { pageLanguage: "nl", autoDisplay: false },
+        "google_translate_element"
+      );
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    snapshotNl();
+    const savedLang = localStorage.getItem("valuttaci_lang") || "nl";
+    const savedGt = localStorage.getItem("valuttaci_gt_lang") || "";
+
+    renderGtOptions();
+    if (!savedGt && savedLang === "sr") {
+      document.documentElement.lang = "sr";
+      applySrRag(true);
+      syncSwitcherUi("sr", "");
+    } else {
+      syncSwitcherUi("nl", savedGt);
+    }
+
+    const trigger = document.getElementById("gt-trigger");
+    const menu = document.getElementById("gt-menu");
+    const search = document.getElementById("gt-search");
+    if (trigger && menu) {
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = menu.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(open));
+        renderGtOptions(search ? search.value : "");
+        if (open && search) setTimeout(() => search.focus(), 10);
+      });
+      menu.addEventListener("click", (e) => e.stopPropagation());
+    }
+    if (search) {
+      search.addEventListener("input", () => renderGtOptions(search.value));
+    }
+    document.addEventListener("click", () => {
+      if (menu) menu.classList.remove("open");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    });
+  });
+})();
