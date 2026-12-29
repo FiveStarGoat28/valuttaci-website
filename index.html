@@ -65,43 +65,23 @@
     .goog-te-banner-frame, iframe.skiptranslate, .goog-te-gadget-icon, .goog-te-gadget, .goog-te-gadget select, .goog-te-combo { display:none !important; }
     .gt-native-host { position:fixed; left:-9999px; top:0; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none; }
 
-    .page-head { padding:42px 0 24px; }
-    .page-head h1 { font-size:clamp(2rem,4.5vw,2.9rem); font-weight:800; line-height:1.15; margin-bottom:10px; }
-    .page-head p { color:var(--muted); max-width:740px; font-size:1.02rem; }
     .tag { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--cyan); font-weight:700; letter-spacing:.06em; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; }
     .card h2, .card h3 { font-size:1.15rem; }
-    .card p, .card li { color:var(--muted); font-size:.94rem; }
-    .card ul { padding-left:18px; display:flex; flex-direction:column; gap:6px; }
-    .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
-    @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .card p { color:var(--muted); font-size:.94rem; }
     .grid-3 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
     @media (min-width:820px) { .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
 
-    .pricing-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:32px; }
-    @media (min-width:900px) { .pricing-grid { grid-template-columns:repeat(5,minmax(0,1fr)); } }
-    .price-num { font-family:'JetBrains Mono',monospace; font-size:1.45rem; font-weight:700; color:var(--cyan); }
-    .price-usd { font-size:.82rem; color:var(--muted); }
-
-    .legal-section { margin-bottom:22px; }
-    .legal-section h2 { margin-bottom:8px; color:var(--cyan); }
-    .meta-table { width:100%; border-collapse:collapse; margin-top:8px; font-size:.92rem; }
-    .meta-table th, .meta-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
-    .meta-table th { color:var(--text); width:240px; font-family:'JetBrains Mono',monospace; font-size:.8rem; }
-    .meta-table td { color:var(--muted); }
-
-    .form-grid { display:grid; grid-template-columns:1fr; gap:14px; }
-    .form-grid label { display:flex; flex-direction:column; gap:6px; font-size:.88rem; font-weight:600; }
-    .form-grid input, .form-grid textarea, .form-grid select { background:#050911; border:1px solid var(--border); border-radius:10px; padding:11px 14px; color:var(--text); font-family:inherit; font-size:.92rem; }
-
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
-    .fgrid { display:grid; grid-template-columns:1fr; gap:24px; }
-    @media (min-width:720px) { .fgrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .fcol h3 { color:var(--text); font-size:.94rem; margin-bottom:10px; }
-    .flinks { display:flex; flex-direction:column; gap:6px; }
+    .fgrid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
+    @media (min-width:820px) { .fgrid { grid-template-columns:minmax(320px,1.8fr) minmax(150px,.9fr) minmax(190px,1.1fr); } }
+    .fcol { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .fcol h3 { color:var(--text); font-size:.96rem; margin-bottom:4px; }
+    .fcol p { line-height:1.55; overflow-wrap:anywhere; }
+    .flinks { display:flex; flex-direction:column; gap:7px; }
     .flinks a:hover { color:var(--cyan); text-decoration:underline; }
     .risk-banner { margin-top:22px; padding:12px 16px; border-radius:12px; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#e2e8f0; font-size:.82rem; }
     .copy { margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
