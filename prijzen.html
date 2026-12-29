@@ -85,10 +85,12 @@
     @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
 
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
-    .fgrid { display:grid; grid-template-columns:1fr; gap:24px; }
-    @media (min-width:720px) { .fgrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    .fcol h3 { color:var(--text); font-size:.94rem; margin-bottom:10px; }
-    .flinks { display:flex; flex-direction:column; gap:6px; }
+    .fgrid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
+    @media (min-width:820px) { .fgrid { grid-template-columns:minmax(320px,1.8fr) minmax(150px,.9fr) minmax(190px,1.1fr); } }
+    .fcol { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .fcol h3 { color:var(--text); font-size:.96rem; margin-bottom:4px; }
+    .fcol p { line-height:1.55; overflow-wrap:anywhere; }
+    .flinks { display:flex; flex-direction:column; gap:7px; }
     .flinks a:hover { color:var(--cyan); text-decoration:underline; }
     .risk-banner { margin-top:22px; padding:12px 16px; border-radius:12px; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#e2e8f0; font-size:.82rem; }
     .copy { margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
@@ -199,10 +201,9 @@
       <div class="fgrid">
         <div class="fcol">
           <h3>Valuttaci</h3>
-          <p>Handelsnamen: Valuttaci · Interax Manta · Manta</p>
+          <p>Handelsnamen: Valuttaci · Interax Manta</p>
           <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
-          <p data-i18n="footer_kvk">KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s &amp; softwareoplossingen</p>
-          <p data-i18n="footer_scope">Ontwerpen en ontwikkelen van computerprogramma’s, web- en mobiele applicaties, digitale analyse-tools en workflows</p>
+          <p data-i18n="footer_kvk">KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
           <p>Zakelijk: <a href="mailto:info@valuttaci.com">info@valuttaci.com</a> · Support: <a href="mailto:support@interaxmanta.com">support@interaxmanta.com</a></p>
         </div>
         <div class="fcol">
