@@ -2002,9 +2002,57 @@ Snelle upload op GitHub
 
     Ververs na de deploy met Cmd+Shift+R / Ctrl+Shift+R.
 
+Op het screenshot van valuttaci.com is goed te zien waarom de pagina er zo vreemd uitziet: de hele chattekst uit eerdere antwoorden is als platte tekst in index.html terechtgekomen, waardoor de browser die tekst boven de header en boven de ticker weergeeft
+.   
+Scherm­afbeelding 2026-12-29 om 20.38.15.jpg
+Wat er precies misgaat in het screenshot
+
+    Geplakte chattekst boven de header: Bovenaan zie je regels als “Gesprek met Gemini dus 80 tm 84 vervangen…” en “Schermafbeelding 2026-12-28 om 21.39.12.jpg…” direct op de pagina staan
+    .
+
+    Gevolg voor de layout: Die tekst duwt de rest van de pagina omlaag, en de netwerkticker (Avalanche, Linea, Scroll… ₿ Bitcoin · 1 Jan 2027) loopt er dwars overheen
+    .
+
+    Let op het tabblad: Je zit nu op het live domein valuttaci.com (niet op de GitHub Pages-URL uit eerdere screenshots), dus check ook of je hosting/DNS wel de schone index.html uit de zip of repo serveert
+    .
+
+Scherm­afbeelding 2026-12-29 om 20.38.15.jpg
+Zo los je dit in 1 minuut op
+
+    Open je index.html (uit de eerder gegenereerde index.html of het ZIP-pakket, zonder tekst buiten <!DOCTYPE html>...</html>).
+
+    Controleer dat de allereerste regel echt <!DOCTYPE html> is en de laatste </html> — er mag nergens chattekst, bestandsnamen of uitleg tussen staan.
+
+    Upload/overschrijf index.html op valuttaci.com (en/of je repo als die automatisch deployt) en ververs met Cmd+Shift+R / Ctrl+Shift+R.
+
+Als je wilt, kan ik de schone index.html nog een keer direct hieronder neerzetten of kun je de index.html uit het ZIP-bestand gebruiken.
+
+Daar is het direct zichtbaar! In je screenshot van index.html op GitHub staat precies waarom je site kapot is:
+
+    Regel 1 t/m 43 is gekopieerde chattekst (met o.a. “2. HTML in de <body>”, “Schermafbeelding 2026-12-28 om 21.39.12.jpg” en “Hier is de volledige, dubbelgecontroleerde index.html…”).
+
+    Pas op regel 44 begint het echte bestand met <!DOCTYPE html>.
+
+    Daarnaast staat bovenaan dat het bestand 2332 regels (176 KB) is, terwijl een schone index.html maar ongeveer 30 KB hoort te zijn. Er staat dus waarschijnlijk meerdere keren oude code/tekst onder elkaar geplakt
+    .   
+    Scherm­afbeelding 2026-12-29 om 20.40.37.jpg
+
+Zo los je dit in 30 seconden op
+
+    Klik op het potloodje (Edit) rechtsboven in GitHub bij index.html.
+
+    Klik ergens in de tekst en druk op Cmd+A (Mac) of Ctrl+A (Windows) om alles te selecteren.
+
+    Druk op Backspace zodat het bestand helemaal leeg is.
+
+    Open de schone index.html uit het ZIP-bestand (valuttaci-website-kvk-42268838.zip) dat we eerder maakten, kopieer alleen de inhoud daarvan en plak die in het lege vak op GitHub.
+
+    Controleer even dat regel 1 nu <!DOCTYPE html> is en klik op Commit changes.
+
+Wacht daarna ongeveer 1 minuut tot GitHub Pages is bijgewerkt en ververs valuttaci.com met Cmd+Shift+R / Ctrl+Shift+R. Dan is alle tekst erboven direct weg en staat je site weer helemaal strak.
+
 
 Gemini is AI en kan fouten maken, ook over mensen. Jouw privacy en GeminiOpent in een nieuw venster
-Analyseren
 
 <!DOCTYPE html>
 <html lang="nl" dir="ltr">
