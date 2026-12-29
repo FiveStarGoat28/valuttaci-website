@@ -106,6 +106,7 @@
     nav_legal: "Wet-tor",
     cta_open_app: "Opo App",
     cta_packages: "Pakket",
+    cta_whitelabel: "White-label solutions",
     hero_title: "Moro bun diyitali wrokosani gi wan krin grontapu.",
     hero_sub: "Valuttaci e meki software, blockchain-ondrosuku èn app di abi wan fasti prijs.",
     check_label: "INTERAX MANTA · ESI WALLET- ÈN NETWERK-LUKU",
@@ -129,9 +130,10 @@
     p3_desc: "Stapu fu hori buwisi èn Bitcoin bigin 1 jan 2027.",
     p3_btn: "Luku pasi-plan",
     cta_title: "Yu de klari fu bigin nanga Valuttaci?",
-    cta_desc: "Luku den pakket fu Valuttaci Studio noso seni wan boskopu wantronso.",
+    cta_desc: "Luku den pakket fu Valuttaci Studio, white-label solutions noso seni wan boskopu wantronso.",
     cta_prices: "Prijs €550 (~$600) – €9.500+",
     cta_contact: "Seni kontakti",
+    footer_kvk: "KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties & analyse-tools",
     sr_banner: "Yu e leisi a website disi na ini Sranantongo."
   };
 
@@ -220,6 +222,9 @@
       } else if (lang === "sr") {
         triggerFlag.src = "https://flagcdn.com/w40/sr.png";
         triggerLabel.textContent = "SR";
+      } else if (lang === "en") {
+        triggerFlag.src = "https://flagcdn.com/w40/gb.png";
+        triggerLabel.textContent = "EN";
       } else {
         triggerFlag.src = "https://flagcdn.com/w40/nl.png";
         triggerLabel.textContent = "Talen";
@@ -237,6 +242,10 @@
       applySrRag(true);
       syncSwitcherUi("sr", "");
       if (document.cookie.includes("googtrans=")) location.reload();
+    } else if (lang === "en") {
+      applySrRag(false);
+      syncSwitcherUi("en", "en");
+      applyGoogleTranslate("en");
     } else {
       applySrRag(false);
       syncSwitcherUi("nl", "");
@@ -290,7 +299,7 @@
       syncSwitcherUi("sr", "");
     } else {
       applySrRag(false);
-      syncSwitcherUi("nl", savedGt);
+      syncSwitcherUi(savedLang, savedGt);
     }
 
     const trigger = document.getElementById("gt-trigger");
