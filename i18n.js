@@ -130,7 +130,7 @@
     c1_desc: "Luku netwerk èn keti na tapu EVM, Sui, Solana nanga Tron sondro fu meki wan account.",
     c2_title: "Krin Data",
     c2_desc: "A e wroko nanga openbari blockchain-data sondro kibri kostu noso abonnement.",
-    odo_transparantie: "“Sani di krin, no abi fu kibri.”",
+    odo_transparantie: "“Sani di krin no abi fu kibri.”",
     odo_transparantie_nl: "Wat zuiver of eerlijk is, hoeft zich niet te verstoppen.",
     c3_title: "Esi Kontrole",
     c3_desc: "SHA-256 tapu PDF-rapport nanga QR-kontrole fu abi wan krin verslag.",
@@ -211,6 +211,8 @@
     cta_contact: "Seni kontakti",
     footer_kvk: "KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties & analyse-tools",
     footer_risk: "AFM / MiCAR Warskow: Valuttaci nanga Interax Manta e gi soso informatie nanga ondrosuku-software na tapu openbari blockchain-data — no wan moni-advies, beleggingsadvies noso vergunning-plichtigi cryptodienst.",
+    yt_strip_sub: "Wat krin de, no abi fu kibri.",
+    yt_strip_cta: "Luku kanaal & 11s intro-video",
     sr_banner: "Yu e leisi a website disi na ini Sranantongo (spelling 1986)."
   };
 
@@ -244,7 +246,7 @@
         return;
       }
       if (key === "odo_transparantie") {
-        el.innerHTML = `“Sani di krin, no abi fu kibri.”<span class="odo-translation">${SR_RAG_DICT.odo_transparantie_nl}</span>`;
+        el.innerHTML = `“Sani di krin no abi fu kibri.”<span class="odo-translation">${SR_RAG_DICT.odo_transparantie_nl}</span>`;
       } else if (SR_RAG_DICT[key]) {
         el.textContent = SR_RAG_DICT[key];
       }
