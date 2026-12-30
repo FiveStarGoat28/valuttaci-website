@@ -14,6 +14,20 @@
     ca: "es", eu: "es", gl: "es"
   };
 
+  // Google Translate verwacht voor Hebreeuws de code "iw" in plaats van "he"
+  const GT_CODE_MAP = {
+    he: "iw"
+  };
+  const RTL_LANGS = new Set(["he", "iw", "ar", "fa", "ur"]);
+
+  function toGtCode(code) {
+    return GT_CODE_MAP[code] || code;
+  }
+
+  function applyDirection(code) {
+    document.documentElement.dir = RTL_LANGS.has(code) ? "rtl" : "ltr";
+  }
+
   const GT_LANGUAGES = [
     { code: "nl", label: "Nederlands" },
     { code: "en", label: "English" },
@@ -147,7 +161,8 @@
   }
 
   function setGoogTransCookie(targetLang) {
-    const val = targetLang && targetLang !== "nl" ? `/nl/${targetLang}` : "";
+    const gtLang = toGtCode(targetLang);
+    const val = gtLang && gtLang !== "nl" ? `/nl/${gtLang}` : "";
     const domain = location.hostname;
     if (!val) {
       document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
@@ -194,15 +209,18 @@
       setGoogTransCookie("nl");
       localStorage.removeItem("valuttaci_gt_lang");
       activeGtCode = "";
+      applyDirection("nl");
       if (document.cookie.includes("googtrans=")) location.reload();
       return;
     }
+    const gtCode = toGtCode(code);
     activeGtCode = code;
     localStorage.setItem("valuttaci_gt_lang", code);
+    applyDirection(code);
     setGoogTransCookie(code);
     const combo = document.querySelector(".goog-te-combo");
     if (combo) {
-      combo.value = code;
+      combo.value = gtCode;
       combo.dispatchEvent(new Event("change", { bubbles: true }));
     } else {
       location.reload();
@@ -235,6 +253,7 @@
   window.setLanguage = function setLanguage(lang) {
     localStorage.setItem("valuttaci_lang", lang);
     document.documentElement.lang = lang;
+    applyDirection(lang);
     if (lang === "sr") {
       setGoogTransCookie("nl");
       localStorage.removeItem("valuttaci_gt_lang");
@@ -295,9 +314,11 @@
     renderGtOptions();
     if (!savedGt && savedLang === "sr") {
       document.documentElement.lang = "sr";
+      applyDirection("sr");
       applySrRag(true);
       syncSwitcherUi("sr", "");
     } else {
+      applyDirection(savedGt || savedLang);
       applySrRag(false);
       syncSwitcherUi(savedLang, savedGt);
     }
