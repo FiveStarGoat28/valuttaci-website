@@ -80,6 +80,7 @@
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
     .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:12px 0 44px; }
+    .cta-strip > div:last-child { flex-shrink:0; }
     @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
 
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
@@ -135,41 +136,41 @@
     <div class="sr-banner" id="sr-reader-banner" role="status">Yu e leisi a website disi na ini Sranantongo.</div>
     <section class="page-head">
       <span class="tag">INTERAX MANTA · VALUTTACI</span>
-      <h1>Features</h1>
-      <p>Overzicht van de belangrijkste functies binnen Interax Manta en de softwareoplossingen van Valuttaci.</p>
+      <h1 data-i18n="feat_title">Features</h1>
+      <p data-i18n="feat_sub">Overzicht van de belangrijkste functies binnen Interax Manta en de softwareoplossingen van Valuttaci.</p>
     </section>
 
     <section class="grid-2" aria-label="Kernfuncties">
       <article class="card">
         <span class="tag">01 · MULTI-CHAIN</span>
-        <h2>Netwerkdetectie &amp; Scans</h2>
-        <p>Herkenning en ketenoverzicht over EVM-netwerken, Sui, Solana en Tron.</p>
+        <h2 data-i18n="feat_1_title">Netwerkdetectie &amp; Scans</h2>
+        <p data-i18n="feat_1_desc">Herkenning en ketenoverzicht over EVM-netwerken, Sui, Solana en Tron.</p>
       </article>
       <article class="card">
         <span class="tag">02 · INTEGRITEIT</span>
-        <h2>SHA-256 Verzegeling</h2>
-        <p>Vaste hash-controle en QR-verificatie om exports aantoonbaar ongewijzigd te houden.</p>
+        <h2 data-i18n="feat_2_title">SHA-256 Verzegeling</h2>
+        <p data-i18n="feat_2_desc">Vaste hash-controle en QR-verificatie om exports aantoonbaar ongewijzigd te houden.</p>
       </article>
       <article class="card">
         <span class="tag">03 · PRIVACY-FIRST</span>
-        <h2>Lokale Verwerking</h2>
-        <p>Geen centrale dossieropslag; analyse-output blijft op het apparaat van de gebruiker.</p>
+        <h2 data-i18n="feat_3_title">Lokale Verwerking</h2>
+        <p data-i18n="feat_3_desc">Geen centrale dossieropslag; analyse-output blijft op het apparaat van de gebruiker.</p>
       </article>
       <article class="card">
         <span class="tag">04 · RAPPORTERING</span>
-        <h2>Dossiers &amp; Geldstromen</h2>
-        <p>Overzichtelijke PDF-exports, risicolabels en inkomende of uitgaande routes.</p>
+        <h2 data-i18n="feat_4_title">Dossiers &amp; Geldstromen</h2>
+        <p data-i18n="feat_4_desc">Overzichtelijke PDF-exports, risicolabels en inkomende of uitgaande routes.</p>
       </article>
     </section>
 
     <section class="cta-strip">
       <div>
-        <h2 style="margin:0 0 4px">Direct uitproberen?</h2>
-        <p style="color:var(--muted)">Open de scanner in uw browser of bekijk de geplande uitbreidingen op de roadmap.</p>
+        <h2 style="margin:0 0 4px" data-i18n="feat_cta_title">Direct uitproberen?</h2>
+        <p style="color:var(--muted)" data-i18n="feat_cta_desc">Open de scanner in uw browser of bekijk de geplande uitbreidingen op de roadmap.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="roadmap.html" class="btn btn-s">Bekijk roadmap</a>
-        <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p">Open Web App</a>
+        <a href="roadmap.html" class="btn btn-s" data-i18n="feat_cta_roadmap">Bekijk roadmap</a>
+        <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p" data-i18n="feat_cta_app">Open Web App</a>
       </div>
     </section>
   </main>
