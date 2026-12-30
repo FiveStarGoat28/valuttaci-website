@@ -79,6 +79,7 @@
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
     .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:12px 0 44px; }
+    .cta-strip > div:last-child { flex-shrink:0; }
     @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
 
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
@@ -134,36 +135,36 @@
     <div class="sr-banner" id="sr-reader-banner" role="status">Yu e leisi a website disi na ini Sranantongo.</div>
     <section class="page-head">
       <span class="tag">INTERAX MANTA · VALUTTACI</span>
-      <h1>Roadmap</h1>
-      <p>Geplande uitbreidingen voor Interax Manta en de bredere softwarelijn van Valuttaci.</p>
+      <h1 data-i18n="road_title">Roadmap</h1>
+      <p data-i18n="road_sub">Geplande uitbreidingen voor Interax Manta en de bredere softwarelijn van Valuttaci.</p>
     </section>
 
     <section class="list" aria-label="Fasen">
       <article class="card">
-        <span class="tag">Q4 2026 · GEREED</span>
-        <h2>Multi-Chain Basis &amp; SHA-256 Exports</h2>
-        <p>Release op Google Play, netwerkdetectie, dossierkoppeling en voorbeeld-PDF.</p>
+        <span class="tag" data-i18n="road_1_tag">Q4 2026 · GEREED</span>
+        <h2 data-i18n="road_1_title">Multi-Chain Basis &amp; SHA-256 Exports</h2>
+        <p data-i18n="road_1_desc">Release op Google Play, netwerkdetectie, dossierkoppeling en voorbeeld-PDF.</p>
       </article>
       <article class="card">
-        <span class="tag">1 JAN 2027 · GEPLAND</span>
-        <h2>Bitcoin (UTXO) Ondersteuning</h2>
-        <p>Voorbereiding van Bitcoin-forensische checks naast bestaande EVM-, Sui-, Solana- en Tron-ondersteuning.</p>
+        <span class="tag" data-i18n="road_2_tag">1 JAN 2027 · GEPLAND</span>
+        <h2 data-i18n="road_2_title">Bitcoin (UTXO) Ondersteuning</h2>
+        <p data-i18n="road_2_desc">Voorbereiding van Bitcoin-forensische checks naast bestaande EVM-, Sui-, Solana- en Tron-ondersteuning.</p>
       </article>
       <article class="card">
-        <span class="tag">2027+ · UITBREIDING</span>
-        <h2>Bredere Software &amp; Workflow-Tools</h2>
-        <p>Verdere modulaire tooling, rapportage-templates en governance-ondersteuning onder SBI 62100.</p>
+        <span class="tag" data-i18n="road_3_tag">2027+ · UITBREIDING</span>
+        <h2 data-i18n="road_3_title">Bredere Software &amp; Workflow-Tools</h2>
+        <p data-i18n="road_3_desc">Verdere modulaire tooling, rapportage-templates en governance-ondersteuning onder SBI 62100.</p>
       </article>
     </section>
 
     <section class="cta-strip">
       <div>
-        <h2 style="margin:0 0 4px">Vragen over de planning of maatwerk?</h2>
-        <p style="color:var(--muted)">Bekijk de vaste-prijs pakketten van Valuttaci Studio of neem direct contact op.</p>
+        <h2 style="margin:0 0 4px" data-i18n="road_cta_title">Vragen over de planning of maatwerk?</h2>
+        <p style="color:var(--muted)" data-i18n="road_cta_desc">Bekijk de vaste-prijs pakketten van Valuttaci Studio of neem direct contact op.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="prijzen.html" class="btn btn-s">Prijzen (€550–€9.500+)</a>
-        <a href="contact.html" class="btn btn-p">Neem contact op</a>
+        <a href="prijzen.html" class="btn btn-s" data-i18n="cta_prices">Prijzen (€550–€9.500+)</a>
+        <a href="contact.html" class="btn btn-p" data-i18n="cta_contact">Neem contact op</a>
       </div>
     </section>
   </main>
