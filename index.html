@@ -114,8 +114,18 @@
     .preview-body { padding:18px; display:flex; flex-direction:column; gap:8px; flex:1; }
     .preview-body p { color:var(--muted); font-size:.88rem; flex:1; }
     .about-card { margin-bottom:28px; }
-    .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:28px 0 44px; }
+    .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:28px 0 22px; }
     @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
+
+    .valuttaci-youtube-strip { background:rgba(12,19,34,.85); border:1px solid var(--border); border-radius:16px; padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; margin:0 0 44px; }
+    .valuttaci-youtube-strip .quote-main { font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:4px; }
+    .valuttaci-youtube-strip .quote-sub { font-size:.9rem; color:var(--muted); }
+    .yt-card-link { display:inline-flex; align-items:center; gap:12px; padding:12px 18px; border-radius:12px; background:rgba(15,23,42,.92); border:1px solid rgba(34,211,238,.35); color:var(--text); transition:border-color .15s ease, background .15s ease; }
+    .yt-card-link:hover { border-color:var(--cyan); background:rgba(34,211,238,.12); }
+    .yt-play-badge { display:inline-flex; align-items:center; justify-content:center; width:34px; height:24px; border-radius:6px; background:#ff0000; color:#fff; font-size:.82rem; line-height:1; }
+    .yt-card-text { display:flex; flex-direction:column; text-align:left; }
+    .yt-card-text strong { font-size:.92rem; color:#fff; }
+    .yt-card-text span { font-size:.78rem; color:var(--muted); }
   </style>
 </head>
 <body>
@@ -194,7 +204,7 @@
     <div class="wrap">
       <section class="grid-3" aria-label="Kernwaarden">
         <article class="card"><span class="tag">01</span><h2 data-i18n="c1_title">Real-time Analyse</h2><p data-i18n="c1_desc">Directe netwerkdetectie en ketenoverzicht over EVM, Sui, Solana en Tron zonder accountplicht.</p></article>
-        <article class="card"><span class="tag">02</span><h2 data-i18n="c2_title">Transparante Data</h2><p data-i18n="c2_desc">Gebouwd op publieke blockchaindata met duidelijke scope-uitleg en zonder verborgen abonnementen.</p><p class="odo-line" data-i18n="odo_transparantie" translate="no">“Sani di krin, no abi fu kibri.”<span class="odo-translation">Wat zuiver of eerlijk is, hoeft zich niet te verstoppen.</span></p></article>
+        <article class="card"><span class="tag">02</span><h2 data-i18n="c2_title">Transparante Data</h2><p data-i18n="c2_desc">Gebouwd op publieke blockchaindata met duidelijke scope-uitleg en zonder verborgen abonnementen.</p><p class="odo-line" data-i18n="odo_transparantie" translate="no">“Sani di krin no abi fu kibri.”<span class="odo-translation">Wat zuiver of eerlijk is, hoeft zich niet te verstoppen.</span></p></article>
         <article class="card"><span class="tag">03</span><h2 data-i18n="c3_title">Snelle Verificatie</h2><p data-i18n="c3_desc">SHA-256 verzegelde dossier-exports en QR-controle voor overzichtelijke rapportage.</p></article>
       </section>
 
@@ -215,6 +225,20 @@
         <div><h2 style="margin:0 0 4px" data-i18n="cta_title">Klaar om te starten met Valuttaci?</h2><p style="color:var(--muted)" data-i18n="cta_desc">Bekijk de vaste-prijs pakketten van Valuttaci Studio of neem direct contact op.</p></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="prijzen.html" class="btn btn-s" data-i18n="cta_prices">Prijzen (€550–€9.500+)</a><a href="contact.html" class="btn btn-p" data-i18n="cta_contact">Neem contact op</a></div>
       </section>
+
+      <div class="valuttaci-youtube-strip" aria-label="Valuttaci motto en YouTube-kanaal">
+        <div>
+          <p class="quote-main" translate="no">“Sani di krin no abi fu kibri.”</p>
+          <p class="quote-sub">What is clean has nothing to hide.</p>
+        </div>
+        <a href="https://www.youtube.com/@Valuttaci" target="_blank" rel="noopener noreferrer" class="yt-card-link">
+          <span class="yt-play-badge" aria-hidden="true">▶</span>
+          <span class="yt-card-text">
+            <strong>YouTube @Valuttaci</strong>
+            <span>Bekijk kanaal &amp; 11s intro-video</span>
+          </span>
+        </a>
+      </div>
     </div>
   </main>
 
@@ -243,7 +267,7 @@
           <h3 data-i18n="nav_legal">Juridisch</h3>
           <div class="flinks">
             <a href="juridisch.html#privacy">Privacyverklaring (lokaal)</a>
-            <a href="https://interaxmanta.com/#privacy" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
+            <a href="https://interaxmanta.com/privacy.html" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
             <a href="juridisch.html#voorwaarden">Algemene Voorwaarden</a>
             <a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a>
           </div>
