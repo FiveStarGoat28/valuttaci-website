@@ -75,15 +75,33 @@
     @media (min-width:760px) { .tiers { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:10px; }
     .card.featured { border-color:var(--cyan); box-shadow:0 0 0 1px rgba(34,211,238,.25); }
+    .card.legal-highlight { border-color:rgba(245,158,11,.45); background:rgba(12,19,34,.96); }
     .price { font-family:'JetBrains Mono',monospace; font-size:1.45rem; font-weight:700; color:var(--cyan); }
     .card h2 { font-size:1.2rem; }
     .card p { color:var(--muted); font-size:.93rem; flex:1; }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
-    .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:12px 0 44px; }
+    .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:12px 0 32px; }
     .cta-strip > div:last-child { flex-shrink:0; }
     @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
+
+    .framework-section { margin:0 0 44px; display:flex; flex-direction:column; gap:18px; }
+    .framework-grid { display:grid; grid-template-columns:1fr; gap:18px; }
+    @media (min-width:820px) { .framework-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .framework-list { list-style:none; display:flex; flex-direction:column; gap:7px; color:var(--muted); font-size:.9rem; }
+    .framework-list li::before { content:"• "; color:var(--cyan); font-weight:700; }
+    .details-stack { display:flex; flex-direction:column; gap:12px; }
+    details.rule-box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 20px; }
+    details.rule-box[open] { border-color:rgba(34,211,238,.45); }
+    details.rule-box summary { cursor:pointer; font-weight:700; font-size:.98rem; color:var(--text); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    details.rule-box summary::-webkit-details-marker { display:none; }
+    details.rule-box summary::after { content:"+"; font-family:'JetBrains Mono',monospace; color:var(--cyan); font-size:1.1rem; flex-shrink:0; }
+    details.rule-box[open] summary::after { content:"−"; }
+    .rule-body { margin-top:14px; padding-top:14px; border-top:1px solid var(--border); display:grid; gap:10px; color:var(--muted); font-size:.92rem; }
+    .rule-body strong { color:var(--text); }
+    .rule-note { padding:12px 14px; border-radius:10px; background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.28); color:#e2e8f0; font-size:.88rem; }
+    .inline-link { color:var(--cyan); text-decoration:underline; }
 
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
     .fgrid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
@@ -180,6 +198,73 @@
       </article>
     </section>
 
+    <section class="framework-section" aria-label="Werkwijze, kosten en juridische kaders">
+      <div class="framework-grid">
+        <article class="card">
+          <span class="tag">01 · STAPPENPLAN &amp; MIJLPALEN</span>
+          <h2>Betalen per gesteld doel</h2>
+          <ul class="framework-list">
+            <li>Intake &amp; vaste scope-check (wat wel en niet in het pakket zit).</li>
+            <li>Aanname &amp; Mijlpaal 1: akkoord + aanbetaling reserveert bouw- en creditbudget.</li>
+            <li>Demo / MVP &amp; Mijlpaal 2: 1 vaste feedbackronde inbegrepen.</li>
+            <li>Oplevering &amp; overdracht: restant vóór of bij definitieve sleuteloverdracht.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">02 · NAZORG, CREDITS &amp; EIGEN KOSTEN</span>
+          <h2>Geen verborgen verbruik</h2>
+          <ul class="framework-list">
+            <li>14–30 dagen buggarantie op eigen opleverwerk; daarna strippenkaart of uurloon.</li>
+            <li>AI-regeneraties en extra wensen vallen onder uurloon + creditpot.</li>
+            <li>Klant draagt zelf eigen Google Play Console, Apple, domein, hosting, API’s en RPC’s.</li>
+            <li>Verplichte jaarlijkse OS-/API-updates van stores vallen onder nazorg.</li>
+          </ul>
+        </article>
+        <article class="card legal-highlight">
+          <span class="tag" style="color:#fbbf24">03 · JURIDISCH, AVG &amp; DISCLAIMER</span>
+          <h2>Kaders &amp; verantwoordelijkheid</h2>
+          <ul class="framework-list">
+            <li>Algemene Voorwaarden regelen scope, acceptatie en aansprakelijkheid.</li>
+            <li>AVG / Privacy-by-Design: geen onnodige accountplicht of centrale opslag.</li>
+            <li>Geen plaatsing van klant-apps op de eigen Google Play Console van Valuttaci.</li>
+            <li>AFM / MiCAR: analytische software, geen financieel of beleggingsadvies.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="details-stack">
+        <details class="rule-box">
+          <summary>Volledig stappenplan (Stap 1 t/m 7) &amp; pauzeregels bij vertraging</summary>
+          <div class="rule-body">
+            <p><strong>1. Intake:</strong> Korte vragenlijst, chains/talen en schriftelijk vastleggen wat binnen en buiten scope valt.</p>
+            <p><strong>2. Eigen accounts:</strong> Klant opent en betaalt eigen store-accounts, domeinen, hosting, databases, Stripe-kosten en API’s.</p>
+            <p><strong>3. Aanname &amp; Mijlpaal 1:</strong> Na betaling van Mijlpaal 1 start de bouw en creditreservering.</p>
+            <p><strong>4. Demo &amp; Mijlpaal 2:</strong> Klikbare testbuild + 1 gebundelde feedbackronde. Extra rondes = apart uurloon en credits.</p>
+            <p><strong>5. Testgroep (stores):</strong> Eigen vriendengroep of externe testdienst (sterk advies: <strong>PrimeTestLab</strong>, op kosten van de klant).</p>
+            <p><strong>6. Oplevering &amp; overdracht:</strong> Acceptatie, restantbetaling en overdracht van repository/export en sleutels.</p>
+            <p><strong>7. Nazorg:</strong> 14–30 dagen buggarantie; daarna strippenkaart, los uurloon of maandelijkse nazorg.</p>
+            <div class="rule-note"><strong>Klok op pauze:</strong> Blijft feedback, input of Console-toegang langer dan 5 werkdagen liggen, dan schuift de opleverdatum 1-op-1 mee. Reeds behaalde mijlpalen blijven staan.</div>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>Mobiele apps, testgroep (vrienden / PrimeTestLab) &amp; store-afkeuring</summary>
+          <div class="rule-body">
+            <p><strong>Eigen Console:</strong> Apps worden overgedragen naar de eigen Google Play Console of Apple-omgeving van de klant, zodat juridische en financiële verantwoordelijkheid daar blijft.</p>
+            <p><strong>Testperiode:</strong> Wachttijden op testers of externe diensten zoals PrimeTestLab vallen buiten de bouwtijd van de ontwerper.</p>
+            <p><strong>Geen garantie op store-goedkeuring:</strong> Afkeuring door beleid, content of bedrijfsmodel van de klant valt buiten gratis herstel.</p>
+          </div>
+        </details>
+
+        <details class="rule-box">
+          <summary>AVG, Algemene Voorwaarden &amp; Disclaimer (volledige documenten)</summary>
+          <div class="rule-body">
+            <p>De volledige tekst en ankers staan op <a href="juridisch.html" class="inline-link">juridisch.html</a> (<a href="juridisch.html#voorwaarden" class="inline-link">Algemene Voorwaarden</a>, <a href="juridisch.html#privacy" class="inline-link">Privacyverklaring</a> en <a href="juridisch.html#disclaimer" class="inline-link">Disclaimer &amp; AFM/MiCAR</a>) en op <a href="https://interaxmanta.com/privacy.html" target="_blank" rel="noopener" class="inline-link">interaxmanta.com/privacy.html</a>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section class="cta-strip">
       <div>
         <h2 style="margin:0 0 4px" data-i18n="price_cta_title">Offerte of white-label op maat?</h2>
@@ -217,7 +302,7 @@
           <h3 data-i18n="nav_legal">Juridisch</h3>
           <div class="flinks">
             <a href="juridisch.html#privacy">Privacyverklaring (lokaal)</a>
-            <a href="https://interaxmanta.com/#privacy" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
+            <a href="https://interaxmanta.com/privacy.html" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
             <a href="juridisch.html#voorwaarden">Algemene Voorwaarden</a>
             <a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a>
           </div>
