@@ -79,6 +79,12 @@
     .form-grid { display:grid; grid-template-columns:1fr; gap:14px; }
     .form-grid label { display:flex; flex-direction:column; gap:6px; font-size:.88rem; font-weight:600; color:var(--text); }
     .form-grid input, .form-grid textarea, .form-grid select { background:#050911; border:1px solid var(--border); border-radius:10px; padding:11px 14px; color:var(--text); font-family:inherit; font-size:.92rem; }
+    .intake-box { background:#050911; border:1px solid rgba(34,211,238,.28); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .intake-box legend { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--cyan); font-weight:700; letter-spacing:.06em; padding:0 6px; }
+    .check-row { display:flex !important; flex-direction:row !important; gap:10px; align-items:flex-start; cursor:pointer; font-size:.86rem !important; font-weight:400 !important; color:var(--muted) !important; line-height:1.5; }
+    .check-row input[type="checkbox"] { width:16px; height:16px; margin-top:3px; flex-shrink:0; accent-color:var(--cyan); cursor:pointer; }
+    .check-row strong { color:var(--text); }
+    .inline-link { color:var(--cyan); text-decoration:underline; }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; cursor:pointer; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
@@ -153,7 +159,7 @@
       <article class="card">
         <span class="tag">AANVRAAG</span>
         <h2>Stuur een bericht</h2>
-        <form id="contact-form" class="form-grid" action="mailto:info@valuttaci.com" method="post" enctype="text/plain">
+        <form id="contact-form" class="form-grid" action="mailto:info@valuttaci.com" method="get">
           <label>Onderwerp / Pakket
             <select id="tier-select" name="Onderwerp">
               <option value="Algemene vraag">Algemene vraag</option>
@@ -166,11 +172,36 @@
             </select>
           </label>
           <label>Uw e-mailadres
-            <input type="email" name="Email" placeholder="naam@voorbeeld.nl" required>
+            <input type="email" id="contact-email" name="Email" placeholder="naam@voorbeeld.nl" required>
           </label>
           <label>Bericht
-            <textarea name="Bericht" rows="4" placeholder="Korte toelichting op uw aanvraag..." required></textarea>
+            <textarea id="contact-message" name="Bericht" rows="4" placeholder="Korte toelichting op uw aanvraag..." required></textarea>
           </label>
+
+          <fieldset class="intake-box">
+            <legend>INTAKE-CHECKLIST · GEEN VERRASSINGEN</legend>
+            <label class="check-row">
+              <input type="checkbox" id="chk-costs" name="Akkoord_Eigen_Kosten" required>
+              <span><strong>Eigen accounts &amp; kosten:</strong> Ik open en betaal zelf mijn eigen Google Play Console / Apple-account, domein, hosting, API’s, RPC’s, database en Stripe-kosten (nooit op de console van Valuttaci).</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-milestones" name="Akkoord_Mijlpalen_Credits" required>
+              <span><strong>Mijlpalen &amp; credits:</strong> Ik betaal per gesteld doel. De vaste pakketprijs bevat de afgesproken bouw en 1 feedbackronde; extra rondes, herbouw of AI-credits vallen onder uurloon + creditpot.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-testing" name="Akkoord_Testgroep" required>
+              <span><strong>Testgroep (stores):</strong> Ik regel zelf een testgroep (eigen vrienden of een externe dienst zoals <strong>PrimeTestLab</strong>, op eigen kosten). Wachttijden en store-afkeuring door klantcontent vallen buiten gratis herstel.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-pause" name="Akkoord_Pauze_Nazorg" required>
+              <span><strong>Pauzeklok &amp; nazorg:</strong> Als input of feedback &gt; 5 werkdagen stil ligt, schuift de opleverdatum mee. Na 14–30 dagen buggarantie gelden strippenkaart, uurloon of maandelijkse nazorg (incl. jaarlijkse OS-/API-updates).</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-legal" name="Akkoord_Juridisch_AVG" required>
+              <span><strong>Juridisch, AVG &amp; disclaimer:</strong> Ik ga akkoord met de <a href="juridisch.html#voorwaarden" class="inline-link">Algemene Voorwaarden</a>, <a href="juridisch.html#privacy" class="inline-link">Privacyverklaring</a> en <a href="juridisch.html#disclaimer" class="inline-link">AFM/MiCAR-disclaimer</a>.</span>
+            </label>
+          </fieldset>
+
           <button type="submit" class="btn btn-p">Open e-mailbericht</button>
         </form>
       </article>
@@ -202,7 +233,7 @@
           <h3 data-i18n="nav_legal">Juridisch</h3>
           <div class="flinks">
             <a href="juridisch.html#privacy">Privacyverklaring (lokaal)</a>
-            <a href="https://interaxmanta.com/#privacy" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
+            <a href="https://interaxmanta.com/privacy.html" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
             <a href="juridisch.html#voorwaarden">Algemene Voorwaarden</a>
             <a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a>
           </div>
@@ -241,6 +272,33 @@
           whitelabel: "White-label solutions"
         };
         if (map[tier]) tierSelect.value = map[tier];
+      }
+
+      const contactForm = document.getElementById("contact-form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!contactForm.reportValidity()) return;
+          const subject = tierSelect ? tierSelect.value : "Aanvraag";
+          const email = document.getElementById("contact-email")?.value.trim() || "";
+          const message = document.getElementById("contact-message")?.value.trim() || "";
+          const body = [
+            "Onderwerp / Pakket: " + subject,
+            "E-mailadres klant: " + email,
+            "",
+            "Bericht:",
+            message,
+            "",
+            "Intake-checklist akkoord:",
+            "- Eigen accounts & kosten (geen eigen Console van Valuttaci)",
+            "- Mijlpalen, feedbackronde & credits/uurloon",
+            "- Testgroep (vrienden of PrimeTestLab op eigen kosten)",
+            "- Pauzeklok (>5 werkdagen) & nazorg",
+            "- Algemene Voorwaarden, AVG/Privacy & AFM/MiCAR-disclaimer"
+          ].join("\n");
+          const mailtoUrl = "mailto:info@valuttaci.com?subject=" + encodeURIComponent("Aanvraag Valuttaci: " + subject) + "&body=" + encodeURIComponent(body);
+          window.location.href = mailtoUrl;
+        });
       }
 
       const canvas = document.getElementById("bg-net");
