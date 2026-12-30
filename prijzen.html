@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Valuttaci</title>
-  <meta name="description" content="Neem contact op met Valuttaci (KvK 42268838, SBI 62100) voor softwareontwikkeling, maatwerk, white-label solutions en support voor Interax Manta.">
+  <title>Prijzen — Valuttaci Studio</title>
+  <meta name="description" content="Vaste-prijs pakketten van Valuttaci Studio (Brons, Silver, Goud, Platina en Diamant) onder KvK 42268838, SBI 62100.">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -71,14 +71,19 @@
     .page-head h1 { font-size:clamp(2rem,4.5vw,2.9rem); font-weight:800; line-height:1.15; margin-bottom:10px; }
     .page-head p { color:var(--muted); max-width:740px; font-size:1.02rem; }
     .tag { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--cyan); font-weight:700; letter-spacing:.06em; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-    .card h2 { font-size:1.2rem; color:var(--cyan); }
-    .card p { color:var(--muted); font-size:.94rem; }
-    .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
-    @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .tiers { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
+    @media (min-width:760px) { .tiers { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+    .card.featured { border-color:var(--cyan); box-shadow:0 0 0 1px rgba(34,211,238,.25); }
+    .price { font-family:'JetBrains Mono',monospace; font-size:1.45rem; font-weight:700; color:var(--cyan); }
+    .card h2 { font-size:1.2rem; }
+    .card p { color:var(--muted); font-size:.93rem; flex:1; }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+    .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:12px 0 44px; }
+    .cta-strip > div:last-child { flex-shrink:0; }
+    @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
 
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
     .fgrid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
@@ -103,8 +108,8 @@
         <a href="index.html" data-i18n="nav_home">Home</a>
         <a href="features.html" data-i18n="nav_features">Features</a>
         <a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a>
-        <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
-        <a href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a>
+        <a href="prijzen.html" aria-current="page" data-i18n="nav_pricing">Prijzen</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
         <div class="nav-cta">
@@ -132,31 +137,58 @@
   <main id="main-content" class="wrap">
     <div class="sr-banner" id="sr-reader-banner" role="status">Yu e leisi a website disi na ini Sranantongo.</div>
     <section class="page-head">
-      <span class="tag" data-i18n="contact_tag">VALUTTACI · CONTACT</span>
-      <h1 data-i18n="contact_title">Neem contact op</h1>
-      <p data-i18n="contact_sub">Voor zakelijke aanvragen, pakketten van Valuttaci Studio, white-label solutions of technische support voor Interax Manta.</p>
+      <span class="tag" data-i18n="price_tag">VALUTTACI STUDIO · VASTE PRIJS</span>
+      <h1 data-i18n="price_title">Prijzen &amp; Pakketten</h1>
+      <p data-i18n="price_sub">Transparante vaste-prijs trajecten voor websites, webapps, mobiele software en white-label solutions zonder verborgen abonnementen.</p>
     </section>
 
-    <section class="grid-2" aria-label="Contactkanalen">
+    <section class="tiers" aria-label="Pakketten">
       <article class="card">
-        <h2 data-i18n="contact_biz_title">Zakelijk &amp; Valuttaci Studio</h2>
-        <p data-i18n="contact_biz_desc">Offertes, maatwerk, samenwerkingen en white-label trajecten.</p>
-        <p><strong data-i18n="contact_email_label">E-mail:</strong> <a href="mailto:info@valuttaci.com" style="color:var(--cyan);text-decoration:underline;">info@valuttaci.com</a></p>
-        <div><a href="mailto:info@valuttaci.com" class="btn btn-p" data-i18n="contact_biz_btn">Mail zakelijk</a></div>
+        <span class="tag">TIER 01</span>
+        <h2 data-i18n="price_bronze_title">Brons</h2>
+        <div class="price">€550</div>
+        <p data-i18n="price_bronze_desc">Compacte landingspagina of basis-website met heldere structuur en snelle oplevering.</p>
+        <a href="contact.html" class="btn btn-s" data-i18n="price_btn_request">Aanvragen</a>
       </article>
       <article class="card">
-        <h2 data-i18n="contact_sup_title">Support Interax Manta</h2>
-        <p data-i18n="contact_sup_desc">Vragen over de mobiele app, webscanner of dossier-exports.</p>
-        <p><strong data-i18n="contact_email_label">E-mail:</strong> <a href="mailto:support@interaxmanta.com" style="color:var(--cyan);text-decoration:underline;">support@interaxmanta.com</a></p>
-        <div><a href="mailto:support@interaxmanta.com" class="btn btn-s" data-i18n="contact_sup_btn">Mail support</a></div>
+        <span class="tag">TIER 02</span>
+        <h2 data-i18n="price_silver_title">Silver</h2>
+        <div class="price">€1.250</div>
+        <p data-i18n="price_silver_desc">Meertalige website met sectie-opbouw, contactflow en basis-integraties.</p>
+        <a href="contact.html" class="btn btn-s" data-i18n="price_btn_request">Aanvragen</a>
+      </article>
+      <article class="card featured">
+        <span class="tag" data-i18n="price_gold_tag">TIER 03 · POPULAIR</span>
+        <h2 data-i18n="price_gold_title">Goud</h2>
+        <div class="price">€2.650</div>
+        <p data-i18n="price_gold_desc">Uitgebreide webapplicatie of portal met maatwerk-componenten en exportfuncties.</p>
+        <a href="contact.html" class="btn btn-p" data-i18n="price_btn_request">Aanvragen</a>
+      </article>
+      <article class="card">
+        <span class="tag">TIER 04</span>
+        <h2 data-i18n="price_platinum_title">Platina</h2>
+        <div class="price">€5.200</div>
+        <p data-i18n="price_platinum_desc">Mobiele &amp; web-architectuur met koppelingen, rapportages en privacy-first opzet.</p>
+        <a href="contact.html" class="btn btn-s" data-i18n="price_btn_request">Aanvragen</a>
+      </article>
+      <article class="card">
+        <span class="tag" data-i18n="price_diamond_tag">TIER 05 · ENTERPRISE</span>
+        <h2 data-i18n="price_diamond_title">Diamant</h2>
+        <div class="price">€9.500+</div>
+        <p data-i18n="price_diamond_desc">White-label solutions, multi-chain tools of maatwerk-platforms op schaal.</p>
+        <a href="contact.html" class="btn btn-s" data-i18n="price_btn_contact">Bespreken</a>
       </article>
     </section>
 
-    <section class="card">
-      <h2 data-i18n="contact_reg_title">Vestigings- &amp; registratiegegevens</h2>
-      <p data-i18n="contact_reg_names">Valuttaci (Handelsnamen: Valuttaci · Interax Manta)</p>
-      <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
-      <p data-i18n="footer_kvk">KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
+    <section class="cta-strip">
+      <div>
+        <h2 style="margin:0 0 4px" data-i18n="price_cta_title">Offerte of white-label op maat?</h2>
+        <p style="color:var(--muted)" data-i18n="price_cta_desc">Neem contact op via info@valuttaci.com met je gewenste scope en planning.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="features.html" class="btn btn-s" data-i18n="price_cta_features">Bekijk features</a>
+        <a href="contact.html" class="btn btn-p" data-i18n="cta_contact">Neem contact op</a>
+      </div>
     </section>
   </main>
 
@@ -166,7 +198,7 @@
         <div class="fcol">
           <h3>Valuttaci</h3>
           <p>Handelsnamen: Valuttaci · Interax Manta</p>
-          <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
+          <p translate="no">George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
           <p data-i18n="footer_kvk">KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
           <p>Zakelijk: <a href="mailto:info@valuttaci.com">info@valuttaci.com</a> · Support: <a href="mailto:support@interaxmanta.com">support@interaxmanta.com</a></p>
         </div>
