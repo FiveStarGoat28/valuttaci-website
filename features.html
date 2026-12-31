@@ -76,6 +76,8 @@
     .card p { color:var(--muted); font-size:.94rem; }
     .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
     @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .rules-list { color:var(--muted); font-size:.94rem; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+    .rules-list strong { color:var(--text); }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
@@ -107,6 +109,7 @@
         <a href="features.html" aria-current="page" data-i18n="nav_features">Features</a>
         <a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a>
         <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
+        <a href="agenda.html" data-i18n="nav_agenda">Agenda</a>
         <a href="contact.html" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
@@ -144,7 +147,7 @@
       <article class="card">
         <span class="tag">01 · MULTI-CHAIN</span>
         <h2 data-i18n="feat_1_title">Netwerkdetectie &amp; Scans</h2>
-        <p data-i18n="feat_1_desc">Herkenning en ketenoverzicht over EVM-netwerken, Sui, Solana en Tron.</p>
+        <p data-i18n="feat_1_desc">Herkenning en ketenoverzicht over Bitcoin (BTC), EVM-netwerken, Sui, Solana en Tron.</p>
       </article>
       <article class="card">
         <span class="tag">02 · INTEGRITEIT</span>
@@ -163,10 +166,27 @@
       </article>
     </section>
 
+    <section id="core-principles" class="card" aria-label="Valuttaci Core Principles" style="margin-bottom:28px;">
+      <span class="tag">CORE PRINCIPLES · INTERAX ENGINE</span>
+      <h2>V-A-L-U-T-T-A-C-I — De 9 kernwaarden</h2>
+      <p>De 9 kernwaarden van Valuttaci vormen samen de naam <strong>V-A-L-U-T-T-A-C-I</strong> en liggen aan de basis van hoe de INTERAX-engine complexe wallet-activiteiten over 29 blockchains (inclusief Bitcoin) binnen seconden omzet in forensische rapporten.</p>
+      <ul class="rules-list">
+        <li><strong>V — Value (Waarde):</strong> directe praktische inzichten zonder onnodige drempels.</li>
+        <li><strong>A — Architecture (Architectuur):</strong> opgebouwd voor multi-chain analyse en lokale verwerking.</li>
+        <li><strong>L — Logic (Logica):</strong> heldere keten- en hop-opbouw in plaats van ruis.</li>
+        <li><strong>U — Utility (Bruikbaarheid):</strong> bruikbaar voor zowel slachtoffers als onderzoekers.</li>
+        <li><strong>T — Trust (Vertrouwen):</strong> verifieerbare uitkomsten zonder verborgen abonnementen.</li>
+        <li><strong>T — Transparency (Transparantie):</strong> duidelijke scope, bronnen en beperkingen.</li>
+        <li><strong>A — Accuracy (Nauwkeurigheid):</strong> zorgvuldige koppeling aan publieke blockchaindata.</li>
+        <li><strong>C — Compliance (Naleving van regelgeving):</strong> ingericht met oog op richtlijnen en rapportage.</li>
+        <li><strong>I — Innovation (Innovatie):</strong> snelle tooling die blijft meebewegen met nieuwe netwerken.</li>
+      </ul>
+    </section>
+
     <section class="cta-strip">
       <div>
         <h2 style="margin:0 0 4px" data-i18n="feat_cta_title">Direct uitproberen?</h2>
-        <p style="color:var(--muted)" data-i18n="feat_cta_desc">Open de scanner in uw browser of bekijk de geplande uitbreidingen op de roadmap.</p>
+        <p style="color:var(--muted)" data-i18n="feat_cta_desc">Open de scanner in uw browser of bekijk de uitbreidingen op de roadmap.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a href="roadmap.html" class="btn btn-s" data-i18n="feat_cta_roadmap">Bekijk roadmap</a>
@@ -192,6 +212,7 @@
             <a href="features.html" data-i18n="nav_features">Features</a>
             <a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a>
             <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
+            <a href="agenda.html" data-i18n="nav_agenda">Agenda</a>
             <a href="contact.html" data-i18n="nav_contact">Contact</a>
             <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Website</a>
           </div>
