@@ -25,6 +25,7 @@
       flex-direction:column;
     }
     a { color:inherit; text-decoration:none; }
+    section { scroll-margin-top:84px; }
     .wrap { max-width:1200px; width:100%; margin:0 auto; padding:0 20px; }
 
     /* Header / Navigatie */
@@ -100,6 +101,9 @@
       border:1px solid var(--border);
       border-radius:16px;
       padding:36px 28px;
+    }
+    .shop-container + .shop-container {
+      margin-top:24px;
     }
     .shop-card {
       max-width:760px;
@@ -263,6 +267,30 @@
         <p class="shop-note">
           Directe link: <a href="https://valuttaci.myspreadshop.nl/" target="_blank" rel="noopener">valuttaci.myspreadshop.nl</a>
         </p>
+      </div>
+    </section>
+
+    <section class="shop-container" aria-label="Veelgestelde vragen">
+      <div class="shop-card">
+        <h2>Veelgestelde vragen</h2>
+        <p>
+          Korte antwoorden over bestellen, personaliseren en service via Spreadshop.
+        </p>
+
+        <div class="shop-grid">
+          <div class="shop-item">
+            <strong>Is een account nodig?</strong>
+            <span>Nee, je kunt direct als gast afrekenen met je bezorgadres en e-mailadres voor de bevestiging.</span>
+          </div>
+          <div class="shop-item">
+            <strong>Kan ik items aanpassen?</strong>
+            <span>Ja, kies je maat en beschikbare kleur in de shop; waar actief kun je ontwerpen ook personaliseren.</span>
+          </div>
+          <div class="shop-item">
+            <strong>Verzending &amp; retour</strong>
+            <span>Drukwerk, levering, betaling en retouren lopen volledig via onze drukpartner Spreadshop.</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
