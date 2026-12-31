@@ -76,10 +76,13 @@
     .card p { color:var(--muted); font-size:.94rem; }
     .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
     @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    .principles-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:4px; }
-    .principle-item { background:#050911; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:.88rem; color:var(--muted); }
-    .principle-item .p-key { color:var(--cyan); font-family:'JetBrains Mono',monospace; font-weight:700; }
-    .principle-item strong { color:var(--text); }
+    .principles-grid { display:grid; grid-template-columns:1fr; gap:12px; margin-top:4px; }
+    @media (min-width:640px) { .principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (min-width:860px) { .principles-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .principle-item { background:#050911; border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:.88rem; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
+    .principle-head { display:flex; align-items:center; gap:10px; }
+    .principle-item .p-key { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); color:var(--cyan); font-family:'JetBrains Mono',monospace; font-weight:700; font-size:.9rem; flex-shrink:0; }
+    .principle-item strong { color:var(--text); font-size:.95rem; }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
@@ -172,16 +175,16 @@
       <span class="tag">CORE PRINCIPLES · INTERAX ENGINE</span>
       <h2>V·A·L·U·T·T·A·C·I — De 9 kernwaarden</h2>
       <p>De 9 kernwaarden vormen de basis van <strong>Valuttaci</strong>: hoe de INTERAX-engine wallet-activiteiten over 29 blockchains (inclusief Bitcoin) in seconden vertaalt naar verifieerbare rapporten.</p>
-      <div class="principles-grid">
-        <div class="principle-item"><span class="p-key">V</span> · <strong>Value</strong> — Directe inzichten zonder drempels.</div>
-        <div class="principle-item"><span class="p-key">A</span> · <strong>Architecture</strong> — Multi-chain en lokaal opgebouwd.</div>
-        <div class="principle-item"><span class="p-key">L</span> · <strong>Logic</strong> — Helder keten- en hop-overzicht.</div>
-        <div class="principle-item"><span class="p-key">U</span> · <strong>Utility</strong> — Praktisch voor slachtoffers en teams.</div>
-        <div class="principle-item"><span class="p-key">T</span> · <strong>Trust</strong> — Controleerbaar, geen verborgen abo’s.</div>
-        <div class="principle-item"><span class="p-key">T</span> · <strong>Transparency</strong> — Duidelijke scope en bronnen.</div>
-        <div class="principle-item"><span class="p-key">A</span> · <strong>Accuracy</strong> — Zorgvuldige koppeling aan chaindata.</div>
-        <div class="principle-item"><span class="p-key">C</span> · <strong>Compliance</strong> — Ingericht voor rapportage en beleid.</div>
-        <div class="principle-item"><span class="p-key">I</span> · <strong>Innovation</strong> — Blijft meebewegen met netwerken.</div>
+      <div class="principles-grid" role="list">
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">V</span><strong>Value</strong></div><span>Directe inzichten zonder drempels.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">A</span><strong>Architecture</strong></div><span>Multi-chain en lokaal opgebouwd.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">L</span><strong>Logic</strong></div><span>Helder keten- en hop-overzicht.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">U</span><strong>Utility</strong></div><span>Praktisch voor slachtoffers en teams.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">T</span><strong>Trust</strong></div><span>Controleerbaar, geen verborgen abo’s.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">T</span><strong>Transparency</strong></div><span>Duidelijke scope en bronnen.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">A</span><strong>Accuracy</strong></div><span>Zorgvuldige koppeling aan chaindata.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">C</span><strong>Compliance</strong></div><span>Ingericht voor rapportage en beleid.</span></div>
+        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">I</span><strong>Innovation</strong></div><span>Blijft meebewegen met netwerken.</span></div>
       </div>
     </section>
 
