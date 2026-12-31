@@ -92,33 +92,77 @@
       font-size:1rem;
     }
 
-    /* Spreadshop Container */
+    /* Shop Card */
     .shop-container {
       max-width:1200px;
       margin:0 auto;
       background:var(--card);
       border:1px solid var(--border);
       border-radius:16px;
-      padding:24px;
-      min-height:420px;
+      padding:36px 28px;
+    }
+    .shop-card {
+      max-width:760px;
+      margin:0 auto;
+      text-align:center;
+    }
+    .shop-card h2 {
+      font-size:1.5rem;
+      margin-bottom:10px;
+      color:var(--text);
+    }
+    .shop-card p {
+      color:var(--muted);
+      margin-bottom:24px;
+    }
+    .shop-grid {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+      margin-bottom:28px;
+      text-align:left;
+    }
+    @media (min-width:640px) {
+      .shop-grid { grid-template-columns:repeat(3,1fr); }
+    }
+    .shop-item {
+      background:#060a12;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:16px;
+    }
+    .shop-item strong {
+      display:block;
+      color:var(--text);
+      margin-bottom:4px;
+      font-size:.95rem;
+    }
+    .shop-item span {
+      color:var(--muted);
+      font-size:.85rem;
     }
     .shop-actions {
-      text-align:center;
-      margin-bottom:20px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
     }
     .shop-btn {
       display:inline-block;
       background:var(--cyan);
       color:#060a12;
       font-weight:700;
-      padding:10px 22px;
+      padding:12px 24px;
       border-radius:8px;
-      font-size:.92rem;
+      font-size:.95rem;
     }
-    #myShop {
-      width:100%;
+    .shop-btn:hover { opacity:.92; }
+    .shop-note {
+      margin-top:16px;
+      font-size:.82rem;
+      color:var(--muted);
     }
-    #myShop a {
+    .shop-note a {
       color:var(--cyan);
       text-decoration:underline;
     }
@@ -189,25 +233,37 @@
     </section>
 
     <section class="shop-container" aria-label="Valuttaci Spreadshop">
-      <div class="shop-actions">
-        <a href="https://valuttaci.myspreadshop.nl/" target="_blank" rel="noopener" class="shop-btn">
-          Open shop in nieuw tabblad ↗
-        </a>
-      </div>
+      <div class="shop-card">
+        <h2>Open de officiële Valuttaci Storefront</h2>
+        <p>
+          Voor de beste weergave, volledige kleurkeuze en directe checkout opent onze shop in een eigen venster bij Spreadshop.
+        </p>
 
-      <div id="myShop">
-        <a href="https://valuttaci.myspreadshop.nl/">Bezoek de officiële Valuttaci Merch Shop</a>
-      </div>
+        <div class="shop-grid">
+          <div class="shop-item">
+            <strong>Kleding &amp; Neon Prints</strong>
+            <span>T-shirts en hoodies met het Valuttaci-embleem.</span>
+          </div>
+          <div class="shop-item">
+            <strong>Directe Productie</strong>
+            <span>Gedrukt en verzonden via Spreadshop partner.</span>
+          </div>
+          <div class="shop-item">
+            <strong>Veilige Checkout</strong>
+            <span>Betaling, retour en support via de drukpartner.</span>
+          </div>
+        </div>
 
-      <script>
-        var spread_shop_config = {
-          shopName: 'valuttaci',
-          locale: 'nl_NL',
-          prefix: 'https://shop.spreadshop.nl',
-          baseId: 'myShop'
-        };
-      </script>
-      <script type="text/javascript" src="https://shop.spreadshop.nl/shopfiles/shopclient/shopclient.nocache.js"></script>
+        <div class="shop-actions">
+          <a href="https://valuttaci.myspreadshop.nl/" target="_blank" rel="noopener" class="shop-btn">
+            Ga naar Valuttaci Shop ↗
+          </a>
+        </div>
+
+        <p class="shop-note">
+          Directe link: <a href="https://valuttaci.myspreadshop.nl/" target="_blank" rel="noopener">valuttaci.myspreadshop.nl</a>
+        </p>
+      </div>
     </section>
   </main>
 
