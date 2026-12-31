@@ -76,8 +76,10 @@
     .card p { color:var(--muted); font-size:.94rem; }
     .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
     @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    .rules-list { color:var(--muted); font-size:.94rem; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
-    .rules-list strong { color:var(--text); }
+    .principles-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:4px; }
+    .principle-item { background:#050911; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:.88rem; color:var(--muted); }
+    .principle-item .p-key { color:var(--cyan); font-family:'JetBrains Mono',monospace; font-weight:700; }
+    .principle-item strong { color:var(--text); }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
@@ -168,19 +170,19 @@
 
     <section id="core-principles" class="card" aria-label="Valuttaci Core Principles" style="margin-bottom:28px;">
       <span class="tag">CORE PRINCIPLES · INTERAX ENGINE</span>
-      <h2>V-A-L-U-T-T-A-C-I — De 9 kernwaarden</h2>
-      <p>De 9 kernwaarden van Valuttaci vormen samen de naam <strong>V-A-L-U-T-T-A-C-I</strong> en liggen aan de basis van hoe de INTERAX-engine complexe wallet-activiteiten over 29 blockchains (inclusief Bitcoin) binnen seconden omzet in forensische rapporten.</p>
-      <ul class="rules-list">
-        <li><strong>V — Value (Waarde):</strong> directe praktische inzichten zonder onnodige drempels.</li>
-        <li><strong>A — Architecture (Architectuur):</strong> opgebouwd voor multi-chain analyse en lokale verwerking.</li>
-        <li><strong>L — Logic (Logica):</strong> heldere keten- en hop-opbouw in plaats van ruis.</li>
-        <li><strong>U — Utility (Bruikbaarheid):</strong> bruikbaar voor zowel slachtoffers als onderzoekers.</li>
-        <li><strong>T — Trust (Vertrouwen):</strong> verifieerbare uitkomsten zonder verborgen abonnementen.</li>
-        <li><strong>T — Transparency (Transparantie):</strong> duidelijke scope, bronnen en beperkingen.</li>
-        <li><strong>A — Accuracy (Nauwkeurigheid):</strong> zorgvuldige koppeling aan publieke blockchaindata.</li>
-        <li><strong>C — Compliance (Naleving van regelgeving):</strong> ingericht met oog op richtlijnen en rapportage.</li>
-        <li><strong>I — Innovation (Innovatie):</strong> snelle tooling die blijft meebewegen met nieuwe netwerken.</li>
-      </ul>
+      <h2>V·A·L·U·T·T·A·C·I — De 9 kernwaarden</h2>
+      <p>De 9 kernwaarden vormen de basis van <strong>Valuttaci</strong>: hoe de INTERAX-engine wallet-activiteiten over 29 blockchains (inclusief Bitcoin) in seconden vertaalt naar verifieerbare rapporten.</p>
+      <div class="principles-grid">
+        <div class="principle-item"><span class="p-key">V</span> · <strong>Value</strong> — Directe inzichten zonder drempels.</div>
+        <div class="principle-item"><span class="p-key">A</span> · <strong>Architecture</strong> — Multi-chain en lokaal opgebouwd.</div>
+        <div class="principle-item"><span class="p-key">L</span> · <strong>Logic</strong> — Helder keten- en hop-overzicht.</div>
+        <div class="principle-item"><span class="p-key">U</span> · <strong>Utility</strong> — Praktisch voor slachtoffers en teams.</div>
+        <div class="principle-item"><span class="p-key">T</span> · <strong>Trust</strong> — Controleerbaar, geen verborgen abo’s.</div>
+        <div class="principle-item"><span class="p-key">T</span> · <strong>Transparency</strong> — Duidelijke scope en bronnen.</div>
+        <div class="principle-item"><span class="p-key">A</span> · <strong>Accuracy</strong> — Zorgvuldige koppeling aan chaindata.</div>
+        <div class="principle-item"><span class="p-key">C</span> · <strong>Compliance</strong> — Ingericht voor rapportage en beleid.</div>
+        <div class="principle-item"><span class="p-key">I</span> · <strong>Innovation</strong> — Blijft meebewegen met netwerken.</div>
+      </div>
     </section>
 
     <section class="cta-strip">
