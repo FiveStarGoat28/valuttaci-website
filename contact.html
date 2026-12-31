@@ -88,6 +88,11 @@
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; cursor:pointer; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+    .rules-list { color:var(--muted); font-size:.94rem; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+    .creator-langs { display:grid; grid-template-columns:1fr; gap:12px; padding-top:8px; border-top:1px solid var(--border); }
+    @media (min-width:820px) { .creator-langs { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .creator-lang-box { background:#050911; border:1px solid var(--border); border-radius:12px; padding:14px; font-size:.86rem; color:var(--muted); }
+    .creator-lang-box strong { color:var(--text); display:block; margin-bottom:4px; }
 
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
     .fgrid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
@@ -113,6 +118,7 @@
         <a href="features.html" data-i18n="nav_features">Features</a>
         <a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a>
         <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
+        <a href="agenda.html" data-i18n="nav_agenda">Agenda</a>
         <a href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
@@ -206,6 +212,30 @@
         </form>
       </article>
     </section>
+
+    <section id="pers-creators" class="card" aria-label="Pers, Creators en Sponsoring" style="margin-bottom:28px;">
+      <span class="tag">PERS, CREATORS &amp; PARTNERS</span>
+      <h2>Pers &amp; Creators — Vrije toestemming voor reviews</h2>
+      <p>Content creators, journalisten en onderzoekers (zoals YouTube-kanalen, podcasts en nieuwsplatforms) mogen de naam <strong>Valuttaci · Interax Manta</strong>, ons logo, openbare screenshots en onze intro-video vrij gebruiken voor eerlijke reviews, uitlegvideo’s of nieuwsitems.</p>
+      <p><strong>Eenvoudige spelregels:</strong></p>
+      <ul class="rules-list">
+        <li>Vermeld een duidelijke bronlink naar <a href="https://interaxmanta.com" target="_blank" rel="noopener" class="inline-link">interaxmanta.com</a> of <a href="https://valuttaci.com" class="inline-link">valuttaci.com</a>.</li>
+        <li>Geef eerlijk aan dat Interax Manta een <strong>informatieve softwaretool</strong> is (geen financieel advies en geen garantie op bevriezing of herstel van tegoeden).</li>
+        <li>Twijfel je over een technisch of juridisch detail? Stuur gerust even een korte check naar <a href="mailto:info@valuttaci.com" class="inline-link">info@valuttaci.com</a>.</li>
+      </ul>
+      <p style="padding-top:8px; border-top:1px solid var(--border);"><strong>Commerciële samenwerking &amp; Sponsorplekken</strong><br>
+      Wil je een betaalde samenwerking, referral-afspraak op maat, of een directe advertentie-/sponsorplek binnen Interax Manta (als alternatief voor automatische advertenties) of op onze websites? Wij werken uitsluitend met betrouwbare, transparante partijen en labelen betaalde ruimte altijd duidelijk als <em>Advertentie</em> of <em>Gesponsord</em>. Neem contact op via <a href="mailto:info@valuttaci.com" class="inline-link">info@valuttaci.com</a>.</p>
+      <div class="creator-langs" translate="no">
+        <div class="creator-lang-box">
+          <strong>English (Creators &amp; Sponsorships)</strong>
+          Free permission for honest reviews using our name, logo, public screenshots, and intro video with a link to valuttaci.com or interaxmanta.com (not financial advice). Direct ad/sponsor inquiries via info@valuttaci.com; paid placements are always labeled.
+        </div>
+        <div class="creator-lang-box">
+          <strong>Sranantongo (spelling 1986)</strong>
+          Fri primisi gi krin review nanga wi nen, logo, screenshot nanga intro-video (no wan moni-advies). Sponsor-presi noso wroko makandra: seni boskopu go na info@valuttaci.com; wi e sori ala ten taki a de Advertentie noso Gesponsord.
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -225,6 +255,7 @@
             <a href="features.html" data-i18n="nav_features">Features</a>
             <a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a>
             <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
+            <a href="agenda.html" data-i18n="nav_agenda">Agenda</a>
             <a href="contact.html" data-i18n="nav_contact">Contact</a>
             <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Website</a>
           </div>
