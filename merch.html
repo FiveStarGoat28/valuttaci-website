@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchandise | Valuttaci</title>
+  <meta name="description" content="Officiële Valuttaci & Interax Manta merchandise. Bestel T-shirts, hoodies, stickers, muismatten en petten met directe verzending en service via onze drukpartner.">
+  <style>
+    :root {
+      --bg:#060a12;
+      --card:#0c1322;
+      --border:#1e293b;
+      --text:#f8fafc;
+      --muted:#b8c4d4;
+      --cyan:#22d3ee;
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.65;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1200px; width:100%; margin:0 auto; padding:0 20px; }
+
+    /* Header / Navigatie */
+    header {
+      border-bottom:1px solid var(--border);
+      padding:14px 0;
+      background:rgba(6,10,18,.96);
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .brand {
+      font-weight:800;
+      letter-spacing:.12em;
+      font-size:1.05rem;
+      color:var(--text);
+    }
+    .nav-links {
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      font-size:.9rem;
+      color:var(--muted);
+      align-items:center;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color:var(--cyan);
+    }
+
+    /* Hero Banner */
+    main { flex:1; padding:40px 0 60px; }
+    .hero {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:36px 28px;
+      text-align:center;
+      margin-bottom:32px;
+    }
+    .tag {
+      display:inline-block;
+      font-size:.78rem;
+      font-weight:700;
+      letter-spacing:.1em;
+      color:var(--cyan);
+      margin-bottom:10px;
+      text-transform:uppercase;
+    }
+    .hero h1 {
+      font-size:clamp(1.8rem,4vw,2.6rem);
+      color:var(--text);
+      margin-bottom:12px;
+    }
+    .hero p {
+      color:var(--muted);
+      max-width:680px;
+      margin:0 auto;
+      font-size:1rem;
+    }
+
+    /* Spreadshop Container */
+    .shop-container {
+      max-width:1200px;
+      margin:0 auto;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:24px;
+      min-height:420px;
+    }
+    #myShop {
+      width:100%;
+    }
+    #myShop a {
+      color:var(--cyan);
+      text-decoration:underline;
+    }
+
+    /* Footer */
+    footer {
+      border-top:1px solid var(--border);
+      padding:36px 0 24px;
+      color:var(--muted);
+      font-size:.86rem;
+      background:#04070d;
+    }
+    .fgrid {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:24px;
+    }
+    @media (min-width:768px) {
+      .fgrid { grid-template-columns:1.6fr 1fr 1fr; }
+    }
+    .fcol h3 { color:var(--text); font-size:.95rem; margin-bottom:8px; }
+    .fcol p, .fcol a { display:block; margin-bottom:6px; color:var(--muted); }
+    .fcol a:hover { color:var(--cyan); }
+    .risk-banner {
+      margin-top:22px;
+      padding:12px 16px;
+      border-radius:10px;
+      background:rgba(245,158,11,.08);
+      border:1px solid rgba(245,158,11,.35);
+      color:#e2e8f0;
+      font-size:.8rem;
+    }
+    .copy {
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+      font-size:.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand">VALUTTACI</a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="prijzen.html">Prijzen</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="merch.html" class="active">Merch</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">Officiële Shop · Print-on-Demand</span>
+      <h1>Valuttaci Merchandise</h1>
+      <p>
+        Hier vind je officiële Valuttaci &amp; Interax Manta merchandise — van T-shirts en hoodies tot stickers, muismatten en petten. Alle bestellingen, betalingen, verzending en klantenservice verlopen direct via onze drukpartner.
+      </p>
+    </section>
+
+    <section class="shop-container" aria-label="Valuttaci Spreadshop">
+      <div id="myShop">
+        <a href="https://myspreadshop.nl">Bezoek de officiële Valuttaci Merch Shop</a>
+      </div>
+
+      <script>
+        // HIER VUL JE STRAKS JE EXACTE GEGEVENS IN:
+        var spread_shop_config = {
+          shopName: 'valuttaci',              // <-- Vervang 'valuttaci' door jouw Spreadshop shopName
+          locale: 'nl_NL',
+          prefix: 'https://myspreadshop.nl',  // <-- Vervang indien nodig door jouw exacte Spreadshop-URL
+          baseId: 'myShop'
+        };
+      </script>
+      <script type="text/javascript" src="https://myspreadshop.nl"></script>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Valuttaci</h3>
+          <p>Handelsnamen: Valuttaci · Interax Manta</p>
+          <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn</p>
+          <p>KvK: 42268838 · SBI 62100</p>
+          <a href="mailto:info@valuttaci.com">info@valuttaci.com</a>
+        </div>
+        <div class="fcol">
+          <h3>Pagina's</h3>
+          <a href="index.html">Home</a>
+          <a href="features.html">Features</a>
+          <a href="roadmap.html">Roadmap</a>
+          <a href="prijzen.html">Prijzen</a>
+          <a href="agenda.html">Agenda</a>
+          <a href="merch.html">Merch</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="fcol">
+          <h3>Juridisch</h3>
+          <a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a>
+          <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Website</a>
+        </div>
+      </div>
+      <div class="risk-banner">
+        <strong>AFM / MiCAR Risicowaarschuwing:</strong> Valuttaci en Interax Manta bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata — geen financieel advies, beleggingsadvies of vergunningplichtige cryptodienst.
+      </div>
+      <div class="copy">
+        <span>© 2026–2027 Valuttaci · KvK 42268838. Alle rechten voorbehouden.</span>
+        <span>Interax Manta · Multi-Chain Forensics</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
