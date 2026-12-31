@@ -102,6 +102,19 @@
       padding:24px;
       min-height:420px;
     }
+    .shop-actions {
+      text-align:center;
+      margin-bottom:20px;
+    }
+    .shop-btn {
+      display:inline-block;
+      background:var(--cyan);
+      color:#060a12;
+      font-weight:700;
+      padding:10px 22px;
+      border-radius:8px;
+      font-size:.92rem;
+    }
     #myShop {
       width:100%;
     }
@@ -176,14 +189,19 @@
     </section>
 
     <section class="shop-container" aria-label="Valuttaci Spreadshop">
+      <div class="shop-actions">
+        <a href="https://valuttaci.myspreadshop.nl/" target="_blank" rel="noopener" class="shop-btn">
+          Open shop in nieuw tabblad ↗
+        </a>
+      </div>
+
       <div id="myShop">
-        <a href="https://shop.spreadshop.nl/valuttaci">Bezoek de officiële Valuttaci Merch Shop</a>
+        <a href="https://valuttaci.myspreadshop.nl/">Bezoek de officiële Valuttaci Merch Shop</a>
       </div>
 
       <script>
-        // HIER VUL JE STRAKS JE EXACTE GEGEVENS IN:
         var spread_shop_config = {
-          shopName: 'valuttaci',              // <-- Vervang 'valuttaci' door jouw Spreadshop shopName
+          shopName: 'valuttaci',
           locale: 'nl_NL',
           prefix: 'https://shop.spreadshop.nl',
           baseId: 'myShop'
