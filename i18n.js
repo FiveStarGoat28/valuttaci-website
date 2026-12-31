@@ -115,6 +115,7 @@
     nav_features: "Funksjon",
     nav_roadmap: "Pasi-plan",
     nav_pricing: "Prijs",
+    nav_agenda: "Agenda",
     nav_contact: "Kontakti",
     nav_pages: "Blad",
     nav_legal: "Wet-tor",
