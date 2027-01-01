@@ -100,11 +100,12 @@
     .checker-btn { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; border:none; border-radius:10px; padding:10px 18px; font-weight:800; font-size:.9rem; cursor:pointer; white-space:nowrap; }
     .checker-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:.82rem; color:var(--muted); }
     .wallet-badge { font-family:'JetBrains Mono',monospace; font-size:.7rem; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); color:var(--cyan); }
-    .ticker-wrap { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:#040810; overflow:hidden; margin:10px 0 28px; padding:9px 0; }
+    .ticker-wrap { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:#040810; overflow:hidden; margin:10px 0 28px; padding:10px 0; }
     .ticker { display:flex; width:max-content; font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted); animation:ticker-loop 48s linear infinite; will-change:transform; }
-    .ticker-group { display:flex; align-items:center; gap:24px; padding-right:24px; flex-shrink:0; }
-    .ticker-group span { white-space:nowrap; }
-    .ticker .btc-pill { color:#fcd34d; border:1px solid rgba(245,158,11,.45); background:rgba(245,158,11,.1); padding:2px 10px; border-radius:999px; }
+    .ticker-group { display:flex; align-items:center; gap:28px; padding-right:28px; flex-shrink:0; }
+    .chain-logo { width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform .2s ease, opacity .2s ease; opacity:.92; }
+    .chain-logo:hover { transform:scale(1.18); opacity:1; }
+    .chain-logo img { width:22px; height:22px; object-fit:contain; display:block; border-radius:50%; }
     .ticker-wrap:hover .ticker { animation-play-state:paused; }
     @keyframes ticker-loop { 0% { transform:translate3d(0,0,0); } 100% { transform:translate3d(-50%,0,0); } }
     .odo-line { font-style:italic; color:#bae6fd; font-size:.86rem; padding-top:8px; border-top:1px dashed rgba(34,211,238,.28); display:none; }
@@ -182,7 +183,7 @@
             <option value="sui">Sui</option>
             <option value="solana">Solana</option>
             <option value="tron">Tron</option>
-            <option value="btc">Bitcoin (1 jan 2027)</option>
+            <option value="btc">Bitcoin</option>
           </select>
           <button type="button" class="checker-btn" id="start-scan-btn" data-i18n="check_btn">Start analyse</button>
         </div>
@@ -196,12 +197,7 @@
     </section>
 
     <div class="ticker-wrap" aria-label="Ondersteunde netwerken" translate="no">
-      <div class="ticker">
-        <div class="ticker-group"><span>Sui</span><span>Solana</span><span>Ethereum</span><span>Tron</span><span>BNB Chain</span><span>Polygon</span><span>Arbitrum</span><span>Base</span><span>Optimism</span><span>Avalanche</span><span>Linea</span><span>Scroll</span><span>Gnosis</span><span>Flare</span><span>Taiko</span><span class="btc-pill">₿ Bitcoin · 1 Jan 2027</span></div>
-        <div class="ticker-group" aria-hidden="true"><span>Sui</span><span>Solana</span><span>Ethereum</span><span>Tron</span><span>BNB Chain</span><span>Polygon</span><span>Arbitrum</span><span>Base</span><span>Optimism</span><span>Avalanche</span><span>Linea</span><span>Scroll</span><span>Gnosis</span><span>Flare</span><span>Taiko</span><span class="btc-pill">₿ Bitcoin · 1 Jan 2027</span></div>
-        <div class="ticker-group" aria-hidden="true"><span>Sui</span><span>Solana</span><span>Ethereum</span><span>Tron</span><span>BNB Chain</span><span>Polygon</span><span>Arbitrum</span><span>Base</span><span>Optimism</span><span>Avalanche</span><span>Linea</span><span>Scroll</span><span>Gnosis</span><span>Flare</span><span>Taiko</span><span class="btc-pill">₿ Bitcoin · 1 Jan 2027</span></div>
-        <div class="ticker-group" aria-hidden="true"><span>Sui</span><span>Solana</span><span>Ethereum</span><span>Tron</span><span>BNB Chain</span><span>Polygon</span><span>Arbitrum</span><span>Base</span><span>Optimism</span><span>Avalanche</span><span>Linea</span><span>Scroll</span><span>Gnosis</span><span>Flare</span><span>Taiko</span><span class="btc-pill">₿ Bitcoin · 1 Jan 2027</span></div>
-      </div>
+      <div class="ticker" id="chain-ticker"></div>
     </div>
 
     <div class="wrap">
@@ -299,6 +295,32 @@
       const savedLang = localStorage.getItem("valuttaci_lang") || "nl";
       btns.forEach(b => b.classList.toggle("active", b.dataset.lang === savedLang));
 
+      const tickerEl = document.getElementById("chain-ticker");
+      if (tickerEl) {
+        const chains = [
+          { name: "Bitcoin",   icon: "https://cryptologos.cc/logos/bitcoin-btc-logo.svg" },
+          { name: "Ethereum",  icon: "https://cryptologos.cc/logos/ethereum-eth-logo.svg" },
+          { name: "Solana",    icon: "https://cryptologos.cc/logos/solana-sol-logo.svg" },
+          { name: "Sui",       icon: "https://cryptologos.cc/logos/sui-sui-logo.svg" },
+          { name: "Tron",      icon: "https://cryptologos.cc/logos/tron-trx-logo.svg" },
+          { name: "BNB Chain", icon: "https://cryptologos.cc/logos/bnb-bnb-logo.svg" },
+          { name: "Polygon",   icon: "https://cryptologos.cc/logos/polygon-matic-logo.svg" },
+          { name: "Arbitrum",  icon: "https://cryptologos.cc/logos/arbitrum-arb-logo.svg" },
+          { name: "Base",      icon: "https://avatars.githubusercontent.com/u/108554348?s=64&v=4" },
+          { name: "Optimism",  icon: "https://cryptologos.cc/logos/optimism-ethereum-op-logo.svg" },
+          { name: "Avalanche", icon: "https://cryptologos.cc/logos/avalanche-avax-logo.svg" },
+          { name: "Linea",     icon: "https://avatars.githubusercontent.com/u/120956295?s=64&v=4" },
+          { name: "Scroll",    icon: "https://avatars.githubusercontent.com/u/87750292?s=64&v=4" },
+          { name: "Gnosis",    icon: "https://cryptologos.cc/logos/gnosis-gno-gno-logo.svg" },
+          { name: "Flare",     icon: "https://cryptologos.cc/logos/flare-flr-logo.svg" },
+          { name: "Taiko",     icon: "https://avatars.githubusercontent.com/u/99078433?s=64&v=4" }
+        ];
+        const groupHTML = chains.map(c =>
+          `<span class="chain-logo" title="${c.name}" aria-label="${c.name}"><img src="${c.icon}" alt="${c.name}" loading="lazy"></span>`
+        ).join("");
+        tickerEl.innerHTML = Array(4).fill(`<div class="ticker-group">${groupHTML}</div>`).join("");
+      }
+
       const input = document.getElementById("wallet-input");
       const badge = document.getElementById("wallet-badge");
       const netSel = document.getElementById("network-select");
@@ -309,7 +331,7 @@
         if (!s) return "";
         if (/^0x[a-fA-F0-9]{40}$/.test(s) || /^0x[a-fA-F0-9]{64}$/.test(s)) return "EVM / SUI";
         if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(s)) return "TRON";
-        if (/^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(s)) return "BTC (1 JAN 2027)";
+        if (/^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(s)) return "BTC";
         if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)) return "SOLANA";
         return "ONBEKEND FORMAAT";
       }
