@@ -182,14 +182,20 @@
     .fgrid {
       display:grid;
       grid-template-columns:1fr;
-      gap:24px;
+      gap:28px;
+      align-items:start;
     }
-    @media (min-width:768px) {
-      .fgrid { grid-template-columns:1.6fr 1fr 1fr; }
+    @media (min-width:820px) {
+      .fgrid { grid-template-columns:minmax(170px,1fr) minmax(300px,1.55fr) minmax(200px,1.15fr); column-gap:40px; }
+      .fgrid .fcol:nth-child(1) { justify-self:start; text-align:left; }
+      .fgrid .fcol:nth-child(2) { text-align:center; justify-self:center; max-width:440px; }
+      .fgrid .fcol:nth-child(3) { justify-self:start; text-align:left; }
     }
-    .fcol h3 { color:var(--text); font-size:.95rem; margin-bottom:8px; }
-    .fcol p, .fcol a { display:block; margin-bottom:6px; color:var(--muted); }
-    .fcol a:hover { color:var(--cyan); }
+    .fcol { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .fcol h3 { color:var(--text); font-size:.95rem; margin-bottom:4px; }
+    .fcol p, .fcol a { display:block; color:var(--muted); overflow-wrap:anywhere; }
+    .fcol a:hover { color:var(--cyan); text-decoration:underline; }
+    .flinks { display:flex; flex-direction:column; gap:7px; }
     .risk-banner {
       margin-top:22px;
       padding:12px 16px;
@@ -300,27 +306,34 @@
     <div class="wrap">
       <div class="fgrid">
         <div class="fcol">
-          <h3>Valuttaci</h3>
-          <p>Handelsnamen: Valuttaci · Interax Manta</p>
-          <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn</p>
-          <p>KvK: 42268838 · SBI 62100</p>
-          <a href="mailto:info@valuttaci.com">info@valuttaci.com</a>
+          <h3>Pagina's</h3>
+          <div class="flinks">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="prijzen.html">Prijzen</a>
+            <a href="agenda.html">Agenda</a>
+            <a href="netwerk.html">Netwerk</a>
+            <a href="merch.html">Merch</a>
+            <a href="contact.html">Contact</a>
+            <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Website</a>
+          </div>
         </div>
         <div class="fcol">
-          <h3>Pagina's</h3>
-          <a href="index.html">Home</a>
-          <a href="features.html">Features</a>
-          <a href="roadmap.html">Roadmap</a>
-          <a href="prijzen.html">Prijzen</a>
-          <a href="agenda.html">Agenda</a>
-          <a href="netwerk.html">Netwerk</a>
-          <a href="merch.html">Merch</a>
-          <a href="contact.html">Contact</a>
+          <h3>Valuttaci</h3>
+          <p>Handelsnamen: Valuttaci · Interax Manta</p>
+          <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
+          <p>KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
+          <p>Zakelijk: <a href="mailto:info@valuttaci.com" style="display:inline">info@valuttaci.com</a> · Support: <a href="mailto:support@interaxmanta.com" style="display:inline">support@interaxmanta.com</a></p>
         </div>
         <div class="fcol">
           <h3>Juridisch</h3>
-          <a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a>
-          <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Website</a>
+          <div class="flinks">
+            <a href="juridisch.html#privacy">Privacyverklaring (lokaal)</a>
+            <a href="https://interaxmanta.com/privacy.html" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
+            <a href="juridisch.html#voorwaarden">Algemene Voorwaarden</a>
+            <a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a>
+          </div>
         </div>
       </div>
       <div class="risk-banner">
