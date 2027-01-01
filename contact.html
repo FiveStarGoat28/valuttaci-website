@@ -73,7 +73,7 @@
     .tag { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--cyan); font-weight:700; letter-spacing:.06em; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px; }
     .card h2 { font-size:1.2rem; }
-    .card p { color:var(--muted); font-size:.94rem; }
+    .card p { color:var(--muted); font-size:.94rem; overflow-wrap:anywhere; }
     .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
     @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     .form-grid { display:grid; grid-template-columns:1fr; gap:14px; }
@@ -84,7 +84,7 @@
     .check-row { display:flex !important; flex-direction:row !important; gap:10px; align-items:flex-start; cursor:pointer; font-size:.86rem !important; font-weight:400 !important; color:var(--muted) !important; line-height:1.5; }
     .check-row input[type="checkbox"] { width:16px; height:16px; margin-top:3px; flex-shrink:0; accent-color:var(--cyan); cursor:pointer; }
     .check-row strong { color:var(--text); }
-    .inline-link { color:var(--cyan); text-decoration:underline; }
+    .inline-link { color:var(--cyan); text-decoration:underline; overflow-wrap:anywhere; }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; cursor:pointer; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
@@ -125,6 +125,7 @@
         <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
         <a href="agenda.html" data-i18n="nav_agenda">Agenda</a>
         <a href="merch.html" data-i18n="nav_merch">Merch</a>
+        <a href="stages.html" data-i18n="nav_stages">Stages</a>
         <a href="contact.html" aria-current="page" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-right">
@@ -163,10 +164,11 @@
         <span class="tag">DIRECT CONTACT</span>
         <h2>Bedrijfsgegevens</h2>
         <p><strong>Handelsnamen:</strong> Valuttaci · Interax Manta</p>
-        <p><strong>Zakelijk:</strong> <a href="mailto:info@valuttaci.com" style="color:var(--cyan)">info@valuttaci.com</a></p>
-        <p><strong>Support:</strong> <a href="mailto:support@interaxmanta.com" style="color:var(--cyan)">support@interaxmanta.com</a></p>
+        <p><strong>Zakelijk:</strong> <a href="mailto:info@valuttaci.com" class="inline-link">info@valuttaci.com</a></p>
+        <p><strong>Support:</strong> <a href="mailto:support@interaxmanta.com" class="inline-link">support@interaxmanta.com</a></p>
         <p><strong>Adres:</strong> George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
         <p><strong>KvK:</strong> 42268838 · SBI 62100</p>
+        <p style="padding-top:8px; border-top:1px solid var(--border);"><strong>Scholen &amp; decanen:</strong> Bekijk de afgebakende assistent-rollen en voorwaarden op <a href="stages.html" class="inline-link">Stages &amp; meelopen</a>.</p>
       </article>
       <article class="card">
         <span class="tag">AANVRAAG</span>
@@ -175,6 +177,7 @@
           <label>Onderwerp / Pakket
             <select id="tier-select" name="Onderwerp">
               <option value="Algemene vraag">Algemene vraag</option>
+              <option value="Stages & meelopen">Stages &amp; meelopen (school/decaan)</option>
               <option value="Brons (€550)">Pakket Brons (€550)</option>
               <option value="Zilver (€1.250)">Pakket Zilver (€1.250)</option>
               <option value="Goud (€2.650)">Pakket Goud (€2.650)</option>
@@ -256,6 +259,7 @@
             <a href="prijzen.html" data-i18n="nav_pricing">Prijzen</a>
             <a href="agenda.html" data-i18n="nav_agenda">Agenda</a>
             <a href="merch.html" data-i18n="nav_merch">Merch</a>
+            <a href="stages.html" data-i18n="nav_stages">Stages</a>
             <a href="contact.html" data-i18n="nav_contact">Contact</a>
             <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Website</a>
           </div>
@@ -302,6 +306,7 @@
       const tierSelect = document.getElementById("tier-select");
       if (tier && tierSelect) {
         const map = {
+          stages: "Stages & meelopen (school/decaan)",
           brons: "Brons (€550)",
           zilver: "Zilver (€1.250)",
           goud: "Goud (€2.650)",
