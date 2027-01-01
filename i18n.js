@@ -114,6 +114,23 @@
     { code: "gl", label: "Galego" }
   ];
 
+  // Engelse kernvertalingen voor directe UI-schakeling
+  const EN_DICT = {
+    nav_home: "Home",
+    nav_features: "Features",
+    nav_roadmap: "Roadmap",
+    nav_pricing: "Pricing",
+    nav_compliance: "Compliance / Students",
+    nav_agenda: "Agenda",
+    nav_merch: "Merch",
+    nav_contact: "Contact",
+    nav_pages: "Pages",
+    nav_legal: "Legal",
+    cta_open_app: "Open Web App",
+    cta_packages: "Packages",
+    cta_whitelabel: "White-label solutions"
+  };
+
   // Sranantongo-woordenboek (officiële spelling van 1986)
   const SR_RAG_DICT = {
     nav_home: "Oso",
@@ -253,19 +270,23 @@
     }
   }
 
-  function applySrRag(active) {
+  function applyDict(dict) {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
-      if (!active) {
+      if (!dict) {
         if (NL_BACKUP.has(el)) el.innerHTML = NL_BACKUP.get(el);
         return;
       }
-      if (key === "odo_transparantie") {
+      if (dict === SR_RAG_DICT && key === "odo_transparantie") {
         el.innerHTML = `“Sani di krin no abi fu kibri.”<span class="odo-translation">${SR_RAG_DICT.odo_transparantie_nl}</span>`;
-      } else if (SR_RAG_DICT[key]) {
-        el.textContent = SR_RAG_DICT[key];
+      } else if (dict[key]) {
+        el.textContent = dict[key];
       }
     });
+  }
+
+  function applySrRag(active) {
+    applyDict(active ? SR_RAG_DICT : null);
 
     document.querySelectorAll(".odo-line").forEach((el) => {
       el.style.display = active ? "block" : "none";
@@ -345,6 +366,7 @@
       if (hadCookie) location.reload();
     } else if (lang === "en") {
       applySrRag(false);
+      applyDict(EN_DICT);
       syncSwitcherUi("en", "en");
       applyGoogleTranslate("en");
     } else {
@@ -402,6 +424,9 @@
     } else {
       applyDirection(savedGt || savedLang);
       applySrRag(false);
+      if (savedLang === "en" && (!savedGt || savedGt === "en")) {
+        applyDict(EN_DICT);
+      }
       syncSwitcherUi(savedLang, savedGt);
     }
 
