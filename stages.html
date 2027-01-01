@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stages &amp; meelopen — Valuttaci</title>
+  <meta name="description" content="Afgebakende stage- en meeloopplekken bij Valuttaci (KvK 42268838, SBI 62100) rond content, merch, QA, onderwijs en administratie-voorbereiding.">
+  <link rel="icon" type="image/jpeg" href="image_6501bed1.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#060a12; --card:#0c1322; --border:#1e293b; --text:#f8fafc; --muted:#b8c4d4; --cyan:#22d3ee; --purple:#a855f7; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; overflow-x:clip; }
+    body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; overflow-x:clip; width:100%; min-height:100vh; display:flex; flex-direction:column; }
+    main { flex:1; } a { color:inherit; text-decoration:none; } img { max-width:100%; height:auto; }
+    .wrap { max-width:1080px; width:100%; margin:0 auto; padding:0 20px; }
+    @media (min-width:640px) { .wrap { padding:0 24px; } }
+    :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
+
+    header { border-bottom:1px solid var(--border); padding:12px 0; background:rgba(6,10,18,.96); backdrop-filter:blur(12px); position:sticky; top:0; z-index:50; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; letter-spacing:.1em; overflow:hidden; flex-shrink:0; white-space:nowrap; }
+    .nav-links { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:.9rem; color:var(--muted); }
+    .nav-links a { padding:6px 10px; border-radius:8px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--cyan); background:rgba(255,255,255,.04); }
+    .nav-links a[aria-current="page"] { color:var(--cyan); background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); }
+    .nav-cta { display:flex; gap:8px; flex-wrap:wrap; flex-shrink:0; }
+    .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; cursor:pointer; }
+    .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
+    .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+    .btn-mini { padding:7px 11px; min-height:0; font-size:.78rem; border-radius:8px; }
+
+    .page-head { padding:40px 0 20px; }
+    .tag { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--cyan); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    h1 { font-size:clamp(2rem,4.5vw,2.7rem); font-weight:800; line-height:1.15; margin:6px 0 10px; }
+    .lead { color:var(--muted); max-width:780px; font-size:1.02rem; }
+
+    .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:22px; }
+    @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:8px; }
+    .card h2 { font-size:1.15rem; color:var(--text); }
+    .card p { color:var(--muted); font-size:.93rem; }
+
+    .guard-box { background:rgba(34,211,238,.07); border:1px solid rgba(34,211,238,.32); border-radius:16px; padding:24px; margin-bottom:22px; }
+    .guard-box h2 { color:var(--cyan); font-size:1.2rem; margin-bottom:10px; }
+    .guard-box ul { padding-left:20px; display:flex; flex-direction:column; gap:8px; color:var(--text); font-size:.94rem; }
+
+    .cta-strip { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:14px; margin-bottom:24px; }
+    @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
+    .cta-strip p { color:var(--muted); font-size:.93rem; margin-top:4px; }
+
+    footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:36px; }
+    .fgrid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
+    @media (min-width:820px) {
+      .fgrid { grid-template-columns:minmax(170px,1fr) minmax(300px,1.55fr) minmax(200px,1.15fr); column-gap:40px; }
+      .fgrid .fcol:nth-child(1) { justify-self:start; text-align:left; }
+      .fgrid .fcol:nth-child(2) { text-align:center; justify-self:center; max-width:440px; }
+      .fgrid .fcol:nth-child(3) { justify-self:start; text-align:left; }
+    }
+    .fcol { display:flex; flex-direction:column; gap:6px; min-width:0; }
+    .fcol h3 { color:var(--text); font-size:.96rem; margin-bottom:4px; }
+    .fcol p { line-height:1.55; overflow-wrap:anywhere; }
+    .flinks { display:flex; flex-direction:column; gap:7px; }
+    .flinks a:hover { color:var(--cyan); text-decoration:underline; }
+    .risk-banner { margin-top:22px; padding:12px 16px; border-radius:12px; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#e2e8f0; font-size:.82rem; }
+    .copy { margin-top:18px; padding-top:14px; border-top:1px solid var(--border); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand" translate="no">VALUTTACI</a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="prijzen.html">Prijzen</a>
+        <a href="compliance-studenten.html">Compliance / Studenten</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="merch.html">Merch</a>
+        <a href="stages.html" aria-current="page">Stages</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-mini">Open Web App</a>
+        <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s btn-mini" translate="no">Google Play</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <span class="tag">VALUTTACI · STAGES &amp; MEELOPEN</span>
+      <h1>Stages &amp; meelopen bij Valuttaci</h1>
+      <p class="lead">Valuttaci (KvK 42268838 · SBI 62100, Apeldoorn) biedt in overleg met scholen een beperkt aantal afgebakende stage- en meeloopplekken rond het bredere ecosysteem van Interax Manta en Valuttaci.</p>
+    </section>
+
+    <section class="grid-2" aria-label="Beschikbare assistent-rollen">
+      <article class="card">
+        <span class="tag">01 · CONTENT</span>
+        <h2>Assistent Webbeheer &amp; Content</h2>
+        <p>Teksten en vertalingen nalezen, links en opmaak controleren en agenda- of nieuwsitems voorbereiden. Publicatie gebeurt altijd na akkoord.</p>
+      </article>
+      <article class="card">
+        <span class="tag">02 · MERCH</span>
+        <h2>Assistent Merch &amp; Spreadshop</h2>
+        <p>Productteksten, titels en ontwerpvoorstellen in lijn met de huisstijl voorbereiden voor het merchandise-aanbod.</p>
+      </article>
+      <article class="card">
+        <span class="tag">03 · KWALITEIT</span>
+        <h2>Junior QA &amp; Testverslagen</h2>
+        <p>Schermcontroles, checklists en bug- of linkrapportages aanleveren op basis van publieke pagina's en testinstructies.</p>
+      </article>
+      <article class="card">
+        <span class="tag">04 · ONDERWIJS</span>
+        <h2>Onderwijs &amp; Oefencasus</h2>
+        <p>Werkbladen, begrippenlijsten en samenvattingen uitwerken rond afgesloten voorbeeldkaders, zoals de geanonimiseerde BSC-oefencasus.</p>
+      </article>
+      <article class="card">
+        <span class="tag">05 · BEDRIJFSBUREAU</span>
+        <h2>Administratie &amp; Event-voorbereiding</h2>
+        <p>Exports ordenen, facturen of bonnen voorbereiden voor de boekhouding en draaiboeken voor bijeenkomsten uitwerken.</p>
+      </article>
+      <article class="card">
+        <span class="tag">06 · VOORWAARDEN</span>
+        <h2>Schoolafspraken &amp; erkenning</h2>
+        <p>Plaatsing gebeurt alleen bij een passend leerdoel en duidelijke afspraken met de school (en waar van toepassing erkenning als leerbedrijf of stageovereenkomst).</p>
+      </article>
+    </section>
+
+    <section class="guard-box" aria-label="Wat buiten de stage valt">
+      <h2>Wat bewust buiten de stage valt</h2>
+      <ul>
+        <li><strong>Kernsoftware &amp; infrastructuur:</strong> de Android-app, web app, backend, nodes/API's, SHA-256-verzegeling en release-instellingen blijven uitsluitend in eigen beheer.</li>
+        <li><strong>Geen sleutels of live kassa:</strong> geen inlog op Stripe-uitbetalingen, bankrekeningen, Google Play Console, repository-schrijfrechten of echte onderzoeksdossiers.</li>
+        <li><strong>Geen automatische subsidie- of vergoedingstoezegging:</strong> eventuele erkennings- of subsidieroutes staan los van de toezegging van een plek.</li>
+      </ul>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h2>Contact voor scholen &amp; decanen</h2>
+        <p>Stuur een korte omschrijving van opleiding, periode en leerdoelen naar <a href="mailto:info@valuttaci.com" style="color:var(--cyan);text-decoration:underline">info@valuttaci.com</a>.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="mailto:info@valuttaci.com?subject=Stageaanvraag%20Valuttaci" class="btn btn-p">Mail stageaanvraag</a>
+        <a href="contact.html" class="btn btn-s">Naar Contact</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <h3>Pagina's</h3>
+          <div class="flinks">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="prijzen.html">Prijzen</a>
+            <a href="compliance-studenten.html">Compliance / Studenten</a>
+            <a href="agenda.html">Agenda</a>
+            <a href="merch.html">Merch</a>
+            <a href="stages.html">Stages</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="fcol">
+          <h3>Valuttaci</h3>
+          <p>Handelsnamen: Valuttaci · Interax Manta</p>
+          <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
+          <p>KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
+          <p>Zakelijk: <a href="mailto:info@valuttaci.com">info@valuttaci.com</a> · Support: <a href="mailto:support@interaxmanta.com">support@interaxmanta.com</a></p>
+        </div>
+        <div class="fcol">
+          <h3>Juridisch</h3>
+          <div class="flinks">
+            <a href="privacy.html">Privacyverklaring (lokaal)</a>
+            <a href="https://interaxmanta.com/#privacy" target="_blank" rel="noopener">Interax Manta Privacy &amp; Voorwaarden</a>
+            <a href="voorwaarden.html">Algemene Voorwaarden</a>
+            <a href="juridisch.html#disclaimer">Disclaimer &amp; AFM/MiCAR</a>
+          </div>
+        </div>
+      </div>
+      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing:</strong> Valuttaci en Interax Manta bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata — geen financieel advies, beleggingsadvies of vergunningplichtige cryptodienst.</div>
+      <div class="copy"><span>© 2026–2027 Valuttaci · KvK 42268838. Alle rechten voorbehouden.</span><span>Interax Manta · Multi-Chain Forensics</span></div>
+    </div>
+  </footer>
+</body>
+</html>
