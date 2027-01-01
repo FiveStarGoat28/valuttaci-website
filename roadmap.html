@@ -84,7 +84,12 @@
 
     footer { border-top:1px solid var(--border); padding:36px 0 26px; color:var(--muted); font-size:.86rem; background:#04070d; margin-top:32px; }
     .fgrid { display:grid; grid-template-columns:1fr; gap:28px; align-items:start; }
-    @media (min-width:820px) { .fgrid { grid-template-columns:minmax(320px,1.8fr) minmax(150px,.9fr) minmax(190px,1.1fr); } }
+    @media (min-width:820px) {
+      .fgrid { grid-template-columns:minmax(170px,1fr) minmax(300px,1.55fr) minmax(200px,1.15fr); column-gap:40px; }
+      .fgrid .fcol:nth-child(1) { justify-self:start; text-align:left; }
+      .fgrid .fcol:nth-child(2) { text-align:center; justify-self:center; max-width:440px; }
+      .fgrid .fcol:nth-child(3) { justify-self:start; text-align:left; }
+    }
     .fcol { display:flex; flex-direction:column; gap:6px; min-width:0; }
     .fcol h3 { color:var(--text); font-size:.96rem; margin-bottom:4px; }
     .fcol p { line-height:1.55; overflow-wrap:anywhere; }
@@ -174,13 +179,6 @@
     <div class="wrap">
       <div class="fgrid">
         <div class="fcol">
-          <h3>Valuttaci</h3>
-          <p>Handelsnamen: Valuttaci · Interax Manta</p>
-          <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
-          <p data-i18n="footer_kvk">KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
-          <p>Zakelijk: <a href="mailto:info@valuttaci.com">info@valuttaci.com</a> · Support: <a href="mailto:support@interaxmanta.com">support@interaxmanta.com</a></p>
-        </div>
-        <div class="fcol">
           <h3 data-i18n="nav_pages">Pagina's</h3>
           <div class="flinks">
             <a href="index.html" data-i18n="nav_home">Home</a>
@@ -191,6 +189,13 @@
             <a href="contact.html" data-i18n="nav_contact">Contact</a>
             <a href="https://interaxmanta.com" target="_blank" rel="noopener">Interax Manta Website</a>
           </div>
+        </div>
+        <div class="fcol">
+          <h3>Valuttaci</h3>
+          <p>Handelsnamen: Valuttaci · Interax Manta</p>
+          <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
+          <p data-i18n="footer_kvk">KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
+          <p>Zakelijk: <a href="mailto:info@valuttaci.com">info@valuttaci.com</a> · Support: <a href="mailto:support@interaxmanta.com">support@interaxmanta.com</a></p>
         </div>
         <div class="fcol">
           <h3 data-i18n="nav_legal">Juridisch</h3>
