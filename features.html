@@ -86,7 +86,7 @@
     .card p { color:var(--muted); font-size:.94rem; }
     .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; margin-bottom:28px; }
     @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    .principles-grid { display:grid; grid-template-columns:1fr; gap:12px; margin-top:4px; }
+    .principles-grid { list-style:none; display:grid; grid-template-columns:1fr; gap:12px; margin-top:4px; }
     @media (min-width:640px) { .principles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (min-width:860px) { .principles-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     .principle-item { background:#050911; border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-size:.88rem; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
@@ -159,7 +159,7 @@
   </header>
 
   <main id="main-content" class="wrap">
-    <div class="sr-banner" id="sr-reader-banner" role="status">Yu e leisi a website disi na ini Sranantongo.</div>
+    <div class="sr-banner" id="sr-reader-banner" role="status" data-i18n="sr_banner">Yu e leisi a website disi na ini Sranantongo.</div>
     <section class="page-head">
       <span class="tag">INTERAX MANTA · VALUTTACI</span>
       <h1 data-i18n="feat_title">Features</h1>
@@ -170,40 +170,60 @@
       <article class="card">
         <span class="tag">01 · MULTI-CHAIN</span>
         <h2 data-i18n="feat_1_title">Netwerkdetectie &amp; Scans</h2>
-        <p data-i18n="feat_1_desc">Herkenning en ketenoverzicht over Bitcoin (BTC), EVM-netwerken, Sui, Solana en Tron.</p>
+        <p data-i18n="feat_1_desc">Automatische netwerkherkenning over 29 blockchains: Sui, Solana, Tron, 16 EVM-netwerken, basisscan voor 10 extra netwerken en Bitcoin (BTC) vanaf 1 januari 2027.</p>
       </article>
       <article class="card">
         <span class="tag">02 · INTEGRITEIT</span>
         <h2 data-i18n="feat_2_title">SHA-256 Verzegeling</h2>
-        <p data-i18n="feat_2_desc">Vaste hash-controle en QR-verificatie om exports aantoonbaar ongewijzigd te houden.</p>
+        <p data-i18n="feat_2_desc">Vaste hash-controle en QR-verificatie voor echte PDF-dossiers; notities en sanctievaststellingen blijven gescheiden van verzegelde feiten.</p>
       </article>
       <article class="card">
         <span class="tag">03 · PRIVACY-FIRST</span>
         <h2 data-i18n="feat_3_title">Lokale Verwerking</h2>
-        <p data-i18n="feat_3_desc">Geen centrale dossieropslag; analyse-output blijft op het apparaat van de gebruiker.</p>
+        <p data-i18n="feat_3_desc">Geen centrale dossieropslag of verplichte KYC; analyse-output blijft op het toestel, met 600+ watch-only wallets zonder seed phrase.</p>
       </article>
       <article class="card">
         <span class="tag">04 · RAPPORTERING</span>
         <h2 data-i18n="feat_4_title">Dossiers &amp; Geldstromen</h2>
-        <p data-i18n="feat_4_desc">Overzichtelijke PDF-exports, risicolabels en inkomende of uitgaande routes.</p>
+        <p data-i18n="feat_4_desc">Cross-chain ketens (10, 25 of 50 stappen), klikbare explorers (Etherscan, BscScan, Solana, Sui) en aangiftewijzer voor 9 jurisdicties (IRS 1099-DA, MiCA, Wwft).</p>
+      </article>
+      <article class="card">
+        <span class="tag">05 · SANCTIES</span>
+        <h2 data-i18n="feat_5_title">OFAC SDN-Controle</h2>
+        <p data-i18n="feat_5_desc">Dagelijkse synchronisatie met bronnaam en publicatie-/ophaaldatum. Geen treffer betekent niet dat een adres veilig of onschuldig is.</p>
+      </article>
+      <article class="card">
+        <span class="tag">06 · DELEN &amp; BUNDELEN</span>
+        <h2 data-i18n="feat_6_title">Zaken Bundelen &amp; Tijdelijke Links</h2>
+        <p data-i18n="feat_6_desc">Bundel echte dossiers tot één PDF met verificatielink, deel één losse stap uit de geldstroom en beheer tijdelijke zaaklinks (7, 30 of 90 dagen, direct intrekbaar).</p>
+      </article>
+      <article class="card">
+        <span class="tag">07 · KOPPELING</span>
+        <h2 data-i18n="feat_7_title">Telefoon &amp; Browser Koppelen</h2>
+        <p data-i18n="feat_7_desc">Koppel mobiel en web-app met een eenmalige 6-tekencode (10 minuten geldig) om dossiers, watchlist en tokens synchroon te houden.</p>
+      </article>
+      <article class="card">
+        <span class="tag">08 · ACADEMY &amp; 25 TALEN</span>
+        <h2 data-i18n="feat_8_title">Oefencases, Woordenlijst &amp; AI-Uitleg</h2>
+        <p data-i18n="feat_8_desc">2 gratis oefencases (Ronin Bridge 2022 en geanonimiseerde BNB Smart Chain wallet-drain), vraagteken-woordenlijst en AI-uitleg in 25 talen (20 automatisch vertaald).</p>
       </article>
     </section>
 
     <section id="core-principles" class="card" aria-label="Valuttaci Core Principles" style="margin-bottom:28px;">
       <span class="tag">CORE PRINCIPLES · INTERAX ENGINE</span>
-      <h2>V·A·L·U·T·T·A·C·I — De 9 kernwaarden</h2>
-      <p>De 9 kernwaarden vormen de basis van <strong>Valuttaci</strong>: hoe de INTERAX-engine wallet-activiteiten over 29 blockchains (inclusief Bitcoin) in seconden vertaalt naar verifieerbare rapporten.</p>
-      <div class="principles-grid" role="list">
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">V</span><strong>Value</strong></div><span>Directe inzichten zonder drempels.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">A</span><strong>Architecture</strong></div><span>Multi-chain en lokaal opgebouwd.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">L</span><strong>Logic</strong></div><span>Helder keten- en hop-overzicht.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">U</span><strong>Utility</strong></div><span>Praktisch voor slachtoffers en teams.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">T</span><strong>Trust</strong></div><span>Controleerbaar, geen verborgen abo’s.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">T</span><strong>Transparency</strong></div><span>Duidelijke scope en bronnen.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">A</span><strong>Accuracy</strong></div><span>Zorgvuldige koppeling aan chaindata.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">C</span><strong>Compliance</strong></div><span>Ingericht voor rapportage en beleid.</span></div>
-        <div class="principle-item" role="listitem"><div class="principle-head"><span class="p-key">I</span><strong>Innovation</strong></div><span>Blijft meebewegen met netwerken.</span></div>
-      </div>
+      <h2 data-i18n="feat_cp_title">V·A·L·U·T·T·A·C·I — De 9 kernwaarden</h2>
+      <p data-i18n="feat_cp_desc">De 9 kernwaarden vormen de basis van <strong>Valuttaci</strong>: hoe de INTERAX-engine wallet-activiteiten over meerdere blockchains (inclusief Bitcoin) in seconden vertaalt naar verifieerbare rapporten.</p>
+      <ul class="principles-grid">
+        <li class="principle-item"><div class="principle-head"><span class="p-key">V</span><strong>Value</strong></div><span data-i18n="cp_v">Directe inzichten zonder drempels.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">A</span><strong>Architecture</strong></div><span data-i18n="cp_a">Multi-chain en lokaal opgebouwd.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">L</span><strong>Logic</strong></div><span data-i18n="cp_l">Helder keten- en hop-overzicht.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">U</span><strong>Utility</strong></div><span data-i18n="cp_u">Praktisch voor slachtoffers en teams.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">T</span><strong>Trust</strong></div><span data-i18n="cp_t1">Controleerbaar, geen verborgen abo’s.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">T</span><strong>Transparency</strong></div><span data-i18n="cp_t2">Duidelijke scope en bronnen.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">A</span><strong>Accuracy</strong></div><span data-i18n="cp_a2">Zorgvuldige koppeling aan chaindata.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">C</span><strong>Compliance</strong></div><span data-i18n="cp_c">Ingericht voor rapportage en beleid.</span></li>
+        <li class="principle-item"><div class="principle-head"><span class="p-key">I</span><strong>Innovation</strong></div><span data-i18n="cp_i">Blijft meebewegen met netwerken.</span></li>
+      </ul>
     </section>
 
     <section class="cta-strip">
