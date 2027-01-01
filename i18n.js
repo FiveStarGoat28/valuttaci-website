@@ -24,6 +24,11 @@
     return GT_CODE_MAP[code] || code;
   }
 
+  function flagUrl(code) {
+    const cc = LANG_TO_CC[code] || code;
+    return `https://flagcdn.com/w40/${cc}.png`;
+  }
+
   function applyDirection(code) {
     document.documentElement.dir = RTL_LANGS.has(code) ? "rtl" : "ltr";
   }
@@ -115,7 +120,9 @@
     nav_features: "Funksjon",
     nav_roadmap: "Pasi-plan",
     nav_pricing: "Prijs",
+    nav_compliance: "Compliance / Studenten",
     nav_agenda: "Agenda",
+    nav_merch: "Merch",
     nav_contact: "Kontakti",
     nav_pages: "Blad",
     nav_legal: "Wet-tor",
@@ -226,6 +233,13 @@
     });
   }
 
+  function hasActiveGoogTransCookie() {
+    return document.cookie.split(";").some((part) => {
+      const trimmed = part.trim();
+      return trimmed.startsWith("googtrans=") && trimmed.length > "googtrans=".length;
+    });
+  }
+
   function setGoogTransCookie(targetLang) {
     const gtLang = toGtCode(targetLang);
     const val = gtLang && gtLang !== "nl" ? `/nl/${gtLang}` : "";
@@ -271,12 +285,13 @@
   }
 
   function applyGoogleTranslate(code) {
+    const hadCookie = hasActiveGoogTransCookie();
     if (!code || code === "nl") {
       setGoogTransCookie("nl");
       localStorage.removeItem("valuttaci_gt_lang");
       activeGtCode = "";
       applyDirection("nl");
-      if (document.cookie.includes("googtrans=")) location.reload();
+      if (hadCookie) location.reload();
       return;
     }
     const gtCode = toGtCode(code);
@@ -301,16 +316,16 @@
     });
     if (triggerFlag && triggerLabel) {
       if (gtCode) {
-        triggerFlag.src = `https://flagcdn.com/w40/${LANG_TO_CC[gtCode] || gtCode}.png`;
+        triggerFlag.src = flagUrl(gtCode);
         triggerLabel.textContent = gtCode.toUpperCase();
       } else if (lang === "sr") {
-        triggerFlag.src = "https://flagcdn.com/w40/sr.png";
+        triggerFlag.src = flagUrl("sr");
         triggerLabel.textContent = "SR";
       } else if (lang === "en") {
-        triggerFlag.src = "https://flagcdn.com/w40/gb.png";
+        triggerFlag.src = flagUrl("en");
         triggerLabel.textContent = "EN";
       } else {
-        triggerFlag.src = "https://flagcdn.com/w40/nl.png";
+        triggerFlag.src = flagUrl("nl");
         triggerLabel.textContent = "Talen";
       }
     }
@@ -321,12 +336,13 @@
     document.documentElement.lang = lang;
     applyDirection(lang);
     if (lang === "sr") {
+      const hadCookie = hasActiveGoogTransCookie();
       setGoogTransCookie("nl");
       localStorage.removeItem("valuttaci_gt_lang");
       activeGtCode = "";
       applySrRag(true);
       syncSwitcherUi("sr", "");
-      if (document.cookie.includes("googtrans=")) location.reload();
+      if (hadCookie) location.reload();
     } else if (lang === "en") {
       applySrRag(false);
       syncSwitcherUi("en", "en");
@@ -344,7 +360,7 @@
     const q = filterText.trim().toLowerCase();
     list.innerHTML = GT_LANGUAGES
       .filter((i) => i.label.toLowerCase().includes(q) || i.code.toLowerCase().includes(q))
-      .map((i) => `<button type="button" class="gt-option ${activeGtCode === i.code ? "active" : ""}" data-code="${i.code}"><span class="gt-option-left"><img class="gt-flag" src="https://flagcdn.com/w40/${LANG_TO_CC[i.code] || i.code}.png" alt="" referrerpolicy="no-referrer"><span>${i.label}</span></span><span class="gt-code">${i.code}</span></button>`)
+      .map((i) => `<button type="button" class="gt-option ${activeGtCode === i.code ? "active" : ""}" data-code="${i.code}"><span class="gt-option-left"><img class="gt-flag" src="${flagUrl(i.code)}" alt="" referrerpolicy="no-referrer"><span>${i.label}</span></span><span class="gt-code">${i.code}</span></button>`)
       .join("");
 
     list.querySelectorAll(".gt-option").forEach((b) => {
