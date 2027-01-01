@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compliance / Studenten — Valuttaci &amp; Interax Manta</title>
-  <meta name="description" content="Uitleg voor compliance-teams, docenten en studenten over de Interax Manta Web App, koppelcodes, toestel-ID en ad-tokens.">
+  <meta name="description" content="Uitleg voor compliance-teams, docenten en studenten over de Interax Manta Web App, koppelcodes, toestel-ID, ad-tokens en de historische oefencasus.">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -43,10 +43,17 @@
 
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:10px; }
     .card h2 { font-size:1.18rem; }
+    .card h3 { font-size:1rem; color:var(--text); margin-top:4px; }
     .card p, .card li { color:var(--muted); font-size:.93rem; }
     .step-list, .bullet-list { padding-left:20px; display:flex; flex-direction:column; gap:8px; }
-    .code-sample { font-family:'JetBrains Mono',monospace; font-size:.84rem; background:#050911; border:1px solid var(--border); border-radius:10px; padding:12px 14px; color:var(--cyan); overflow-x:auto; }
+    .code-sample { font-family:'JetBrains Mono',monospace; font-size:.82rem; background:#050911; border:1px solid var(--border); border-radius:10px; padding:12px 14px; color:var(--cyan); overflow-x:auto; }
     .note-box { background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.32); border-radius:12px; padding:14px 16px; color:#e2e8f0; font-size:.9rem; }
+    .case-grid { display:grid; grid-template-columns:1fr; gap:10px; margin:8px 0 4px; }
+    @media (min-width:720px) { .case-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .case-item { background:#050911; border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .case-item span { font-size:.74rem; font-family:'JetBrains Mono',monospace; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .case-item a { font-family:'JetBrains Mono',monospace; font-size:.79rem; color:var(--cyan); overflow-wrap:anywhere; }
+    .case-item a:hover { text-decoration:underline; }
     .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:8px 0 36px; }
     @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
@@ -82,6 +89,7 @@
         <a href="roadmap.html">Roadmap</a>
         <a href="prijzen.html">Prijzen</a>
         <a href="compliance-studenten.html" aria-current="page">Compliance / Studenten</a>
+        <a href="agenda.html">Agenda</a>
         <a href="merch.html">Merch</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -141,6 +149,63 @@
           <li><strong>Compliance-grens:</strong> Exports en scans zijn analytisch ondersteunend, geen juridisch oordeel of financieel advies.</li>
         </ul>
       </article>
+    </section>
+
+    <section class="card" id="oefencasus" style="margin-bottom:24px;">
+      <span class="tag">OEFENCASUS · HISTORISCH VOORBEELD (BNB SMART CHAIN)</span>
+      <h2>Leeggehaalde wallet — verdiepingsopdracht</h2>
+      <p>Een afgesloten, geanonimiseerde eigen praktijkcasus van een wallet die is leeggehaald via twee adressen en twee transacties. Er is geen koppeling met een persoonlijk account of een lopend onderzoek. Alle adressen en transacties openen rechtstreeks bij de verkenner van hun eigen netwerk (<a href="https://bscscan.com" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">bscscan.com</a>).</p>
+
+      <div class="case-grid" aria-label="Casus adressen en transacties">
+        <div class="case-item">
+          <span>Voorbeeld-wallet (slachtoffer)</span>
+          <a href="https://bscscan.com/address/0x1401cfb3F0DebAB556470313d038c9B389dB3735" target="_blank" rel="noopener">0x1401cfb3F0DebAB556470313d038c9B389dB3735</a>
+        </div>
+        <div class="case-item">
+          <span>Aanvallersadres 1</span>
+          <a href="https://bscscan.com/address/0xA15D993fffbf8e010443B80C7f222D0dF99fF8f0" target="_blank" rel="noopener">0xA15D993fffbf8e010443B80C7f222D0dF99fF8f0</a>
+        </div>
+        <div class="case-item">
+          <span>Aanvallersadres 2</span>
+          <a href="https://bscscan.com/address/0x95B6B59cA57825eB85fF8C37242ACD3FfFBA5b60" target="_blank" rel="noopener">0x95B6B59cA57825eB85fF8C37242ACD3FfFBA5b60</a>
+        </div>
+        <div class="case-item">
+          <span>Transactie 1</span>
+          <a href="https://bscscan.com/tx/0x669fb3a1bb16599fcc9e0ac2576c2d41800b0f32761e06f68fa51189bf1338b8" target="_blank" rel="noopener">0x669fb3a1bb16599fcc9e0ac2576c2d41800b0f32761e06f68fa51189bf1338b8</a>
+        </div>
+        <div class="case-item">
+          <span>Transactie 2</span>
+          <a href="https://bscscan.com/tx/0xee53de775d4a6e567e2fba7e14a29e17ba2135d030f7fd18f97b7d04ae737dd7" target="_blank" rel="noopener">0xee53de775d4a6e567e2fba7e14a29e17ba2135d030f7fd18f97b7d04ae737dd7</a>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin:12px 0 0;">
+        <div>
+          <h3>Verdiepingsvragen voor studenten &amp; compliance</h3>
+          <ol class="step-list" style="margin-top:8px;">
+            <li><strong>Approvals &amp; oorzaak:</strong> Controleer op BscScan of er eerdere <code>Approval</code>, <code>Permit</code> of <code>setApprovalForAll</code>-acties zichtbaar zijn vóór Transactie 1.</li>
+            <li><strong>Interne transacties &amp; tokens:</strong> Welke BEP-20/native transfers lopen er door beide hashes en zie je directe transfers of een router/contract?</li>
+            <li><strong>Funding &amp; clustering:</strong> Waar kregen beide aanvallersadressen hun eerste BNB-gasfunding vandaan, en delen ze een tijdvenster of patroon?</li>
+            <li><strong>Vervolg-hops:</strong> Volg de geldstroom verder: eindigt die bij een swap, bridge of mogelijk exchange-deposit?</li>
+            <li><strong>Tijdlijn &amp; SHA-256:</strong> Noteer exact bloknummer, UTC-tijdstempel en hash-verificatie in je eigen dossierverslag.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Wat een slachtoffer zelf doet</h3>
+          <ul class="bullet-list" style="margin-top:8px;">
+            <li>Gebruik de gecompromitteerde wallet niet meer en stuur er niets nieuws naartoe.</li>
+            <li>Trek openstaande token-allowances (approvals) in voor zover nog relevant.</li>
+            <li>Wijzig de wachtwoorden van alle gekoppelde accounts en zet tweestapsverificatie aan.</li>
+            <li>Bewaar alle communicatie, schermafbeeldingen, e-mails en UTC-tijden rond het voorval.</li>
+            <li>Zet de adressen van de aanvaller onder bewaking, zodat u ziet wanneer er weer iets beweegt.</li>
+            <li>Gebruik het feitelijke dossier en de aangifte-hulp bij uw aangifte.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note-box" style="margin-top:12px;">
+        <strong>Heb je verbeterpunten of suggesties voor Interax Manta?</strong> Loop je als student, docent of compliance-onderzoeker tegen onduidelijkheden aan in deze casus of in de app? Laat het ons weten via <a href="contact.html" style="color:var(--cyan);text-decoration:underline">de contactpagina</a> of mail naar <a href="mailto:info@valuttaci.com" style="color:var(--cyan);text-decoration:underline">info@valuttaci.com</a> — we gebruiken die feedback direct om het product te verbeteren.
+      </div>
     </section>
 
     <section class="card" style="margin-bottom:24px;">
